@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9ae3c1223eb577466c205e2485fc85301a47cf236eaaedc20cc4a1311ce18aac",
+  "claims": [
+    {
+      "id": "claim_2eb3726a7eb14f57bfa2fbc9c1afe78e",
+      "statement": "Vector loading validates supported extensions and existence, wraps read errors, and clips by reprojecting to the clipping CRS and restoring the original CRS.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/gis_io.py#L80-L121",
+          "version": "repo-lines-v1:sha256:bf678f7437fc02931bd5050e1c47182a81138130ffb4fbb7c9692005c874324e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNzcyMjc4MTQwMjlmY2I1ZTdiOWUxMDRlOTUwNGZhMmFjMmQwMTRkY2Q1NjhjMWE2ZjViNjdiZTcxZjgyOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjNmNlYjVhNzQ0ZGI1ODc3MDQ3MzMyODE2ZDNiYThhZGRjNDc5MmZmZDZlMDhkOGFiYzgxNDI5MDBkZWRmOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhM2UwNTc0MmVlMzkxYjc2MmFiMDE1NzExNTU1ZDI4ZDZkZWNiOTU0MzNmZTM4YmVlMGRjNjU2NTNhNjJmZmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjZTJlYmFlNWJlYTQ2Y2YzMmY2OWE2ZTFhY2FjNzhiYjQ0YTA3YTZlMDE2MzQ1NGRhNGRmZjg1NTRiNDgzN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fbc0f804c81f480fbfeb6c603d7b493c",
+      "statement": "Polygon masking reprojects metadata-bearing inputs to the supplied EPSG but assumes bare geometries are aligned, then creates an inside-polygon boolean mask on the reference grid without reprojecting that grid.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/gis_io.py#L171-L260",
+          "version": "repo-lines-v1:sha256:fd81154b3dd7ef28f7ec13c6637ee41eda8cff0bd63a53bd976eab87858298bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YjUwMTA4YjgwN2JjYzY1OTA3YzE0MzZkNjc0N2FmNTFjYjJmMGNjOTE5Yzk5NzBjYmQ1ZTM1Njc2NGNjY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzI4ZDkxZjg2NmY1ZWEyYWZlYTVlMTkxMzY0YTNlODNlM2EyOWE2MzE5YzcwOGFkMTZlYTYzYzliZWNmZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMmE5OWQ3MjgxN2M4NGE0MzM5M2FiNTg5OTcwMTg0OWIyYTEwZTAzZjA3YzA0MjgyMmM0YWEzNDZjMmZkNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cc05e6241ef948d589256940a98317d7",
+      "statement": "Flood hazard applies the watershed mask with where before empirical statistics and materializes the output before writing.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L163-L208",
+          "version": "repo-lines-v1:sha256:2bab444ca834bd4c1e5698116166dc0e1a1eef681e2b0a8538167ea7bf3acf7d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3ZDExM2U0YzA3ODFlZDVmNmQyNzYyMDI3MDlhN2QyYzk0MDkxZWZlZTVhNzc0YWM1YzMxZmYyYmVjYzczOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNGQyODE0ZDBkYjc5NmQ2MTFkNjFkOGFiYTlkMjk5NjFmNWQ2YzBhMTAzZjFiZTg0MWNhNzNhMGY4Y2RjODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYjUzMTMzMmUxMzYwOWVhNmI0YTdjMDMyOTdmZmE3OTVmMzYzYTQ0OWNhYzNiYjFmYTU2MDFiYTQ5NjI0NDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MmFjZGIyMDU2NzQ0MTk4Y2FjYzkwZWFkM2JiNGVjMGZiYmM1OGRkNWQ2M2JlNGQ4NzRkNGFjZTJjNjNkOTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e41079388e024e4788b53f9030cf2ca9",
+      "statement": "Feature rasterization requires prealigned CRS, burns integer field values or sequential one-based IDs into int32 cells with -9999 background, and returns an unnamed grid array.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/gis_io.py#L263-L347",
+          "version": "repo-lines-v1:sha256:d536566298abec32cb069d75750e76b52d8438ccb01583029c4ad086d64bd31e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODAwMTA2MjA1NWY0YjlmOGU0YmUzNWM1MDVmZDFiMDk4ZjM2ZDM4Y2I1ZDI2MmM3YWVhNTBmNjFhYWNiNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c64b381a95548cc80f0fe45e1264b3e",
+      "statement": "Feature-impact detection expects caller-thresholded per-event feature IDs, requires an input name, and reduces each spatial array to booleans over caller-supplied AOI IDs using unique membership.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/geospatial.py#L118-L194",
+          "version": "repo-lines-v1:sha256:b776abc34a4d12c9f58203da89df3189d9f13da836f625f06286c0a6e7ddf9d4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0MGE5NDNjZTE5NWMzMDkxZTgxNGNhMDU4YzljMTc1YTM3ZjIyYmI0ZWI3OGMyMjU3OTk2M2FmYTBkYTRjOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMWY4YTZkM2QxY2MzMTc2YzFiZGVhYTc0YzIyMjIxZWNmYjQyZWY0Mjk1M2QzMzI5MTZlZGFlNjE5MGYxMWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MWRhZmViYjhjZDdiMGNhOWU4OGNlNTQ0YmJiZWJmMzM5ZDVlNjA0ZTFjNjgxYjVhZDMzYWUzMmIxZGRkMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_002fe96e145f4fa4a4c7cf1e41f3e7b9",
+      "statement": "Impact counting eagerly loads event-by-feature booleans and assumes their second dimension is features; minimum impact return period returns NaN for never-impacted features or uses shared empirical series conversion otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/geospatial.py#L220-L255",
+          "version": "repo-lines-v1:sha256:a2ac07453713af305202011bcbeaf01b3636da7cb0bfb34a688329cdcc4de3a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZTg5ZGUzYzA5ODM1YTVlMGQ1NmU0ZGNhNzZmZDU0ZTViZDEzMzY0ZDkzOTM5YjM2MGQwNGM2NWQ4NjJjNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMGMyNTQxZTM1Njk5YTU3YzcyYTllOTcyYzUyMWM5MTEwOWM0ODc3MWMyNDQ0NDkzOTE4YTdiMTc1OTQ1NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjOTc3ZTdhYTNjZGY3MGJkMjMzOWRhNjE0ZmRlYzI4YzNmOTIzN2MzYmM2MzNhNDQ4N2NmYmFkNjliNDM1Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/geospatial.py#L296-L315",
+          "version": "repo-lines-v1:sha256:5fb787bc32b8f02f1035eb7b4d575f34dcf5e3b477f50df77396ad5c0fe5b8fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzMTllMDIyN2M1YjRmYjc5YTYyMzQ3NzM3MjdlZWNlYjU4ZTJhMTRiMDE1ZWQ1NTMxMmYzZWFiNzc1ZDQ1MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5MzdhZjYxMDk4MTJhMmQzM2NkOTE3ZjFhNDQ1MDA4YWI1ZjM1ZDk0MTVkOTNlYTRlODg5OTRhMjM3OWY2ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NjAyNWVmYmZiZDgwNTNiYTAyNjQxNTU2MTI3YjI5YTdiMTI0ZjA5NDcyMDA4MmMwNzE0M2U4NDllNTg3NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_acbb81d64f3047a292b5d5f1e6838e17",
+      "statement": "Grid cell sizing uses modal coordinate spacing and rejects nonsquare spacing without converting units or validating CRS.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/geospatial.py#L70-L84",
+          "version": "repo-lines-v1:sha256:7b827ab4df112b8471051cc4c085e8b7cd4cfd824be87db18ea7ec058793de3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMjU2NjEzZGY0Yjg1NDVhNjFiZTRlZDg0ODVhYTExZWQ1YzIwYWU1MGU1M2M0MzJmYWQ2MDM3MjYwZmE2MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxM2VmZTE3YmUxODJhN2ZiYTliMTZhYWJmZGMzNGFjZWY1ZjZjNDQyYjA1ZjgwNWU1ZWM0YzNjYWI3YjEyNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYyZDNlMjQ0ZWUyZTk4YjdiZjc3YTRhNmQ3ZTUzMjM4OWQ5ZjRhZGU2MTBhMDQ3ZWE2YjIyMDNlMDA4Mzg2YTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4973d7512d754ad89aade52652f99410",
+      "statement": "FloodRiskConfig is currently an empty configuration model rather than an implemented risk computation contract.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/config/model.py#L122-L125",
+          "version": "repo-lines-v1:sha256:29220c5cac387f76c711588b911aa1147b2cf03744f886783105125912396196:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTkwZGRkMmRlY2U4YWU2Y2ZhYjJjZWM5OGI4YjhmNTU5ZjlkMzcxMzg1ZDk0MTE1MWYyNzVmNDgwN2YxZGVmMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ0NWUxN2FkZWQzMDk3NDVmZmRhMzI5ZmNkNjU4NjJkNTI5NmM0ZWQ3YjBmZWNlYjMzMDQ3NWY2ZTI3NGM2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFmNzZiNzg3Y2NjOThhZmI5MDMxNmQ3MDg4ODVjNzAzOWMwNmI4MmZkNTRkZjgwNWQ1ODA0YjliZWMwMDJlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2FjMzlkNTViMWM0MDlhZWU3YzMxOGFlOGZlZTRmMTI5ZWU4MzU5ZWIyNzM2NTc1YmViYjgwNzE3YTUzOTY5ZCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}

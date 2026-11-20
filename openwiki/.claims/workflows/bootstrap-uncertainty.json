@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:902780c230e062068cbdd7b502141bee56407a82b8c25e0c9a6609d0edec984a",
+  "claims": [
+    {
+      "id": "claim_4cd3b19d4f714f999f8df45dd0724ea4",
+      "statement": "Bootstrap preflight validates the uncertainty toggle, settings, mapping path and combined flood-probability output, but the sample runner calls run_bootstrap_sample directly rather than the preparation helper.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L48-L116",
+          "version": "repo-lines-v1:sha256:30bc9d6c7ea3d89150a7b2481a90794ca0ee1799b8c4e66e8033734b0047ce2f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlZGM0NTBhNDc1OWRlMmQyYzRkODk3Mjk2MWRkNDA1ODYyOWVmYzVlODI2ZTViODcxM2ZhYzljNzM2YzA1YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyMDA5N2U0YWE1MDA2OGJhMTU3ZjlhMjczOWZhZDg2OTk1ZTFlMGNkY2NkYWRjNTg5N2MyMDM0Yzc0ZDNlZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBmNzhkYTE5ZjljZjExNTRlYmM4MDNlZmNlMzQyODczN2I1NGUwYWY5YzQ3NTI0NWUwMTllMjc2MTU5NzVmZjUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/runners/bootstrap_runner.py#L84-L122",
+          "version": "repo-lines-v1:sha256:79e3a51050a6e9d3f9bc7bea99c6f8bcb20377ccc4c22756940f0a766726b876:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwMTY1N2ZjODU1NmZmY2M1NDk1NjIxNGY1M2VkZDZlZDBhYTBkNDViNjk1MDI3N2UyNGYxMGU3MDk4ZDQwZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0ODZmZjVjZjkzNjNiNDQyOTMzNjgwM2IyYzk2MGU3M2RhOGM0N2ZhMGM2ZjY3NjU4ZDE0YjMyM2NkMjJkMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3MzFhZmMwNDVmNzg3OGEyZWZkMTMzOWY3ZGQ3MmY5YjllZGNmYzcwNmI1N2I3ODVlYjA2ZGRmMzMxOGVlNjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk2MzcyNmIwNWQzODllYjA5NzM5NTBhMDk0OWMzZTA4YjA5YWNmZjRiNjg4NzExYzA1YzIyMjMyMDg0YjJjNGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_40594130b5f7422d84989bdc033fbb14",
+      "statement": "Each bootstrap sample draws n_years_synthesized years with replacement from the full zero-based year pool using default_rng(base_seed + sample_id), including event-free years.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L46-L78",
+          "version": "repo-lines-v1:sha256:f3f7ceaa6ebd81b15f466937d26615ca8321d7f1026a64aa4a3e7106721e9e57:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZDIxMGE4ZWEzYzdjZWIyNzdkYWE3YTA1YWQxNzJhOGFiZWQ3NmI3NDJhMGRkOGEwNjUwMzY5ZTlkZTQ5ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0MTBiNGQxMDJjM2M4ODExNWQxZTNiNTlkNDNlZjg5YjZlZDAzNDk2ZTI3ZmJlNWQxNWFkODk0ZTc0ZTc1OWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI2N2VhNWE4ZmMyZmFhZGJmODFiZTExMzBiMzdlMmViZTYwYmM5YTE0ODQwZDY4ZjViYWQxNzc4NDFkYmYyMzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNzFjZTgxMjQxNWE2ZDY2MDI5ZTMyNmM5NmM4NjBkNzUzZjc0NGNlNTI3ZDcxYjUxZTAwOTZhYmVjNjA3NjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c1b87574a60443e8aa20cf4aefb4ae70",
+      "statement": "Assembly repeats all events belonging to each drawn year via event_iloc label selection, skips event-free years, reassigns sequential event labels, returns an empty array for an event-free draw and rejects any stacked NaN.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L131-L185",
+          "version": "repo-lines-v1:sha256:e33c0de3f34dfc420b0c24d6ae01faad146788d4ee28602361cb4ca07bdf7386:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODc4NTUxNGY0M2MxYTUyNGExOGE5NjRhMmU4ZmQyOThkM2UxOWVjOWNmNDYwMWJhODk3MWZkYjYwZGNkMGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiOTU4Nzg2OWYwNTQ2MTVkZGE5NWMzNjdlOWY1NjdkNGJmMjFlOWUyNDljNDVlMzI1NzM1MzcxNmJlMWFiMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3NDgxODUyNWE3Njk4YzAwMWVhYjkyYjJlYzcwMmI0ZTUwZDE1ZWM2ZWYzNzA3M2VlNTcwYTZlMjJjNzY2NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c2f3b8f5631402fac4c856ed9966057",
+      "statement": "Flood hazard's watershed masking can leave NaNs that conflict with bootstrap assembly's all-NaN rejection; existence of Workflow 1 output alone does not guarantee bootstrap compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L167-L174",
+          "version": "repo-lines-v1:sha256:a947ae42289f1f848cf6f6479c8c702864928dd8f7c394756f46d830a9983bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEyNjc3ZGJkMTFjNGVlZmZmMjFjYzE1NDYwZDYyZGJiZTBlMTEyMWZlODJkNjE1MGUyYzExNjlkODg1ZjEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJiYzc5ZmE2ZDYzZjhjYTFmMzhlNmM1MTAwY2VjNTQzZjcwMTJhZTQyMzEzODM2N2M2YmNiZjM3MjYyOWJhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzZjN2JlZDJhNDM3ODZhMGUzMzc0OWE0ZTRiOGQwYmM1NzUyYmNjZDljZWU4NDI3MTU3ZDVkYTVhYTE1MWY4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdjZmRkMGVkZWRhNDE3M2QxYTZlZjUwYjMwOThiMjE1NGIxZjk1Y2U5NDRlYWQ3OTJhZDEzYWY4ZmMzNGRkMyJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L175-L183",
+          "version": "repo-lines-v1:sha256:b2f13b66b91476e0a88cec2d40d1235d549063d0286fa5c40677a28843625341:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJlODY4N2M3OTlhYTEyNDFjMWI0ZTc4ZjhhOWQ1Mjk0NDM0Y2IzZWU4ZWY3NmY1NDUwM2MxMGI3YTFhNDcwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAwNDhhYWExNDNiOTg1ZTEzOTVhNzJiZGE0MzI0MDc0ZGI3MzQ3ZDA4YTJmOWVlYjYzYjI3NDI0Njk0NzUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzMwZGUzMTA4NmNkMDM3OWE4YTRiN2E1YjUxYTk1YTM4OTlmNzZlOGMzZWNlMDQxNGZlOWE2OWJkZTc0MTlhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_21d745e76c43461cbc33c4d0b1699e32",
+      "statement": "Bootstrap depth reconstruction sorts each cell's event depths and assigns a shared return-period axis derived from plotting positions, sample event count and original year count rather than interpolation to fixed design periods.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L255-L299",
+          "version": "repo-lines-v1:sha256:1d2749ad9195a7d773f8cd843be7c707b7b3caa278baa16b0b7f2e27ce8310ce:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmY2RiN2JkOWJkYmEwZjkwMjVkMmMyNGQ0MjEzOTdiZjQyZjdkNmZlMTIwMzRiYmQzZjYzMjI3ODQ2NzE3Y2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDFhMDgyYTAzNjM3OTJhNzA5YjM3YzA2MzNhZTk5MzdjNzViOWNjMTg0NTAyNGQ1NTRiOGRjNjNlMTBjZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NWFhZjdiZjU3Y2U3YThjMzgwMWM4MDExMDlmZDlmNDdiNzJmNzA3MjlmZmFhYzRjNDU2YzNjZGYwNmNhYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_802891f54caa4f1eb85623f83e92351c",
+      "statement": "Sample analysis rejects zero-event draws, materializes assembled data and writes max_wlevel_m to bootstrap/samples/{sim_type}_{sample_id:04d}.zarr.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L215-L247",
+          "version": "repo-lines-v1:sha256:4fb57ab468d4efcd791035c01d7f471ae2a89289955dbd1e0def4c4521eae0ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkMWQ2MDQ0MDZhZWE3ZGMxMDFhN2U2NDRiOGEyZDFhOTRkYWY1NjdiY2ZkY2JjOWMyZmY5ZmQ0YmU5ZjJkMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDY5ZDU3NDkwZDAxM2ZlODg3MjcxNzBmMzAyMmM1NDRmYmE3M2U3MjQ0MjNiOGFhZTE3Yzk5Mjg2ZDc5MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZTlkYjU5ZDM0N2MyZjMzMjNiYzg3ZTk4NzAyOGNjZmYzMmRlNTMyYTY5ZWFiODI1MmQ0ZTQ5ZWVmMjE5YzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlNWMxY2NkNmQ3NjVhOTRjOTM5ODEwZmEyZGIyNDc4MjVlMDBkYzUyYWU0OTVjYjg0NzhkYTgwMzU0OTYxNjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d6e11888bc724a33a76c741622c429cc",
+      "statement": "The combiner requires all configured sample paths, concatenates them with an outer return-period join, computes configured closest-observation quantiles, rejects NaN results, and writes bootstrap/{sim_type}_ci.zarr.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L298-L366",
+          "version": "repo-lines-v1:sha256:af36d437f6a3476da02d61c69bfeaa80439a00275f2d40b7d9e32e6c3199ae2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MTAwOGQ5NjlkOTY5YTIxZTg5NTc5YzllZWE1MTAzMTIyZDhiZmRlOWMwODc4OGY5ZmJlNjdmNTM3YmVjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDY5ZDU3NDkwZDAxM2ZlODg3MjcxNzBmMzAyMmM1NDRmYmE3M2U3MjQ0MjNiOGFhZTE3Yzk5Mjg2ZDc5MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjQwMzA1MjYyNzRiN2E1MGI1OTEwYzc1ZmM5NjRjNDc1ZTFkMTNjYzY4OGQyZGZjNmI3YjNkYWFlZmIxMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_902f6d5879794f948f43de736516f7c8",
+      "statement": "Bootstrap runners expose per-sample and combine commands, reject non-SSFHA configs, log completion to stdout and return 0 for success, 2 for argument or missing-config failures, and 1 for execution errors; sample IDs are not range-validated by the runner.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/runners/bootstrap_combine_runner.py",
+          "version": "repo-file-v1:sha256:b652e149ad6487d99f9fbf0bf1df5755bb6e59e81b2723b44a8c657e34f947de"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/runners/bootstrap_runner.py",
+          "version": "repo-file-v1:sha256:2ac82fe5a6f1d56d565084b5f426d66a4c2edca0323a370f2e05c2d07997753d"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}

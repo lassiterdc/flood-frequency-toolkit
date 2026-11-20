@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b1de715d861c32346a0d49de32a9497a4910ba8c005cb56914b6810862d27426",
+  "claims": [
+    {
+      "id": "claim_11d78da97c4743669e69969e73f3d800",
+      "statement": "The event runner requires analysis and system configs and an output format, validates but does not use the system model, runs only SSFHA configurations and emits completion or traceback logs with success/argument/runtime exit codes.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/runners/event_stats_runner.py",
+          "version": "repo-file-v1:sha256:6620291c4f49d7cd04901a077ae136f98b6da95536f56559a8be94243b7a3b13"
+        }
+      ]
+    },
+    {
+      "id": "claim_93e72698bad5464490243846fffa3d29",
+      "statement": "Event comparison rejects comparative analyses and missing time-series/mapping settings, checks configured weather variables, and writes only zarr or netcdf event-comparison products.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L377-L454",
+          "version": "repo-lines-v1:sha256:73df5fcc2bf420e095b56cc2916b7731ed2e73528e8356039fedb21ef002905c:eyJzZWxlY3RlZExpbmVDb3VudCI6NzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhNjBkM2QwZjg1MDQ3YjE1NDBhOTk1NjBjYWIxN2Y3M2EzM2JlNDVjNDAyMmNkZWE1M2U5MzA4MTZiOGY2NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5ODI0ODE4ZWY0NDgzMzQzOTNkMzgzY2NhYzAyYzhiZjExYzg4MDFlZjMxODU4M2MwNmY3ZmUyYWZhNGIxZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMzMDk2YTRiMGJkN2I0MmM0MmRjNmEyYWRjZDcwOTRmNTQ4NjQ0NmQxZDc1MGM4ZTQyMzI3ZDdmYjdkNGI0ZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f3ed48fa0594c65ac0a6b95f49ce250",
+      "statement": "Rain statistics retain events with nonmissing timestep-zero precipitation, infer timestep hours from modal differences, multiply intensity by timestep duration, fill missing rain with zero and compute partial-window rolling depth maxima; optional stage statistics are timestep maxima.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L371-L433",
+          "version": "repo-lines-v1:sha256:7e7291aceca49dcb664db78e9b6d5fa5a541790f033d634fadb2515a45d4504f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxOWM2YThkN2ZmNWFiYjEwMGU0ZWMzZTRmOGI0NWI0NmEzYTcwYzFlMzUwZTMyNDFiZDdhNTllYzkzOWYxZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlNDRiNzliOTkwNjQ2MTMzMDAwZGYyZjI2YjczNjZkZWZmOTcyMWE0MWZkMmVmMDc5MjllYzZlYTliNTFhNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ5NTJjNzA2MzJlNjJlYzM5NjgzN2M4NDVlMWM0OTI2NDA2MDg2ZjJjZmZhNzhkNzZiY2U4MTJlMzUyMjk4Y2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI1ZTEzNzQ0MzhhOGJmMjFjNDdlYWIwNmRkMTgwMmFhZTE2MWZiYmU5ZjA0ZTFiZjY3N2M2MzYwMGRkYmUzMzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e390ef3173a14e2faae7a7e9a8312bfc",
+      "statement": "Rain windows are truncated to integer timestep counts and durations at least one hour receive integer-hour labels, allowing sub-timestep or fractional-hour choices to fail or collide rather than being interpolated.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L385-L402",
+          "version": "repo-lines-v1:sha256:ca69f2d2b70adbf6467fe8ce93027f60bd176a7dcc5344107bcecc8301cff655:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2YmU0ZjY3NmY3NWJlOGJmYmRiZTk2NzY5YTY4ODdjODNjOGE0NDYzMTNlMmU5MDgxOTI4ZmNjMGFiNDViM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyMjM5NjU3MGZjNWYxZWUyNWEwOWNlMWRhMDk5NTYyYWJkOTE2YjU4M2ZmM2MzODU4NDlkZjVhMjIxYWY4Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NGUwZmY1ZWFiZDNiYjVkYTZhM2ViMWZjMjNlYjg5OGQzZDYyOTE1MGVlYmRmM2MwMDgyMmE3YTBiNjg5YmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_febdf09bcae340d3912e452c529a2781",
+      "statement": "Multivariate event analysis enumerates every pair and triple of statistics, rejects NaNs in input result tables and has no dedicated fallback for an empty combination set.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L472-L539",
+          "version": "repo-lines-v1:sha256:3e73c845162a4980258079782be7442af725190cd0ea130756322018e36a45cb:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3OWY1NjBhMjEzZWY0NzhkNTNlMjc0MGU3Njk1YTc3MmI0ZWIyYWQ1ZTc0NjdkYjQ2NGFjZDNkNWJhMjY5M2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzZWUyMzdiODM3OWFkODMxMjdmY2E2YTAyZTE1OGUzZGM1YjI0MzhkYWM3MzY1OWIwOGVhYWI0Mzg4MjU0NTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0N2ZlYWE5OGY1ZmZlNzRlYWVlMjFjYzdmYjU5ODNiNGY4ZDhkNmMyODhhZWYwMDdmYWFiZWVjM2U4NzVjYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkYzhjNGQ5Yjg3M2JiZTEzMTM1YWY5Yzc1MDA1MGJiNmQzNWM5YTBhOGZkOWUxZjc3NDk3MjYzZDQ3MDRjZDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b74a645a96e2466a81d51727f61ec452",
+      "statement": "AND and OR empirical CDFs count any-component and all-component non-exceedance respectively using pairwise <= comparisons, plotting-position adjustment and event-rate return periods, requiring quadratic event-pair intermediates.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L273-L316",
+          "version": "repo-lines-v1:sha256:cc11d4a61130fd995dcf98e595bc36aa918c79cdbd0a8db0c96fb3bd233bcfde:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NGI4NjIzNWNkNGZkYjk5ZDk5ZjlkZDVmMDI4NjA1ZjE1MjUzN2EwOWNhOWQ5ODlhNDdjYWMzOGRhOThmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOGExMDIyNzdlY2IyMjE5ZWIzZmUxNTU5NmRjNDg1NWE1ZGI1Njg5NThjNGU2NWZmYzJmM2M0MWEyN2JmYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZTVmZjY4NjEyNzEzY2JjMTRhMDNmMWQ4MWUzN2FlMGM0MWQ2MDZhMDYyY2UxNTExN2Y3MzUwN2I4MGZiM2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_54991b27a7f54f21bedd2e17d47707ec",
+      "statement": "Event output identity comes from many-to-one joins on event_type/year/event_id against a required mapping, with legacy event_number normalization and errors for unmatched identities.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L242-L264",
+          "version": "repo-lines-v1:sha256:f33a25d5e5359c51f154caea1428aaf29413bb03267b26eb9c0d24bd526b4b2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkMzJjNTcwNzdlZDYzYWFkOGM0OTk2ZTAwMDUxOWYwZTZmZDY2MDMwODZkODhjNDgyYzRlMGNlOWEzYjE4NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4NmUwZGZhOWJhMjM4ODVjZjI1OGZhYjgwODkzYzlmMzdmOGEzNmI0ZWZiMzJkNmEwYmVlYzk1MDEyZmEzOTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIzNWQwZTgyYTFmNjdkMDg0YmU0OGI5NDlmNGZjYzI2M2M0ZjMwN2MyOTRlYTA2Y2FjNzI1MjUzNGJiZTQ3MTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3OTY4ZThlOWEyOWFhZjZhOTEwNjJjMGNmODg0ZGUxZTY3Y2NjYWE5MmY5MGYwNjkxN2U4NDM4MzA1NjI2NWEifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L59-L162",
+          "version": "repo-lines-v1:sha256:fdd1e75e35595ebbc3b57fad137f63da686f1a269cdb4749cb2ff9f513fcdb9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNjA2ZmNlZTRlZTA3MWYxNGY1OTI5MWZkMDRmM2VhNWE5MWRkYzdlZDVlZWQzZDE1MGY5MzhhZWIwNzUzNWJiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzZDZkOGQ2YjMzNTcxZjI1ZmUwMDJkMjVjMzRmNDcyODBlODVlODFjNDRiOTZhNTZiNjI3NWNiMzRiNzBjYTFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwODI2NzZjODg4YzFhNGQ5ZmE3NzJmY2RjMzAyZjc3M2JjNzI5MGVlYmZmOWRhMzZhMzlmNDRjMzIxMTk4Mzg1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5MmUzN2EyZjAxYjdjNDQ1YTU0OGVjYmQ5MWEyNGExNDk2NTkxYjFlOGZhNmRiMzRkNDRlZjZmNGM3MjIyNzkxIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d4d41e3d8ec4ecaa27abd8d520aac75",
+      "statement": "The event DataTree contains univariate event_iloc variables and multivariate event_iloc-by-event_stats AND/OR results with component metadata, written under event_statistics via direct consolidated Zarr or h5netcdf tree writes.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L165-L334",
+          "version": "repo-lines-v1:sha256:b321fa34c9867f067fb7bfb9ed7b789a980c208ac4dbcbc5ffc53f3b2fd777e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJjMzI1MWYzNGYzMTI1OTYxYWM2MzMxOWExNDM3ZTZjODAwNTcyYzYxY2I2NTA2YTVhMTBiYmYxM2VlMGMwNDIwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNWZkNGIzOGYyMDkzNjQwNzljZWFhOWU0YTdhYTI4NjM3ZGY2YzVmODg5YjFiMzQ1Nzg5NmI0ZWRjNzI0YzQwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI0NDkwMmVjOWU5MzJmNjdjNWZlOGZjYmJlZDljZDU1NDRlZDM2ODk2ZWJkNWNkZWQ1MDI2OWFkYTRkNWM4ZDFmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjYWMzOWQ1NWIxYzQwOWFlZTdjMzE4YWU4ZmVlNGYxMjllZTgzNTllYjI3MzY1NzViZWJiODA3MTdhNTM5NjlkIn0"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L411-L415",
+          "version": "repo-lines-v1:sha256:dd7b9dfeda59e71e76a026fc6a4a081ce225406daced9ef52ce873eb5d56626d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY4N2U0OTYwNzc3MjRkZjQwZTJhZTMwMjc5NzI5MTNhM2JhYTRjZDQ2YmIzN2FjOTE5NmMwMzk0NWMwM2U4ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E2M2NkNDY1MGM4YWI2YTU2NWYwNGRmYjI1ZjliYzIyYTFhMGVhM2Y2ZDdhNDkwMWMzMDYzN2FhMmE0NmVmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDJlYjUyNGQ0NmIxZGNjYjU0NDI5YjVlNzgxYWNjNzVkNzNhZjJlOTk2ZDlkOGZlYTQ0MjlmZGExMzIwZjFkYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTUwMWY0NWRjM2RiMjA4NDg1MDVjMTA5ZmY1NmIzZmRhMzJhNzkxODViMzZhZDczNmE2ZjI1ZWU3MWFmMjRlOSJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L491-L523",
+          "version": "repo-lines-v1:sha256:b2ec3b617ef21182d797e48e43f8b86864072908a16c094105ddd336beaa7e95:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc4ZDU3YzM4NzI0MDFhYzE0MGEwMzQ1ZmQyOTI2OThjYzNkMDA4MmU1ODA0OGM3MGU2ZWNiMGUxZGI3ODgwZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzEzZThkMDU2NjQ3ODAzNWRiNWUxMDQwYWQzODg2MjVjZWM3ZDUzZTBkMzNkMWQxY2M1MDQwZjQyMDdlNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3NDJjNWY1MDQ5NmZiYjZkMTdmZmQ0ZTIzYzVlZTA1Zjc1MGUyMzJlYjM2Y2VmMmEzNTMzM2Q4YTJkNjc5N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNTJiNDM0ZWQwNjkxZDg1N2NkNTE0NGQ2MDhmNjUxODRjODE3MmE2ZGQ4MWIyMTgwZWYxODZkMDhjNmU1N2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c8f26a5f7ac44c80adb1a92fb40c66f3",
+      "statement": "Core-only weather bootstrap helpers use global np.random.choice and select events nearest target return periods, with linear-quantile CSV aggregation; run_event_comparison does not orchestrate those helpers.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L456-L526",
+          "version": "repo-lines-v1:sha256:d59293ad40abf1ccf422caa2da12b66ffda8f438ffb262cd9a2697564efb482a:eyJzZWxlY3RlZExpbmVDb3VudCI6NzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4N2NhNmY1OWMxYWM1MjBiOGM5ZTllMjA4ZTExMTJiNGMyOTVhNDRiMTQyYTUxNzJkNmQ5YTI0MzQwZmI2MGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDY5ZDU3NDkwZDAxM2ZlODg3MjcxNzBmMzAyMmM1NDRmYmE3M2U3MjQ0MjNiOGFhZTE3Yzk5Mjg2ZDc5MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0NjdmNmRmOWJhYjYxZjIwMjFhODQwMjM4Y2E3MWU4NGQwZTA2N2JiMmQ1ZDY5M2MwMTRiNTk5YWVkZjIzYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L595-L681",
+          "version": "repo-lines-v1:sha256:fbe0db304101e52d253f52b95cfda5333ee602944bd0a6e7fded65fa67d60acb:eyJzZWxlY3RlZExpbmVDb3VudCI6ODcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0YmRlMzc3ODIxOGZmMTcyZWRiMWUxM2JjZDgzOGU5YzQ2YzQ1MDgzYWM0YWRkYjEzMjBlNTRjMDJlNTAxZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYTA4ZTkyNTc5MzRlYTA2NzljZTdhODZjNDg1OWE0Yjc2ZDNkOWVlYWYzMTExN2ZlZmQ3NzBkNDVkNzc5NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMWM1NDg5Mzc1ZTZhYTk1ODZjMmRmNTZmZTQ0NjY5YzI4ODMwZWQxZWU1ZDJlMWIzOTI3YTJlMmYyNDRiOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzNTdmMDgwNDExZjk3NTFiMTQ0Njc1N2Q2MDZkMjY2NjNjNmQ2Y2YwYmRjMGJlYjQ2YjhjOTA2ZjRiYjg4ZTEifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L738-L819",
+          "version": "repo-lines-v1:sha256:5c820b60b57bb4e61a44de3dc0fa76ba0aa5c71ce56ed65a4251fe305359bb0d:eyJzZWxlY3RlZExpbmVDb3VudCI6ODIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNmM3NDhjMTVlZGNhOGQxZWJjN2FkM2E0ODZiYjgzMDVmZmU2OTE4NzczYzRjMmY1ZjgxOGFjZGZiOTNjYmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYTA4ZTkyNTc5MzRlYTA2NzljZTdhODZjNDg1OWE0Yjc2ZDNkOWVlYWYzMTExN2ZlZmQ3NzBkNDVkNzc5NTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhlMWM1NDg5Mzc1ZTZhYTk1ODZjMmRmNTZmZTQ0NjY5YzI4ODMwZWQxZWU1ZDJlMWIzOTI3YTJlMmYyNDRiOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmOWJkMDVmMzEzMzc4Y2U1MWQ5MGRmNTFjZmQ0NzJjYTA3NWIyNDE2MmQ3NjZiZWEyOTVhOGQ2NjllODIwN2UifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L857-L919",
+          "version": "repo-lines-v1:sha256:bd0bfef556336e0f385630fc3ee993a08d23c25dff28709f03de2b53f771539e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNGM1YTU5YjRjYmY3MzY2ZTljMmMyMzc5YjM1MDNmZTQwYTkwMjMwZTVjMWI3YWJlN2RhNzk0NmY5MTU2ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzN2FhNDE1ODljYWE0MGQ3ZDA0YWI3NmRmNzYwMjJhYWQzN2QxZWFkYjVlN2Q4YmI1MWI2MzZiNTY1YzdkMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3YzUwMzViYzY0OTk0NTNkZTg2MDJmZWMxZTljZDhlYmVlMTgyZWZjYTRlMTZjMGM1YzU3ODc5MDNmZWIzNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxZjcxYjU3ZTM0ZDk5ZjBjMzM5YTMzM2VmMjBiNjYzMzhlMWY2ZDRmN2ZkODhlMmIzYzA5ZDhjYTE1MWVjZWUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}

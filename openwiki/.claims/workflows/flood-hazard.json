@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:09ee79650f31352bca19b53d3197aa3291381d1dce7642c4a0e8c97433bab173",
+  "claims": [
+    {
+      "id": "claim_0351464ea3ac4165bc87605c153c2cc6",
+      "statement": "The direct flood hazard runner loads system and analysis configs, requires SSFHA, passes explicit simulation and overwrite choices to the analysis, logs completion to stdout and returns 0/2/1 for success/argument-or-missing-config/runtime failures.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py",
+          "version": "repo-file-v1:sha256:1de47da47c5be5be53d8d92ecdaee2699e6b71fefb714d37b0a1d0ebcd4a847f"
+        }
+      ]
+    },
+    {
+      "id": "claim_81f4dce1a1b54906ab05a7ab35a497ee",
+      "statement": "Flood hazard resolves four named simulation types to configured TRITON stores and requires max_wlevel_m dimensions containing event_iloc,x,y without stacking an unflattened weather index.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L156-L174",
+          "version": "repo-lines-v1:sha256:b5949da30cc0aacfe4c72f6c3c840c1ad1a8e00c0c449038e113f6ffa620bdd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODdlNDk2MDc3NzI0ZGY0MGUyYWUzMDI3OTcyOTEzYTNiYWE0Y2Q0NmJiMzdhYzkxOTZjMDM5NDVjMDNlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyYmM3OWZhNmQ2M2Y4Y2ExZjM4ZTZjNTEwMGNlYzU0M2Y3MDEyYWU0MjMxMzgzNjdjNmJjYmYzNzI2MjliYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYjI4OGNkYTJhMmU4MTlmN2YzYzJjODQ5ZDMyNjU5ZTU1NTgxYjdjNjMxYmMxOWRhYTUzNDM5ZWQ4YWQ2ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3Y2ZkZDBlZGVkYTQxNzNkMWE2ZWY1MGIzMDk4YjIxNTRiMWY5NWNlOTQ0ZWFkNzkyYWQxM2FmOGZjMzRkZDMifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L32-L127",
+          "version": "repo-lines-v1:sha256:87ca24ce6aaf9f339ffedc5c04b7ebf00083ef2ab731cef9102445815efca5f3:eyJzZWxlY3RlZExpbmVDb3VudCI6OTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkOTE3ZjFiMWJmMTBlYTM5NzA0N2VlNzEwMDgzN2I2MDg2MDhmNWMyNTliYzMwZWYzMmFiYWViMjcyZWQ0MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwM2FkNjFkMTE3YjUxY2RlYjU2NjdhZDczMDVjYmNjODFiMzQxM2Y4NmQyZGFhOTU3ZTM1YjdmNzYwOTQ5YzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1YzFjNDYyZTJhMzlkNzQ3NTlmNWUxYjEyNmY3NjgzYTJiNzMwMTE4ZTE4ZjUxMjJiMDhjZWRlZWI2NTBlMjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5NmJiZjViNzNjNjAzZjI5NWRjZjIxYTc4Y2ZlYzUyMGIzOGJhYTc1Mjk5NDY1YjU1ZTY2YmJiMjY4ZWI2MjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6b1ab5f550514fb9a42575deb266f5c6",
+      "statement": "Watershed masking reprojects vector polygons to the configured EPSG, requires x/y coordinates and uses the first dataset variable's rio transform and grid shape without reprojecting the reference raster.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/gis_io.py#L171-L260",
+          "version": "repo-lines-v1:sha256:fd81154b3dd7ef28f7ec13c6637ee41eda8cff0bd63a53bd976eab87858298bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YjUwMTA4YjgwN2JjYzY1OTA3YzE0MzZkNjc0N2FmNTFjYjJmMGNjOTE5Yzk5NzBjYmQ1ZTM1Njc2NGNjY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NzI4ZDkxZjg2NmY1ZWEyYWZlYTVlMTkxMzY0YTNlODNlM2EyOWE2MzE5YzcwOGFkMTZlYTYzYzliZWNmZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiMmE5OWQ3MjgxN2M4NGE0MzM5M2FiNTg5OTcwMTg0OWIyYTEwZTAzZjA3YzA0MjgyMmM0YWEzNDZjMmZkNDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4cb4b198c8bf47088f5203168d142b6b",
+      "statement": "Flood hazard applies where(mask), retains original masked depth values and event alignment, and merges per-cell empirical_cdf and return_pd_yrs using event-vector generalized ufuncs without explicit rechunk allowance.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L167-L188",
+          "version": "repo-lines-v1:sha256:f069228fa09e3ba9310130906937ae8e5bf5db464fb3913c8fc6d6552b3df12a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxMjY3N2RiZDExYzRlZWZmZjIxY2MxNTQ2MGQ2MmRiYmUwZTExMjFmZTgyZDYxNTBlMmMxMTY5ZDg4NWYxMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2YzdiZWQyYTQzNzg2YTBlMzM3NDlhNGU0YjhkMGJjNTc1MmJjY2Q5Y2VlODQyNzE1N2Q1ZGE1YWExNTFmOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1M2U0YzMwNzcwYTViODMxMzA4ODM4NjM0NGFiNjdlMzM0MGZiMjIxNzkyOGM5YTVjYjBjMjhiMDA5MGRmYmYifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/flood_probability.py#L77-L117",
+          "version": "repo-lines-v1:sha256:5a68fcbda220e0882461fecdf221ad7077503c78ff9cd4ac5639408a7069a322:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDVmMTE4NTdjZWI4MDI3MmI5NDNjMjM3OTc2NWJmMzVjZDM4NzM0OTBlZTM3MjFlNzJjZWFjNDE0YWY2MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMDcyMzdhMDJmOWE2MGZiYzNhNDIyMGJlNWFjMTQ4Y2Q3OGU4ODY1OWUyOTEzY2IxZGY0OTYzMmM0NTAyOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTk1MTg3MTY4ZTg4ODE1ZGI5NzgyN2MxODlkNzA3ZjQ2ODYxYjE3NDYwYWMyZDk2NDNhMWQzZGQ3MzBhODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9517c195658244d29d48dc80d51b2673",
+      "statement": "Ranking copies depths, fills NaNs with zero and assigns originally missing entries the maximum of their own plotting positions; return periods use clipped positions and the event rate n_events/n_years.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/empirical_frequency_analysis.py#L134-L137",
+          "version": "repo-lines-v1:sha256:81f35f40291f8f7a0045c73bb35842ce9813f45ef0c90c01549ca7b06562fc0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjJmNzFmZDRjZmEyNzcwYjI4YzJmZjNlMzc4YmIzZmExOTE3NjE5NmQ2YTU4NDllYjBlYzg1ZTViNWExNjJmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY3MTg5OTJhNWM1Y2E5YjZhZDU1ZmU0NjY5YzJmNmYxYjBkNjk0MDY0NTQ1NjBkYzM4OTM3MGMzMmQzYjMyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTZjZDEyOWQ5ODJiMGUwMDlhN2M3MjM0NDg1YmQwMzUzMzk0MzFiYWU4Nzg2M2EzMjZmZjRjOTMyMjg5YTMyNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYWFhMDZhZTkwNmQ2ZDI1OGM3ZTkyYTc0YTAwZjIzYjE5MGE4NGZjMjkwYzVlNjdhODIyMTIyZjY5NTEwYTY4NyJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/empirical_frequency_analysis.py#L81-L99",
+          "version": "repo-lines-v1:sha256:761c05334d9d38b5faf0625924ca98912d273d58abb62cb5533c0ab3f7bdc5f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjMDUwMjUyNzRlYTJhZTAxOGQwZTYxODkxYTRlZDZiYzI0NzZhZGNjNjZlZGQ3NDRmNzkzNWZmOTExZjY0YjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzMzBhYTYxM2MwMjAzYjA3MGMzNjFhODc2NTI1ODA5MGQ2NDQ2ZWRiNzY3YjczNmIzYTIwOGE5MTAzOWY1NjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0M2IzM2JiZmUzYmE5M2QxOTI1MzJjMDJiYjBhYmNhMzdlNzI1NDkwYWI5M2ZhNjE0NTY5NTViZmQyNzBhNDMifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/flood_probability.py#L84-L109",
+          "version": "repo-lines-v1:sha256:44c695ed2c08d41304de441a7e9dc9c86311b351267275e948d7b32fcb02283a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5OWU2NzFlNDU1NGU2OTE2YzBlZmUyMGU3ZjY5ZTRmN2E4OWJmZWI0ZGNlMTIxMmMwNTE0NGYzNmQwODdlZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU2ZTJkMzQzMTAwN2IzM2RjZDQ3YmE0ZGE5NzdhMGI1NzczYzU3NThiNjgzNTc3MmZjYjViNDM5ODU0MTc4ZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJkZWYzMzMwYmZhY2YwYTRlNmZhNGQxYzc3MzJiOGU0ZGVjNDk5MmRhMTEwOTkzN2UzNWEyZWJjMTIwY2MyNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1b6696a3b00b47da8df07dc723cf1752",
+      "statement": "The hazard analysis materializes its entire result before writing flood_probabilities/{sim_type}.zarr and implements no QAQC plotting beyond a placeholder comment.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L190-L211",
+          "version": "repo-lines-v1:sha256:e18db07e90acdcf443cdd63c7a597f63ff56a458543a03768986aa1d3ce96b6f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMDg5YjI0MWMzZGZmODYyYmNhNTFkMGQwZTZlMzIyM2I2MzhiYTU3MDcwOTMyMDQ1ZDY0ZGJkNzU3NjVlNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDY5ZDU3NDkwZDAxM2ZlODg3MjcxNzBmMzAyMmM1NDRmYmE3M2U3MjQ0MjNiOGFhZTE3Yzk5Mjg2ZDc5MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjMjg0NGQyZjk2ZTFlMDQyMDg5NTM4YjkxNGZlZTY3YzE4OGFiMzBmMDJiNmM2MjQxYWQwMDcwMWRkNDYyNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_39d180f94f824bedab3ef5da22192cda",
+      "statement": "The shared Zarr writer checks existing destinations after the hazard computation, uses numeric Blosc/zstd defaults and unconsolidated writes, and deletes an existing store before overwrite without rollback.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L199-L209",
+          "version": "repo-lines-v1:sha256:659b6204fb12451dfd0a251cab5d855c3837149118a243f817fcbf482ce3c34b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4NWUxZjA2Njk4MmFmMzZmNDAwNGQyYzAzYTQ0OGUyMjQ2ZjNjMDRjOTBmNmU0MzQwMWMzYWEwM2U4NTU2OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjOTcyNzQwMmZlOGI1ZTBlN2MyMjI1NDkyZDRkYzYzYTlhZmZjNzI4YmMxZDMzZjVmOGMyMTI5M2UxZjQ2Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwNjQ0ZDNlNmExYjM3NzM4MjI3ODAxZTFlOGQwYjY2YzgxZmE4NDUwMzc0NjI1Njk5MzVmZGM2MTNkMmNiNTUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/zarr_io.py#L112-L144",
+          "version": "repo-lines-v1:sha256:92472f8254fe732e3ea0e6874da35c2f50a9498157b68001c01f9c887514493a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNzcyMjc4MTQwMjlmY2I1ZTdiOWUxMDRlOTUwNGZhMmFjMmQwMTRkY2Q1NjhjMWE2ZjViNjdiZTcxZjgyOGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5Mzk3ZWExYjYwMmUzZTIwNzJmYzA4ZTg3MTEyYTRlZDcxYzJlNGYwODY1ZjQ5ZDg0MTk4ZDIxZGNjMDE1MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1ZGY3Y2Y2NWY0MWY1NDE4NzA4ZDkwN2EwOWFiMTkxZGFmMzliMTM1YjljMTg4ZmY2MTczOGY2N2Q1ZDlhNjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZmYjk0N2NkZGQ1YTRmNDlmZmU0MGRjZjAxZWY0MmU5OTQ1ZTk5NjFlMmExNzZiZDk4MDhkZTQ3ZDU3Yjg1YzYifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/zarr_io.py#L53-L73",
+          "version": "repo-lines-v1:sha256:4c1b06eac36429b93a78b99ccb7db33f72fb334352a7a9b84e2820dbd7462589:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYTVjNjZlMTdiMTQ1Mzk3ODM0YjhjODU0ZGM0MTkzZTIxMjUxODBhODk5NmExNGMzMTg4MzMyNmIyZWZiY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhN2ZjMGI1NDFlODQ3MTA5NWJmZDBkNjlhOTM1NGQyMGNhNjRiYzE4NDA0M2IwYmI4ZDNhMGJkMTE4YWYwNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI1ZDU1M2RmZDc5MGJhODZlOGI2MzJkZjFlOTNlMmMzYWJmMWQ0MjIzYTMwZDE2NzAzM2FjZjdhZjQ5YmZkYTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0MWNiZDI0YzJlMzc0YTAxMzJkMzAxMjgwMmM2MjgwOTJiNTY3ODE2NDI5MWE1Mzk2ZjIzNGEzZjAyNTQyMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc58b32b06e24be59cf3f9d993a441b8",
+      "statement": "Hazard masking preserves NaN depths that bootstrap assembly rejects, so a successful hazard output write alone does not establish bootstrap input compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L167-L174",
+          "version": "repo-lines-v1:sha256:a947ae42289f1f848cf6f6479c8c702864928dd8f7c394756f46d830a9983bf7:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjEyNjc3ZGJkMTFjNGVlZmZmMjFjYzE1NDYwZDYyZGJiZTBlMTEyMWZlODJkNjE1MGUyYzExNjlkODg1ZjEwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDJiYzc5ZmE2ZDYzZjhjYTFmMzhlNmM1MTAwY2VjNTQzZjcwMTJhZTQyMzEzODM2N2M2YmNiZjM3MjYyOWJhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzZjN2JlZDJhNDM3ODZhMGUzMzc0OWE0ZTRiOGQwYmM1NzUyYmNjZDljZWU4NDI3MTU3ZDVkYTVhYTE1MWY4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdjZmRkMGVkZWRhNDE3M2QxYTZlZjUwYjMwOThiMjE1NGIxZjk1Y2U5NDRlYWQ3OTJhZDEzYWY4ZmMzNGRkMyJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L175-L183",
+          "version": "repo-lines-v1:sha256:b2f13b66b91476e0a88cec2d40d1235d549063d0286fa5c40677a28843625341:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmJlODY4N2M3OTlhYTEyNDFjMWI0ZTc4ZjhhOWQ1Mjk0NDM0Y2IzZWU4ZWY3NmY1NDUwM2MxMGI3YTFhNDcwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDAwNDhhYWExNDNiOTg1ZTEzOTVhNzJiZGE0MzI0MDc0ZGI3MzQ3ZDA4YTJmOWVlYjYzYjI3NDI0Njk0NzUyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzMwZGUzMTA4NmNkMDM3OWE4YTRiN2E1YjUxYTk1YTM4OTlmNzZlOGMzZWNlMDQxNGZlOWE2OWJkZTc0MTlhNSJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/flood_probability.py#L111-L117",
+          "version": "repo-lines-v1:sha256:0db9aea977c284d5dc3fb5779c4d300454d3a4c97acf344067425c3494862b3e:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGYzNWFlMjJmYWVmYTFkNjE5ZDFkOTBhZTRiNWVlYjc1NjNiZGJiZTU3ZDgyZmZkMTU1Y2U3ZjFkYmJmMzUwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzIwNzIzN2EwMmY5YTYwZmJjM2E0MjIwYmU1YWMxNDhjZDc4ZTg4NjU5ZTI5MTNjYjFkZjQ5NjMyYzQ1MDI5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTJiYmIzYzc5YmE1NmZkZTZiMDE3NDU2MzQ4YmQ2ZTYxZWY4NWZmOGE3NmRlN2U0NGIyOTAyNWYwMWI2MDc4ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}

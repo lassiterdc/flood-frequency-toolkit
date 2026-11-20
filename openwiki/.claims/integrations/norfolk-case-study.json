@@ -1,0 +1,160 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e2aa4bcf581c002668358d60ec0059e4010dfb2f78c49363c14db1bec5184985",
+  "claims": [
+    {
+      "id": "claim_d3954e4ff4ae4b04894a041fa27219b6",
+      "statement": "The primary Norfolk combined SSFHA config references six alternative analyses and shares a project output root while identifying itself as ssfha_combined.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml#L1-L9",
+          "version": "repo-lines-v1:sha256:2a7af2f4a2730cc0800fcfe9cb0aa93a6082ec94bb305a2b4b8daa6b27de06d0:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJlY2Q1ZDhiMTk2ZjQ2YzIwNmM5ZTc2MWVjOWFkOTdkZDI4MjAzMWUyODAyODE0M2EwOWI3ZmJmNjdlMmE4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQ4Nzk4YzUyNWQxMTg5ODllODQzMzk4NmJmM2RhYWUzYzExZmE0YWE0MDE5MTUyN2EwYzEzMzc1MDAxZTdiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGJjNjk5NTViMjlhNDVkNzcxOWE1NmM0NzA3NTQ3ZGVkOTY4NDJjZThlMjFhNTBmODRhYzhlZDA1ZGUxYTMxMCJ9"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml#L148-L158",
+          "version": "repo-lines-v1:sha256:9890d1ad599923c89c3fcb6e8f95bcd849d68e4326859185c46d12d8a69b2246:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzEwYmYyZTA1ZjhlZWNmNTBjY2E4Y2ZlOWE4Y2I0M2YzZDdhZWUyY2E2YmRkZTI0NDVjNTU3YTQ0M2Q1OTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZjFjNjg5YjNhNzBiOGFkZjkwOTNmNTdiYmQ4NDVmNDFhMjUxNmVlMmFkZmM4OTlmMGE2OTkzODBmZTc5YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYmZkN2I5MzFlZWMwOTEwM2UwOGQyMGI1MWNlNDRhNTI5OGFkYzIyOGVhY2Y3NjM0NzYwN2ExMDdlNThmZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a6e56d2fba942fc88bbc667882ff4ad",
+      "statement": "Norfolk configures 1000 synthesized exposure years, primary rainfall/stage event statistics, 500 bootstrap samples with seed 42 and quantiles 0.05/0.50/0.95, and 18 observed years under PPCCT.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml#L11-L30",
+          "version": "repo-lines-v1:sha256:475c53e11e8e2289ce4716e248f9921cd73030266ef938db40e14aaa66bf4642:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YzMyZGExODQ0NTdmMzYyYzhlNDE5NmE4ZTc0NmQxNzAyOWRmNWQ0NzU5NDIyYWVhNDEwYmVmYWU1MjZhNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlM2EzMTk0ZDdiNGNmNmZlMWZmOWI5YTI4YmIwMDAxMzRkMzZmODc5NzM3MDJlYjUzMWM5NWQzMDMyN2ZiNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOGJhZjNjZjczZDE5MzA5NTdkZWZjMWIyODc3NjhkZTRlNzBiYzVmNmQ5MjQ2NTRjYWJjNTgzNjlmOGRlOTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjODYxODk5NjVlNzJjNmI3MzQyNjZjZGFlOTdjNDViMGY0MWY0NmQ1ZGE3MzM5MjFmMTlkODYzMDk4ZGQ1ZDYifQ"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml#L121-L141",
+          "version": "repo-lines-v1:sha256:04eec24fffd77676c899155dc43b214866f43b2b06373fa400aeed7101acfdbb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdhMTE1Yjk1Zjk5NzRmNDlmNDhmMmZjZDU2Y2IwMjhiNjgzOTFkNmI0OGY2ZGNhMTUxZGVhNmVhNTYzOWNkMDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0YzEyY2NlMjQwOTJmODcxNzg4ZDNhNWQxNDhkYjcwODZjY2Y5ZDQ4NjJmNmQ4MjU1MmU3MDdhN2U5OTljYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyZmFmM2IxNjI0N2E5Zjg4YzE0NTRmNDdhMGVmMzY0MTU2MDRlZTkxZmMzZDM1MDE2NzU0Njg0ZTMwMTUwOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2YWU0MjM4ODI5MzEzZjJmNjQ2MzJiNTFkNjIwMWQ5ZDY3YTlmYmYyZjU5ZmNjYmFiZjBhOWU0Y2VlYWRmM2QifQ"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml#L54-L78",
+          "version": "repo-lines-v1:sha256:ead35655a7755df2c9ffe5cfaddebc1ce459ee9962e50b18e4234fe5391d54a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZjE3NmU0NjlmNTMwZDMxOWY4NjM5NmM5YjA1ODhjZmVhMzczNzE2YTgwMmYzOWZjNDU1MmZmNjk2ZjI2NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzMWRiZTMyMGVlNWIyMzNiYWQyYzY3NmNkOWUxYzc5NjQyNTIxNDcxMmM3MjZhNTYwOTA5MmY3MjdlZTAyOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NDMyYzU3MzI2NzFiYTI4NDkwMTlhYWI1MmNjNTc1ZjY5YzBmNWJlODNjZGU2NGE3OTI3MmYzYTEwYjZhMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhMDQzMGI2Zjc5ZWI3NjEwMWMxYjEwMWEyMDE5MWM5OThkYTI2YzVlYTA2Mjc3YWY3ZDMzNDI0ZTViMjU1YmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0244ea83ee96409c8f5bafe36df875c6",
+      "statement": "Norfolk system configuration uses EPSG:32147 and external staging paths for vector data and a FEMA raster paired with a 100-year return period.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/system.yaml#L7-L41",
+          "version": "repo-lines-v1:sha256:3957db2303d4d66ed4a8cc85c85b8ab7e19c1b1a7952af1092e730bb223636d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYzVhZDg0Y2QzZDI1ODAxYTUxYTIxY2FiN2YwMGE1OGNiNGJiODA4N2E5NDNkZTFhYTg5MWRlMWFmMDY3ODUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYWYzNzc3NTM2MzU4NGEzODQxZTgzODI1MTk2MTFiZGU4M2FiNTliMzBlMTUyN2ZlZjQ5ZjY2OGI2Yzg5YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YWFkODJmMDRkZDZmZjlkODU1YjEwMmU0M2EwYTI1NDAwZmEzNmU5MTAyNzhkODBhZTZiMDE1NDNmY2ZmOGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OGM3ZDM1ZjYwMDZlN2U1Y2NlYjdlMTRhY2M5YjM4M2JiNWM4NDYyMGIwYjNjMzE5NjQxY2I5MmZkZjRhNGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a166699e33a4e0f909da5c974dc4b4a",
+      "statement": "Comparative rain-only, surge-only, and TRITON-only SSFHA configs put their selected model store under triton_outputs.combined, so the current resolver requires sim_type=combined for those shipped files and fails for absent scenario-specific fields.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_rainonly.yaml#L27-L31",
+          "version": "repo-lines-v1:sha256:f20d6dbbd51373ee43ace50c3d61bd4a82f194e01bc62c9ecde5fa9872fc8e1d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIzYzNmMWQyODQxYzJjOWU1ZTE3MWJlZmM0OWQ2Y2QxNmY0MjE4NGIxZmM5NjMxNDFkMzg1ZTEyNTY1Mjk0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWZhYTFmOTQxZGEzZDI5NzIwMmY1ZDFhMWY0OTA0OGEzZmRjZmFiYzgxNjU4NGM3MWMxODZlZGE1MjUzYWJmOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwNWM0YzFjN2UwNzMwODMxYTBlZTQyODZiN2MzNzhjOWM3ZGM5ZmU1NjkyZGE2YjFkYjQ5ZWZlYjcwMmE0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmRmYzk0YjMyY2RiNTkwNTI2MWUxOGUxOWZmMjA5Yzg1MDM4Mjc4NjJhYmFkNDk2MzNhZjJlYThmYzY3MzgyMCJ9"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_surgeonly.yaml#L26-L30",
+          "version": "repo-lines-v1:sha256:8c29df0afd8ea78147c3c7f71504f609937c00f9c2c2676c700d6fb6be15c6c0:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIzYzNmMWQyODQxYzJjOWU1ZTE3MWJlZmM0OWQ2Y2QxNmY0MjE4NGIxZmM5NjMxNDFkMzg1ZTEyNTY1Mjk0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTVjZjg4MDA1NjIyNmViYWM2NGMzN2FkNjMyZWE1ZDhmNjlhYWVhMGI0N2Q5NzQyZDMzNmM2YjRjZDAyZjZhMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwNWM0YzFjN2UwNzMwODMxYTBlZTQyODZiN2MzNzhjOWM3ZGM5ZmU1NjkyZGE2YjFkYjQ5ZWZlYjcwMmE0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGUzNGU4MDFlYWMxYzg3NTFjNzM4NDQxOGFlZGM1ODFiMDJmYzM5YmI4OTdlYzMyOGYyMDBiODQ1YzRjOTZhMyJ9"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_triton_only_combined.yaml#L29-L33",
+          "version": "repo-lines-v1:sha256:fc3ff040a58ba878f986aa46585622181bba00d7f3054863fa0a74a827da047d:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmIzYzNmMWQyODQxYzJjOWU1ZTE3MWJlZmM0OWQ2Y2QxNmY0MjE4NGIxZmM5NjMxNDFkMzg1ZTEyNTY1Mjk0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjg5MjA2NTU4NGMxM2FiNmJlMjhlMGE4YTUyOWY2YTY1YTNmNGEyZWY1OWE3ZWEyOWQ5YmU1MGY5MGQzMTkzMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTIwNWM0YzFjN2UwNzMwODMxYTBlZTQyODZiN2MzNzhjOWM3ZGM5ZmU1NjkyZGE2YjFkYjQ5ZWZlYjcwMmE0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGQ0NTQzYjczNWM0YmZkYzFkYzdkMDFmOWVkYTMzZGE2NGU1NGI0OWYzZGIzYTgwMWNlNTJkYjg0MmQwNzI0NCJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L35-L83",
+          "version": "repo-lines-v1:sha256:a80432e4d6b0032107f680d923047314aa53282ab468688d2d22671cd7569c88:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY4NDczYTU1OTgyZTQwMmFlNDY4NjI4NGJiYTVkOGEyMzNlYmIzYWVjMDU3NWY1MjI3YjUwMjkxODFlNWI2OWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMTE1NjdkMGNjYzhhZTdjODUzODAxMjZmNDllNzc2ZTk3OGEyZjY2YzliNWM0YWNkY2NkY2VjZGQ4NzMwNDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4Yzc4YzdmNTY2YmUwYWIyMDMxODA2MzNmZDAxOGRiNWZiZWFmMDNlMDgwZmQ3MGM5NjU2NWQ2ZGZmZTcxMDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4MjFiZDdlMjFiOTNmNDY4MTZlMTBjNjJlOGFkZDNkOWNiZGY0OTU2NGZkYTQxOTQxOGU1MmEzYWZmNzMwYTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_94e50d3568c745cdb33161d35c9d95c1",
+      "statement": "Norfolk BDS configurations describe separate deterministic combined/rain-only 24-hour and surge-only 6-hour scenarios with one output store and one time-series file per config.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_bds_combined.yaml#L1-L26",
+          "version": "repo-lines-v1:sha256:1200f42f307c32cfd8b6900ef60f2021fd6c868a9c5303c9b32f6bcfa969fe04:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkM2YzMDE1Yzk4YjZiMDFkM2M0NWM1NjllYWNlMmYzNWZkOTQ2MmIwNTAzNzEzMWE3NjBkYzZhNDcxODk3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OTc5ODdmNzI1NGYxNWZkZDc1ZWI1ZDc1MTI2ZDYyNmE3NDllNzJmOTVjNWQyYTkwMjE0YTgxMTk0Y2Q4Y2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZDEwZGQ0NmNlM2I1MjkyN2NiMTJjZGQ3YTQwODM1M2VmMmE3ZjYwYjg2Mjk2MDI3N2U5MDNhNjFkMzEwYzYifQ"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_bds_rainonly.yaml#L1-L23",
+          "version": "repo-lines-v1:sha256:b5ce9c95e930ae312f818cfbd694e4821cf28947a93108c3bc3193909df8691c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0M2NjNTU5Mzk0NTM2MmQ5ZTliZDJkYjgyMjBjMmM4MTRmYzFmOGUzYjcxODAwODNmMjQ3NzgwYTAwNzI1MWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiZTk5NWVlY2Q2N2Q2N2Q1NGQ5M2NlZjFlNmRkNGFkYjUxZDE3MTc2ZTIzYTVhYjM3Y2NiYjkwNzhhMmEyZWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZDEwZGQ0NmNlM2I1MjkyN2NiMTJjZGQ3YTQwODM1M2VmMmE3ZjYwYjg2Mjk2MDI3N2U5MDNhNjFkMzEwYzYifQ"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_bds_surgeonly.yaml#L1-L24",
+          "version": "repo-lines-v1:sha256:b5e3ef435a4b689577aa3be172fb3aa94105b92b5bae26017516f3ea376acadc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3NDVmYmVmYjk0Y2M3MTg3YTJjZjE4NzY3NzAwZTdiMTM0NGRiZmM4NzkyYWU5NTdkYmY0OTYwZTc1NjJkYjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMGQzNTg3OTRjYWI2N2Q3NTIxYmJmMWY1NmY1NWVmMjI5NmM2NzU5ODY4ZGRkOGFiNWNkY2NjMTFiNGVkOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlZDEwZGQ0NmNlM2I1MjkyN2NiMTJjZGQ3YTQwODM1M2VmMmE3ZjYwYjg2Mjk2MDI3N2U5MDNhNjFkMzEwYzYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a533518d381e49519456b0ebf2923cb9",
+      "statement": "The portable Norfolk template requires data_dir substitution and expects system.yaml at the data root and alternatives in its configs subdirectory; substitution does not acquire data.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/config/loader.py#L37-L50",
+          "version": "repo-lines-v1:sha256:ae6d655b534e1a0d51b76ae25ad5ce9379481ca9c9259a665548a216495c5351:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkMzRhOWRmNzc5Yjk1NjZiMDRhZDJiOWU2Y2RkZTNiMWQ1ZTZjMWE4YzhiOTdhYjdjMjhhN2IxM2EzM2JkNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYWNkZmU5YThhZDkwZjhhY2RkMGQwODMwZDAyNTliMzY1MTliMmYyYjNiZjM5OWI2ZmIzNDg0Njg3NmY4NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3OGY0NTFjODYyMjM3N2JiYWYxOWE1YTZjOGY5NDg1YTJmYTBiMWJmMjMxNzQyYjQzMWE0ZGM0ZGFkMDc4Y2EifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/examples/config_templates/norfolk_default.yaml#L1-L18",
+          "version": "repo-lines-v1:sha256:82f829dde531feeaa20de85d6b75f2282991fa83be683476b73bed4502f00cb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5ZWYzOWFlYWMxZjY3OTU0ZWZkMGJiOWY1NmVhZjQxYThlMzUwNzc4OWU2MGNjN2U0ZWJiMjRiMmFjZTU2YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZDM5MzlmYzNiM2Q5ZjIyODM1Nzk5YjE2OTE0NTAxZDEyOTc2YzA0N2NjZTRmMGY1YzMyMjViZjQzZGQ0NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjZDNhMmY3YjIzMWQ0MmQ0MmEwZjVjOTdiMzY4ZWRhZjg5MDg0OWVkOWUzZjdkNTEwMmMxNTIxZGMyNGZmZjYifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/examples/config_templates/norfolk_default.yaml#L82-L89",
+          "version": "repo-lines-v1:sha256:c83a482b1ac04a17e5067b25dc64e17c515d78fd26414c296ec6aef69e9c492d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIzMTBiZjJlMDVmOGVlY2Y1MGNjYThjZmU5YThjYjQzZjNkN2FlZTJjYTZiZGRlMjQ0NWM1NTdhNDQzZDU5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlmNDQwYTA3NDg2MmUwZjQwN2ExMGI1NGUzN2ZkOGQyODNiMDYzNzJhNzZlNmM4NzQxZGI3YTQxODE5NzQ0NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzFiZmQ3YjkzMWVlYzA5MTAzZTA4ZDIwYjUxY2U0NGE1Mjk4YWRjMjI4ZWFjZjc2MzQ3NjA3YTEwN2U1OGZkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8f36d45cf22c47d4ad79820a2076b1ce",
+      "statement": "The Norfolk registry has no published resource ID configured and its ID accessor raises ConfigurationError; download infrastructure is deferred.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/examples/case_study_catalog.py#L1-L45",
+          "version": "repo-lines-v1:sha256:e3406165f2d880bdd97425c88e9dd866517636f12cdc634c2e473e963863f4df:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzViOThmYzAwOWM0NTA2MzlkNDZiZWQ2ZDQxMjM5YWE5YjhkMmZiNTVkZTRkMjhlYzM5NDk2NjNhYjYzMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYmFmZWQ0YWUxODExZTU3ODIxNzkzMmMwNTQxY2EwMzk3MTBmNjE0NzE3MTQzYjM0ZmZlMmVhNjZmNTNmMzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhYzM5ZDU1YjFjNDA5YWVlN2MzMThhZThmZWU0ZjEyOWVlODM1OWViMjczNjU3NWJlYmI4MDcxN2E1Mzk2OWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f953c0e989745c9af8751ee0ca15486",
+      "statement": "Norfolk's README contains historical inventory and obsolete schema/run guidance, while the current package initializer exposes no run API.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/README.md#L35-L43",
+          "version": "repo-lines-v1:sha256:389f5766fa9e7fef67ba7e606b1786e4c368f58cecb0f7fa742d80f0b25115d9:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjYTE0NWIzM2M5MTJiYjE3OTdiZTUyODA5NDBjOTVjMTIzN2QxZDJkYTc2ZmY5OTE3YzllNTA3MmVjNzA3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzVmMDQ0MzNlNTdhYzI1ZGIxNDMxMWNmZjY5MTZhNGI4ZmY0YjQwNzkxNmJiMzMzMDU0YjEwMmEwZWIxNzI3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJkNGQzMzYyYzZiYzU5NmM4OTA0ZGMxODI1YThiZWYwOTNjOWI5MDU4NjQ4YjRlZjE2ZjNkN2MwYWM1OTUyYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZhMGRlY2E4MTk3NmU3NjkzZDY0NmU1MThlZjk4ZDRhYzVmOGUzNzAxMTVhNDkyY2Y3YTNlNmFhZTZmYzU2MSJ9"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/README.md#L6-L12",
+          "version": "repo-lines-v1:sha256:93bc628e1ac738db69a23bb017bac1f51ba434740111519f704ed49faa801aef:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmVmYWU2ZDY3OWVmZGJjYzU0MzBlOThkMmZiZDkxMmE5M2E3N2RiZThjMDUwOGJmNDA5MWVjYmRkMjZjYzY0YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2IyZTg2Njg0ZTAyNDIyZmNiYTJjNjEyNGVkYThiNzY0NzZlOTJjNWFhNzM0ZGUzZTY5MjlhOTgxNjkwY2NmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDIyZWNjNDhjZDVmMDRkNTY5YWM0NDkwYTcxNmRlNzkxMTU0Mzk1MDdkYmNiYTNmMDJmYzhhNjY0ODMwZmJlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2ZkZmYzM2VkMGRlMDU5NjJhNDllZjRmN2ZkOTFkZDY4YjhiZDMyYTcwOGYyYzRhMWQyYmUyYWU4NGE4NzVmMiJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/__init__.py",
+          "version": "repo-file-v1:sha256:fdc4185815634124ddb8a43dce862c46d184377ade809211e4f808a739629c0d"
+        }
+      ]
+    },
+    {
+      "id": "claim_1f15660563fb4beaa1897684de7c1f4e",
+      "statement": "The primary Norfolk YAML enables flood risk without its subsection and specifies a FEMA tif path, conflicting with the separate preflight's required risk subsection and vector-extension validation of FEMA paths.",
+      "evidence": [
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml#L117-L158",
+          "version": "repo-lines-v1:sha256:f10497d2932f83f5ceb57a9e56a373eeff5917649dabb1d15e8ce5ac76082c8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MzBmZmIzNGRjNjJhMDEyMDQwZDU1NzNmOTVhY2Y1YTA1YWVhMTczMzlmZWQxZjA5ODkxYmRlMDU0MWFmOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZjFjNjg5YjNhNzBiOGFkZjkwOTNmNTdiYmQ4NDVmNDFhMjUxNmVlMmFkZmM4OTlmMGE2OTkzODBmZTc5YWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjljNThhZjFiNjFkOGJhODBiYTNmNzhjZTk2OWUyZjI5OWNmNzM5NzgxYTNlMGY4ZGNjNmFkNDRhZDUzZmI1YjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://cases/norfolk_ssfha_comparison/system.yaml#L38-L41",
+          "version": "repo-lines-v1:sha256:2f2ae4572780ca843ead6e2681b8e0b5413cdffab00c369ae5ed610ae3a03d24:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdiZTYzMTg3MjNlMWY0YTNkNWMzMWM3MWJlYzNiZTk5MTQxMGFjMzcwMTRhNTVlY2EzM2NmMWM4NTY4Yjk2ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNhZjM3Nzc1MzYzNTg0YTM4NDFlODM4MjUxOTYxMWJkZTgzYWI1OWIzMGUxNTI3ZmVmNDlmNjY4YjZjODlhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDY2MDFiOWE2M2FmOTIzYjYwMzE0YjgxMWVhZDAwZjM2YWE1MTkxZTMzMDZhYWRhYTVmZmYwMTI4Yjk3NzhjZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDc4YzdkMzVmNjAwNmU3ZTVjY2ViN2UxNGFjYzliMzgzYmI1Yzg0NjIwYjBiM2MzMTk2NDFjYjkyZmRmNGE0YyJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/validation.py#L214-L246",
+          "version": "repo-lines-v1:sha256:b4972f0019adc70c5cb54a84343d257dc0f07c3feae4f2499ae254dd87dee5e2:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxMTg0MTk0NjMwMjExMzdjODhjY2EzYjllMzMwMWFjMjFiNTQ0YzA3MTVhZGVkMTQzN2FhN2EzYjgzNjQ5MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3NGQ5OWE1YTJiNzBhMGY0NTZjZDEzODQ3YTljMTQ5YjFmMDUyYjUyY2M4MjgwODgyNTE4NjAyZDNjYzllOWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZDY0NzdkMjI2OWFhZTI4MzQwMTE3MWQ4ZGU2MWU2MDMzMTdlYjRiYmU1MmUxYjcwNTUwZTA4Nzg5ZjViZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0ZjBlYzZmM2I2ZDVlNTc2ODRlNjFkMDk1NWJmNzdjZDg5MzllZDliNGZkOGQ4NjZlYzdiMjU3YTA3NjMzNTEifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/validation.py#L357-L364",
+          "version": "repo-lines-v1:sha256:ea15f490b4ff16964b961d8147d5115e792de3b187f1c26fb1c7efef3bceeb17:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQxNWY3YzhlYzZiZGFjM2NmYmNjODYwYTUzNDhkNDBlY2UwMzA2NWMwMGNkOWIzMmY4NmYzZjc0YjI4NzExMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM2Y2I0NmJhYzY1MDY0OThjOWJlZTVkNjkxZWFhYzY1ZjkxMDgzZDEyNDdkOTgwYmQ3MjlmNzlmNjc5M2E3NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGRhMzg3MzBkOTMxMDZiOGM4MTY1ZDQ2MjRkMjgyNmFiOGY4OGRlMzRlZWQ3NGYxZGZjZWRiZmY5OTVkY2E5MCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}

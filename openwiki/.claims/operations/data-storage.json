@@ -1,0 +1,100 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:41b7541fe584b556c24e67eeaa96f5ae34e06ac1097f3b2d9b67dd040c013cc6",
+  "claims": [
+    {
+      "id": "claim_6c2b56a3aee4460aa5960e5579fa903b",
+      "statement": "ProjectPaths derives per-analysis output directories under output_dir/fha_id, rejects an unset output root, and creates all fields ending in _dir.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/paths.py#L85-L139",
+          "version": "repo-lines-v1:sha256:47556daa4b83ef38f0203db61bafd1a4fbb4f4b2b2b85c2a91c486872d96e77e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGI0NTNmNWUwYzkyZDVmNmMyNTFhNWVhMTk2MGQ3MmYzYmQwNzk1NmFlODU3ZGEyMGUzMWE4OGM1NTk2OWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2OWVhMWEzYmMwYjJiN2U4MzZiYWJhNGZiZTUzNGIwYzBkODk5OTRhZmFjMWIzNjY3YWNmZjgzYmY1M2E2YjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmODIxMDBhMWZjMmM3MWJjODY5MWUwMDQxYzE4ODkyN2QxZmMyNDNmZWI4ZTQ1ODE5ZmFlOTEwMjRjYjI5ZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7aaf05c399834d46a021a2ac1424bcb9",
+      "statement": "Flood hazard validates max_wlevel_m dimensions event_iloc,x,y, opens input with automatic Dask chunks, masks depths and computes the complete output before writing flood_probabilities/{sim_type}.zarr.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L86-L211",
+          "version": "repo-lines-v1:sha256:cf9d00becbe938122558c2745cebfca97591c6c442c40514f26841b7b934efb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTI2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI2OWQzODYwNWU2MzhmNTQ2YzZlZGZmN2YxY2FjM2IyYmM0Y2JhMmJiNDQ5Y2JkY2Y4NDFmMGIxMmJkMTE5MzZmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIyZjQ2OWQ1NzQ5MGQwMTNmZTg4NzI3MTcwZjMwMjJjNTQ0ZmJhNzNlNzI0NDIzYjhhYWUxN2M5OTI4NmQ3OTAxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlODBjZjc3MTg1ZjVlNDgwN2VmOTQzZTcyNTM1MGRkYWVhNzhiNGE0Yzg0ZDVlOGM5ZTg1MDJjZTliNjk5MjY1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec78fcd1428a414c8911cfabcfaecc5f",
+      "statement": "Shared Zarr I/O uses unconsolidated access, numeric Blosc/zstd encoding by default, and deletes an existing store before replacement with a 30-second deletion deadline; deletion retries and raises DataError on timeout.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/zarr_io.py#L53-L238",
+          "version": "repo-lines-v1:sha256:36158c57a586119c0bd391ce3f32432fc8942e99f70e568454c44b57f89fdf18:eyJzZWxlY3RlZExpbmVDb3VudCI6MTg2LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhZGE1YzY2ZTE3YjE0NTM5NzgzNGI4Yzg1NGRjNDE5M2UyMTI1MTgwYTg5OTZhMTRjMzE4ODMzMjZiMmVmYmNmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzMGMxZjE4OGYxNDJlZDdhODI0NjgwYjIwNzE3MmM1NTE5YmM2MTRhNDhmZGE3Y2YxNjdlZGI4ZGRmNzk5NTZjIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJiNWQ1NTNkZmQ3OTBiYTg2ZThiNjMyZGYxZTkzZTJjM2FiZjFkNDIyM2EzMGQxNjcwMzNhY2Y3YWY0OWJmZGE4IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_7fd6b68dd26a49278ddfa71e73b5005b",
+      "statement": "Shared NetCDF I/O opens datasets without explicit full loading and writes through h5netcdf with default numeric zlib/shuffle encoding, wrapping open and write errors as DataError but providing no overwrite guard.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/netcdf_io.py#L25-L115",
+          "version": "repo-lines-v1:sha256:2204a9946bb5df364151e0da9f7e5672ed76392b1d211e713d66198184cee47f:eyJzZWxlY3RlZExpbmVDb3VudCI6OTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNWUzMmE0YmUzMzNiY2FlMmZjYzExMGU1NDU4NGJjZTUyMmNiMDQxNTY3NTJkYjg1ZTY0NWI4ZmVhN2QyMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5Mzk3ZWExYjYwMmUzZTIwNzJmYzA4ZTg3MTEyYTRlZDcxYzJlNGYwODY1ZjQ5ZDg0MTk4ZDIxZGNjMDE1MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1ZDI4Nzg5NDk1MjAyZmUwMTg5ODc3MjUwOWNlN2Q4OTI2OWY4Mzk5YjllMzcxZTQyYThhM2M5NzI1YzQzNmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c3e9831a4054d5bacf86b6126970504",
+      "statement": "Event comparison normalizes legacy event_number mapping columns, requires full event identity columns, performs a many-to-one identity join and rejects unmatched events; its DataTree outputs bypass shared Dataset writers.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L405-L523",
+          "version": "repo-lines-v1:sha256:bd1de783b8f2aac419c674b3545a3abdcb288ada25a47843a03fc2c599a05816:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJiOTE3YzQ0YTk3YzgxMjZlM2FmYWRlZDZmNDMzMGM3NmQ0NzQzMDQ5NzFkY2UxZDQ3MzBmODU3ODhmMWI0MmU0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2ZDcxM2U4ZDA1NjY0NzgwMzVkYjVlMTA0MGFkMzg4NjI1Y2VjN2Q1M2UwZDMzZDFkMWNjNTA0MGY0MjA3ZTYzIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI1OWYxMmQ1ZmJlZWE2MDQ2NDkxZjhjMjEyNmUxZjA1YTA5NTU5NGFhYmNmYWZkY2EzNTQzZGVhZjM0NWViOTc2IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5MTUyYjQzNGVkMDY5MWQ4NTdjZDUxNDRkNjA4ZjY1MTg0YzgxNzJhNmRkODFiMjE4MGVmMTg2ZDA4YzZlNTdhIn0"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L59-L162",
+          "version": "repo-lines-v1:sha256:fdd1e75e35595ebbc3b57fad137f63da686f1a269cdb4749cb2ff9f513fcdb9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhNjA2ZmNlZTRlZTA3MWYxNGY1OTI5MWZkMDRmM2VhNWE5MWRkYzdlZDVlZWQzZDE1MGY5MzhhZWIwNzUzNWJiIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIzZDZkOGQ2YjMzNTcxZjI1ZmUwMDJkMjVjMzRmNDcyODBlODVlODFjNDRiOTZhNTZiNjI3NWNiMzRiNzBjYTFlIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIwODI2NzZjODg4YzFhNGQ5ZmE3NzJmY2RjMzAyZjc3M2JjNzI5MGVlYmZmOWRhMzZhMzlmNDRjMzIxMTk4Mzg1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5MmUzN2EyZjAxYjdjNDQ1YTU0OGVjYmQ5MWEyNGExNDk2NTkxYjFlOGZhNmRiMzRkNDRlZjZmNGM3MjIyNzkxIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c44f4fd8629e483a8dd31f1a37915272",
+      "statement": "Bootstrap reads mapping CSVs directly, materializes assembled samples, writes zero-padded sample paths, verifies expected samples before lazy combination, and rejects computed quantile outputs containing NaNs before writing the CI store.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L181-L245",
+          "version": "repo-lines-v1:sha256:fe6b8ccb9aab70abda148d81459404e038ed3a0e24b12f41e28d3020ab32e842:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NDNiZDFlMjIxNzAxZjJjZTliYzk0MWI5NmFiNTM1NjJmNjhlZGVkMTljZTNiOTg0ZGE0YzM2MmFmODM3NTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOTQwOGFhODIyZDllMjE4MjM1OGNkMTNkYTMyNDhiMDlkNzBmMGI5MGQ1ZWU2MjdlZjkyODllODg2NjdjYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzZjRhY2EzZDI1M2E2ZWQ4Njg2MTAxNGU0OGQxMDUzNGJkZWEwZTBmZGUzZTFkZjRjOTQyYjMxODE2YTlkNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZjE0ZmJiY2NlMDU2OWQyZjUyNmU3YjA1NzhmZWQ5ZDE3YjNkYWIxYmVjYzIwZGFkMDk4Mjg3MTc1MzRmYzcifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L298-L366",
+          "version": "repo-lines-v1:sha256:af36d437f6a3476da02d61c69bfeaa80439a00275f2d40b7d9e32e6c3199ae2a:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MTAwOGQ5NjlkOTY5YTIxZTg5NTc5YzllZWE1MTAzMTIyZDhiZmRlOWMwODc4OGY5ZmJlNjdmNTM3YmVjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDY5ZDU3NDkwZDAxM2ZlODg3MjcxNzBmMzAyMmM1NDRmYmE3M2U3MjQ0MjNiOGFhZTE3Yzk5Mjg2ZDc5MDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZjQwMzA1MjYyNzRiN2E1MGI1OTEwYzc1ZmM5NjRjNDc1ZTFkMTNjYzY4OGQyZGZjNmI3YjNkYWFlZmIxMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9bba2c28bfad49a9b1f24934ce1560cd",
+      "statement": "DataError exposes operation, filepath and reason, but direct pandas mapping operations and event comparison tree writes are outside the shared I/O exception wrappers.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L138-L147",
+          "version": "repo-lines-v1:sha256:6fb38e4b9487198ae9b491db7ad7de46d2bc7fc1341e1e502f91b930b517273a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YzdhODQ5ODliOTJlZDA0MjZiZDZhNWMyM2Q0NDYzNzU1MTI2ZTA5ZDkzZjIwZDIyNGZlYjkyZTIzYjJiNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Mjc4YzgxMDczOTIxZjRkYTk3NTAwNjM1MGE1NTk5N2I1OWVlNTgzZmQ3MzMwOTA0NWE4YjZlYjZiYWE1NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0Y2ZjYmQ1YWJhOWFmMjAxNTkyZjNiNGM0ODFkOTAxZDRlYTM1ZjM4Yzk2MjM2OWQ4NzRhM2E1ZGRhNGU5MGIifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L508-L523",
+          "version": "repo-lines-v1:sha256:21df903dbf1b273c72a1167a64e10f29698f281a4b130ddfca8d72968fbe53bc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3NDFlMGVlNDViYjE1NjdjYjViNmIxZTdkNWY5MzA0YzcwNmM2MWQ4ZGJmYTQ4NWUwMjYzNzNlY2Y0MTZiNDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzEzZThkMDU2NjQ3ODAzNWRiNWUxMDQwYWQzODg2MjVjZWM3ZDUzZTBkMzNkMWQxY2M1MDQwZjQyMDdlNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMmM1ZDI1NzBkZGY3MTc4Yzc3NWY3MWE4NGUyNDRkNzJlYjQyNTIxZTc5NWEzMTA5ZGViYmM1Y2NmOWEyY2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNTJiNDM0ZWQwNjkxZDg1N2NkNTE0NGQ2MDhmNjUxODRjODE3MmE2ZGQ4MWIyMTgwZWYxODZkMDhjNmU1N2EifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L181-L189",
+          "version": "repo-lines-v1:sha256:9ef8a63b64c463e1bb61f3b200dc47ccee65ad2de8a1d6e0695634a44c08a47e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTY0M2JkMWUyMjE3MDFmMmNlOWJjOTQxYjk2YWI1MzU2MmY2OGVkZWQxOWNlM2I5ODRkYTRjMzYyYWY4Mzc1MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDBiY2NhZDcwMzc0ZWJiYjY4NjNhOGJlZjg0NmFiNDUxMzJiMzc4ZTE4OTdlZWIyY2M3MWQzMGQ1MTc0NWE4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNmNGFjYTNkMjUzYTZlZDg2ODYxMDE0ZTQ4ZDEwNTM0YmRlYTBlMGZkZTNlMWRmNGM5NDJiMzE4MTZhOWQ0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWYzMWJjZjA4MjQxZTBhODkzMzY3NjZhZjhhMTY4YzFkY2EyNGM0MTUxMDNkYzA4MmQ2YjI4MGU3NWE3Mzg5NiJ9"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/exceptions.py#L60-L80",
+          "version": "repo-lines-v1:sha256:412c6d7ea4970dd1b96a9741336a2e741028302a3ebea179d2d8bd8559e725dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExM2IzNzgxMzYwNTE3MWIwNjU4YzgyYTRlYTc5M2ZmMmE3M2MzNGI3NzZmODI5OTJiZWJmZTRkNjEwZTg2NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwMjhhMTg3YzlkODgxMWI4NWNmMDNjYjEwYTk2MTliOGRmZjBhNWY4MTQzMjQ5YzQ1NTM3MjBjMTNhOTFkZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkzZDYyMmJlODI4OGY0ZGRjYThkNTY0ZTk1YWYwM2QzZmM1ODVlOTIyOGJmMzU5NTkwYzMzODU1MmNhNDFhNGEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:299d79d17b8ef578a27c6435d4216926ac7a1740cb23ca6618dbeafa125dc1e1",
+  "claims": [
+    {
+      "id": "claim_8654b378b4934e1d8cea09c7ae889b17",
+      "statement": "Shared empirical primitives compute SciPy plotting positions and convert clipped non-exceedance positions to return periods using n_events/n_years as the event rate.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/empirical_frequency_analysis.py#L39-L137",
+          "version": "repo-lines-v1:sha256:aceaa3b175f157247d8c2c4670e5bd971f564b811d46d6405e5e5afab5ab77fe:eyJzZWxlY3RlZExpbmVDb3VudCI6OTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2NDg5ODU4NWQ4MTcwMDljYWMwYzRjZGU3OTIwNGNiZDVmZmIyMzBiZWFkYzgxYzE2MDQ2N2YzOTcxY2VlYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NzE4OTkyYTVjNWNhOWI2YWQ1NWZlNDY2OWMyZjZmMWIwZDY5NDA2NDU0NTYwZGMzODkzNzBjMzJkM2IzMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQzNTQwZTBkOGMyMzcxNjVjNTVlN2RlODg3ZmU3YTc2ODQzYWM5YTg2MjgwNWRmNTUzYTMyNDZlOTUyOTI0OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhYTA2YWU5MDZkNmQyNThjN2U5MmE3NGEwMGYyM2IxOTBhODRmYzI5MGM1ZTY3YTgyMjEyMmY2OTUxMGE2ODcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_69cfa662942940efbb252748b3b6b370",
+      "statement": "NaN ranking substitutes a numeric fill and assigns originally missing entries the maximum position among those entries, not the whole vector; a NaN fill argument causes an error when data contain NaNs.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/empirical_frequency_analysis.py#L83-L99",
+          "version": "repo-lines-v1:sha256:7fbaa534ed38d14adb0876db714d8b7915cca31cc30b8a46e5ba687bab7b5b1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExOTk3NjFkMzEyZjk2MjE5ZDllODM0MTBmMjVlMWQwMWRjYjY1NWMxNGNhNTE4ZmRmOWM2OWUxODI5ZDc5ODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwNzQwMzJmMjQ3ZGE0MmIzN2U2ZTZkMmYzNWFkNDUxZDEzZTkzNjE0NzA4ZDMzYTAzOTA4Y2E4MDBjN2NkMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0M2IzM2JiZmUzYmE5M2QxOTI1MzJjMDJiYjBhYmNhMzdlNzI1NDkwYWI5M2ZhNjE0NTY5NTViZmQyNzBhNDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_370af815519742f0ba823c349751a392",
+      "statement": "Flood probability computation requires event_iloc, uses explicit exposure years and the full event dimension count, and computes gridcell-wise positions and return periods while retaining original depth values.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/flood_probability.py#L77-L117",
+          "version": "repo-lines-v1:sha256:5a68fcbda220e0882461fecdf221ad7077503c78ff9cd4ac5639408a7069a322:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDVmMTE4NTdjZWI4MDI3MmI5NDNjMjM3OTc2NWJmMzVjZDM4NzM0OTBlZTM3MjFlNzJjZWFjNDE0YWY2MGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyMDcyMzdhMDJmOWE2MGZiYzNhNDIyMGJlNWFjMTQ4Y2Q3OGU4ODY1OWUyOTEzY2IxZGY0OTYzMmM0NTAyOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZiZTk1MTg3MTY4ZTg4ODE1ZGI5NzgyN2MxODlkNzA3ZjQ2ODYxYjE3NDYwYWMyZDk2NDNhMWQzZGQ3MzBhODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44f999a5313940c0986211f0508b6eef",
+      "statement": "Series return-period computation optionally consolidates duplicate statistic values to their maximum return period, but weather-statistics callers currently disable that policy through ASSIGN_DUP_VALS_MAX_RETURN=False.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/constants.py",
+          "version": "repo-file-v1:sha256:5c136bdcc9a0ab6968a8118fb649a3b93eafddb7e90fd76f6ffbb19540ec21c1"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/empirical_frequency_analysis.py#L178-L207",
+          "version": "repo-lines-v1:sha256:d86e2fe8adba65a752c9202c1851f3be109e6c21401cb3fb2c5d4f76c4efa228:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmOWY5MzU5ZDVjZjVmNzMwYTQ3ZTY3YjVhNTFiOTMzM2M2YTQ5YzIzZTI5ZGMyYzA0ZDNiODQ1MTI5ZWMyYmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmNzc1ZTdjZGJkZGY0MmE1ZDA1N2Q1MmU1YmIzZGZiNGYwNDNkOTc0YWQxZDY4NGQ3ZjljNTIwOTViMzQ4ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5YWRmNGY4MDFkMDhiM2QzNDJiZDE2NmNmOTkxYTU2NzUwOWU4NGMwNDA3NzhkMDg2MTcxYzcyM2YwNDQ4YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L413-L432",
+          "version": "repo-lines-v1:sha256:0d324aed2b2c6845d7dd47ee8b48c11d08a01ecc00acdfe44aa4fe4924e0039b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZmYxYzg0N2Q2ZmY5NzVmYmEwY2JhNGEyZWUxNjQ1ZmM3N2RmMTdhMWUzYzE4Nzc1ZDM0M2M5MmVjNzRkNGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNWQ5NDFiOGRjNmYwZjdiNGNmMmNhNzQxZWZiNGYwNjU4NDEyY2EzZmZhM2RlMDIyMWY5ODJhOTJjOWE5YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVhMDRhYmZkMjY4MWMyMzQzNTVlYzU3OTI0ZmM3ZGU2MWRhYTM0M2Y4OTMyNTBkMDc1YTg4NzI4MmY1YTg5YjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d072aa98c7a84824bddb7953b8d089ba",
+      "statement": "Bootstrap draws from the complete synthetic-year pool including event-free years, then builds depth curves by sorting each gridcell and replacing event identity with a common rank-based return-period coordinate.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L260-L299",
+          "version": "repo-lines-v1:sha256:6587810e6356b36e0e70aa666aec71565cbace41fac5cf7faf336cf62fb8074e:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxYjlkYmUyMDFjOTRmMGRhNzI1OTU5MjIxYjE1ZjBhMWZhYzJjN2RkM2JkM2E5M2ZjMDMzODhlZDNiOGVjN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkMDFhMDgyYTAzNjM3OTJhNzA5YjM3YzA2MzNhZTk5MzdjNzViOWNjMTg0NTAyNGQ1NTRiOGRjNjNlMTBjZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhMmRlNDIyYjEwYjhmOTE3YzM4YzA3ODQ3NWFmMDJkYWIxNmE4MGJiOTUwYThkODVjMzE2NmE2NjFlNmFkYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L27-L33",
+          "version": "repo-lines-v1:sha256:d221290087ca0ba3940f0d7f1db639eb5d4cf966dadf227923941e44d93000b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjllMGFjNWU3OTA1ZWU4NGJkZTI5YzZhZjM1MmUxYzA4NmQ2Y2E3MmNjODc5NjlhZTdiMWQwODI4NWE2MGUxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTAzNTAxNjgxMWU2OTBiODQwMDBlMGJiYTlkODliZjJjMTBjYWRhMmMzZDFiYmYwZWVhNDAzODAwMTBhOWU0MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGY5Zjc4YmNhODY4NDU1ZGM4MmY5OGNkMzA4ODE3MzVlYzdmMGNiOTYwYTIzNGMwZjM1OWQyNzNjMDlkYzY1YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFhZjc2MzdjYjZlN2U1ZGI4NWQ2MzQyNzQ2MDE0ZGYwNDFjY2Q1NThhOTIwYjI5ZWI2YWM3MTlkN2JhZjVjMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a71dc922f244687b54b9a855fcae945",
+      "statement": "Multivariate return periods use a quadratic event-pair comparison array, any-variable non-exceedance counts for AND and all-variable counts for OR, before shared event-rate conversion.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/event_statistics.py#L273-L316",
+          "version": "repo-lines-v1:sha256:cc11d4a61130fd995dcf98e595bc36aa918c79cdbd0a8db0c96fb3bd233bcfde:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NGI4NjIzNWNkNGZkYjk5ZDk5ZjlkZDVmMDI4NjA1ZjE1MjUzN2EwOWNhOWQ5ODlhNDdjYWMzOGRhOThmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiOGExMDIyNzdlY2IyMjE5ZWIzZmUxNTU5NmRjNDg1NWE1ZGI1Njg5NThjNGU2NWZmYzJmM2M0MWEyN2JmYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlmZTVmZjY4NjEyNzEzY2JjMTRhMDNmMWQ4MWUzN2FlMGM0MWQ2MDZhMDYyY2UxNTExN2Y3MzUwN2I4MGZiM2QifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-20T05:16:26.868Z"
+  }
+}
