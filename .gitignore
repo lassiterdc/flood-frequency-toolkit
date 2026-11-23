@@ -226,6 +226,7 @@ hydroshare_data/*
 # This block is rewritten automatically, so edits inside it are discarded.
 /.claude/settings.local.json
 /.clinerules
+/.codex/
 /.hermes.md
 /AGENTS.md
 /CLAUDE.md
@@ -233,4 +234,3 @@ hydroshare_data/*
 
 # Local agent tooling state, ignored here rather than in the generated block above
 # because no workspace declares it in the manifest's generated_paths.
-/.codex/
