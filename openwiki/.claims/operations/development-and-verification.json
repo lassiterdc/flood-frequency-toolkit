@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d1f252d9b784687d9d2f9269124247f4a24e7c25e48a034b1f62d06773b333a6",
+  "pageVersion": "sha256:b300bd4b65d0a3ff674c123c3d82c0070a9cea645cc5afedbd9f972978bb5c0b",
   "claims": [
     {
       "id": "claim_23ec7a1ef94f45afb3f360d337676b9f",
@@ -111,10 +111,82 @@
           "version": "repo-lines-v1:sha256:742ad69307490943c6b4ce544b64c1fd34ae91e967bafbea54b434bc2d038618:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
+    },
+    {
+      "id": "claim_b9f603220a334837819fff84f69e8ad0",
+      "statement": "The CI test job checks out the revision being tested before invoking pytest with coverage, so local working-tree deletions do not describe the CI checkout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L51-L66",
+          "version": "repo-lines-v1:sha256:6b853d043496d64df88ee1c8086ac28919381439f3b7ae542b40926bbd9b3286:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMDA1Nzc3NzZjNjY4YjcwMWQ3MTY1YTk3MmNiYWJiNmVkZWQxMjhiYjg1ZmE3MGMzMjYwYjU4ZTBlOWIwNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5N2M5MzY1Mjg4OWI4NWM0MjFlYTYxNDI5ZWI4MDM2MDgwMzkyOTBjNmFjNWE5ODg4NWRmMWNiZjNjOWY2MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNDc0OWJiMDMwYTA0OTlmZDkxMDY4ZGJkNjA1MzlmMTI5NTgwYjk1ZDBlMGI4NGM1ZWNiMDUyMmYxMDQzNzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlMTc1YTM4OGU4NDU5ZmEzOTNhNTUyMGQ4Y2YzOGRiMzE3YjExM2JlMmE3YzlkMDQ1NWQ5ZGMwNzQ1ZGYwMGUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef9435391cb2417184f6c2943985b259",
+      "statement": "Flood hazard uses TRITON max_wlevel_m on event_iloc, x and y and a watershed polygon with the configured CRS, not an event mapping, to produce masked depths, empirical CDFs and return periods in the flood probability Zarr.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L106-L125",
+          "version": "repo-lines-v1:sha256:db319be9346097ed764bcbe0a3fb24dc6b6071602e8e8880ed622c7e32d0db0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzOTUwNTMxZjM1ODU1NDdjYTg0YjgzNTE0YzdhYTAyMDkyZmYxODEwNmNhMzI0N2Q2NjE0NDY5OWRkOGRjMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmN2YyNDgxNWFjZGI2MDQwNjk5OTA3Y2ViODZhNzIwOWQyMWQ4MWIzNDU1NDY3OGMzOTZiNWRjODlkNDBhYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwMjUzYzhhMzQ0ZTBhNjE4MGY0YmU1NTE5ZmIzNmNiNjc0NTE1MWNkMzM0ODk3NTQ4NDZkMDRlODE3N2YzZTUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/flood_hazard.py#L156-L209",
+          "version": "repo-lines-v1:sha256:db96d82f911ef13fd4e61b81bec2cb31483fe63b0a9acfdb3017a5a7b7dd642d:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ODdlNDk2MDc3NzI0ZGY0MGUyYWUzMDI3OTcyOTEzYTNiYWE0Y2Q0NmJiMzdhYzkxOTZjMDM5NDVjMDNlOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhYjI4OGNkYTJhMmU4MTlmN2YzYzJjODQ5ZDMyNjU5ZTU1NTgxYjdjNjMxYmMxOWRhYTUzNDM5ZWQ4YWQ2ZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwNjQ0ZDNlNmExYjM3NzM4MjI3ODAxZTFlOGQwYjY2YzgxZmE4NDUwMzc0NjI1Njk5MzVmZGM2MTNkMmNiNTUifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/flood_probability.py#L29-L36",
+          "version": "repo-lines-v1:sha256:9f513d2769a2af838e8ea010780d36cce6ae1fac378b42bfe24350c2824c4463:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YwY2UyZDBlN2UyYmMxNzZlZWFhMjMyYWIxNTBkZDlhMTVjYzdlOTc5MWM4NmQwNjM1MjMyNzAxOGY0MGMxNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhkMjI4NWNmZTc5OGM3ZmIzMTFkZWQ4MTJkZDdkNTBiZTY1NDJhYjJlYTBjN2VlZDc1MWIzNmMxMjNiYzY2MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQ2MTgzMTM4ZDU2ZDk2NWM4ODhmYjliNjM2YjI5MWQ4NTc2NjlmZWZlYjFhMjJlY2FjOWFkYzE0ZjA3Y2ExZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTg5ZGQwNTE4ZGE1YjUzYmVkMTI3MjMyZjZjZTllMWNiMGNlZmI0NGM4ZDBjMWRkMDVmZGQzZDlkNzE4OWIxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4e01711cc10f4af29a3e0f8b46d9a074",
+      "statement": "Bootstrap uses max_wlevel_m from the flood probability Zarr and the mapping CSV's year and event_iloc fields to select depth slices for resampled years; sample assembly rejects NaNs, and the workflow writes return-period-indexed samples and combines them into configured quantiles.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L166-L213",
+          "version": "repo-lines-v1:sha256:5117b59dfbe980b5ee76e9df1bc42ac7046045145206fde9afb20b52c1321bef:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxZmM3MGU5ZTQxZDQ5YzM4MjE3YzAyYWFjYjc4YTdlMTZhMjI1NmVjYmQxNzk1MTdmZjVjMzljMTlhMGE4YmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ODhlZjNmMjk2MWM4YWRiNzQ4YTE0YmI4NGZhMWEzMmY0MDlkZTUwYWMzNjdlODhiZTIyMTEzNmFhNzBhZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhYjdjZTI5MmMwOGFlMWYyNzNkNDY0ZDBmMWU1YjhkYmI0MGZhNDBlZWNkYjY4NWNmNzhjY2NkODdhYzc2NjMifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L233-L245",
+          "version": "repo-lines-v1:sha256:aca6854e494a8fd55121dde45ff2d1aaeb9fd4d495791063299bef6d57713143:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOWQ2MmZlNjE2NjllNTE3ODlhZGM2OWIzNjI2Yzg3NzIwODE4OGZjMzgyYTI1MzMyYmFjYjY1MGNhYTYyNDgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOTQwOGFhODIyZDllMjE4MjM1OGNkMTNkYTMyNDhiMDlkNzBmMGI5MGQ1ZWU2MjdlZjkyODllODg2NjdjYzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmZTAwNWExM2U4MTEwMDJhZTgxZDdlMGRiMWYwM2ExY2FiYjczYTgyOWM0YTIyYTY5ZTg0Mzg1NWQwZjFlNDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZjE0ZmJiY2NlMDU2OWQyZjUyNmU3YjA1NzhmZWQ5ZDE3YjNkYWIxYmVjYzIwZGFkMDk4Mjg3MTc1MzRmYzcifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/uncertainty.py#L319-L362",
+          "version": "repo-lines-v1:sha256:9ef65cfa2e9adff6c46fc9e1936182e551a8f0190520ec1820b9423a56c07bd3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1NGMyZmI5MDdmYTk1ZWQyNzY5N2RkZDhmZGI3YWRlYWQxNGVmYTY4M2JjODY1Zjk4Yzk5OWFkY2FlNDQxNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYTZhMjQ5YTIyOWI1Nzc5NmM3ZTI2NDAwZWE2Yzg0NjY4N2RlNmY0M2VkYTk4NGM1YzNlYTA1YWE2Mjk2OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllOGZmMGNkMjgxM2IxZDY0NjBmMTg4YjMzZmU4MDgzYmQ2NjljZjIxODEzYjY3ZWMxZTZjODMyZDFiNzM4OTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4YzBiMWE3NGNmZGEyY2E0MzRkZGU2Mzk3Y2E5NGFkNmQ0YmNmNDQzZmE2ZGFiZGQzNjZjZjc0NGFmZDJiZmQifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/core/bootstrapping.py#L132-L183",
+          "version": "repo-lines-v1:sha256:57e3a31fe8b48fd86786413964dd0f7cfac51238c2ce71016830c6c72f1f2eeb:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkZDgzYTZmMzlkMzMzMWJkZjczN2I1ZDhjNDEyMDMyMGI3NGMwNWRkZjExNGYwZWYwYTY4Y2RjYjRlYmY0ZDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2NmJlMTE1MzYzYmVkOTQxYjViMTYwOWI5OGI4ZTM4ZjI5OGUyNGYzZmVhOTc5OTQ4NjM0YjY5ZDQ5YWNlYjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzMGRlMzEwODZjZDAzNzlhOGE0YjdhNWI1MWE5NWEzODk5Zjc2ZThjM2VjZTA0MTRmZTlhNjliZGU3NDE5YTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c20684e86459498ca040b42e95690452",
+      "statement": "Event comparison reads weather time series from NetCDF and uses a CSV to attach event_iloc by the full event_type, year and event_id identity rather than input order, writing univariate and multivariate nodes in Zarr or NetCDF.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L138-L162",
+          "version": "repo-lines-v1:sha256:c0f5318910f54e5bbdab3da42e9d8f2964d49ff42482e372b792311cfd0f9fd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YzdhODQ5ODliOTJlZDA0MjZiZDZhNWMyM2Q0NDYzNzU1MTI2ZTA5ZDkzZjIwZDIyNGZlYjkyZTIzYjJiNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNmQ4ZDZiMzM1NzFmMjVmZTAwMmQyNWMzNGY0NzI4MGU4NWU4MWM0NGI5NmE1NmI2Mjc1Y2IzNGI3MGNhMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Mjc4YzgxMDczOTIxZjRkYTk3NTAwNjM1MGE1NTk5N2I1OWVlNTgzZmQ3MzMwOTA0NWE4YjZlYjZiYWE1NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZTM3YTJmMDFiN2M0NDVhNTQ4ZWNiZDkxYTI0YTE0OTY1OTFiMWU4ZmE2ZGIzNGQ0NGVmNmY0YzcyMjI3OTEifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L392-L432",
+          "version": "repo-lines-v1:sha256:087e1f6d199dd352bd14dc2ccdf3424cea8dfb629ecc7d28d824de11ca2c4895:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MDJkYTZkNGE3NTU0MmJhODljYTk4NzU4Zjk3ZjY0ZTRhNjE4YjM0YTYwZTlkZmJkNjZlNDZkZjBlYzM4YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3M2Y1ZDA5NzdlNzYyZmFmZjljODM4NmUwOTExMmZhMmU0ODcyODU5MWZhZDlhNWJlN2E5ZjUzNThkNTdhNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MDM0ZjI2MDMxMzE5NDJjYzliZjk3NmZmNDZhNmYzZjAyYWZkMmQzZGFlODM0MjAzOGYyMDIzZjFlNzVlMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzVjZWQ5YmIzYmQwZWZlYTcwMDY2YzE1NmZlNzY1ZTY0NDA2MmEzM2E3N2EwMGJmYWM0NWJjOTU3ZDVkNGYifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L476-L523",
+          "version": "repo-lines-v1:sha256:c7f4bc05202eedcb054e2f7cf30a473e7232e5afcb4822877449a8beca4732e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZGU5ZmMwNzM1MjkwNGRiN2EzOTcyZjVlMmE4NmUxN2MyMDNiZTNhNjkyNWE2MjRkOGM4YjBmYzQ5NWJjMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzEzZThkMDU2NjQ3ODAzNWRiNWUxMDQwYWQzODg2MjVjZWM3ZDUzZTBkMzNkMWQxY2M1MDQwZjQyMDdlNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0OTEwMWY0ODA0NjRlZThhYzcxNDcwNmNkZTY2ZjBjZjA0Y2M4MzIzYWFmYTkxOTYzYzc1MzhiODZjNGQ4NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNTJiNDM0ZWQwNjkxZDg1N2NkNTE0NGQ2MDhmNjUxODRjODE3MmE2ZGQ4MWIyMTgwZWYxODZkMDhjNmU1N2EifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L91-L104",
+          "version": "repo-lines-v1:sha256:4145c619fa78520ec87fcf238dec7dc862572d88404c2300165c9f6b3728c682:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NTU4ZDNlNjhmMWRiYWM0NTRlNWZmNGY1YzNhY2U0Zjg4ZTYxNjA2ODc1NDVmMjNmMTBjOGY3YmVkODE1ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZmI2NmU1NDJiNGEyZTg1NmRkZDJkNmQ0MjU1Y2NjM2JiNTE0NTMwYzEzOTJjOTc5NWNlZDg5MWMyMWQ4OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMjYwM2ViZmE3NjBjZDNiNDZlMDUyM2ExZTkzYzQ1NzIxZDcwYTg5YTgxNTk2ZDQxOGMxMzBiOWZkNWRjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OTlmNDA5MTk3ZDBjNTdjZTUwNTkwOWU3MDdhMjViMWZmMzc1ZmE0ZjNiNTU0OTFiNDRlN2RlMzFmMWMzMTIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T05:16:26.868Z"
+    "at": "2026-12-02T17:23:37.428Z"
   }
 }

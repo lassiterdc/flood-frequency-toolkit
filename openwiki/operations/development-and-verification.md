@@ -1,11 +1,11 @@
 ---
 type: operations
 title: Development environment and verification boundaries
-description: Scientific environment setup, declared and CI Python versions, actual quality commands, and limits of checked-in verification.
+description: Scientific environment setup, CI and local verification commands, and smoke-check inputs and outputs for the analysis workflows.
 tags: [development, verification, dependencies, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-02T17:23:37.428Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -23,7 +23,17 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-5f36bfdc66b513826f851327
     resource: repo://pyrightconfig.json
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+  - id: openwiki-source-035d820212f544551b5fa9c4
+    resource: repo://src/flood_frequency_toolkit/analysis/event_comparison.py
+  - id: openwiki-source-e0d4b6f216358cdef005953f
+    resource: repo://src/flood_frequency_toolkit/analysis/flood_hazard.py
+  - id: openwiki-source-e92ab889032e7188896638c2
+    resource: repo://src/flood_frequency_toolkit/analysis/uncertainty.py
+  - id: openwiki-source-e3cc5e7e92be73a5fda21e3d
+    resource: repo://src/flood_frequency_toolkit/core/bootstrapping.py
+  - id: openwiki-source-8221d48197932108b4b7bd69
+    resource: repo://src/flood_frequency_toolkit/core/flood_probability.py
+generated: { by: "omp", at: "2026-12-02T17:23:37.428Z" }
 ---
 
 # Development environment and verification boundaries
@@ -72,11 +82,17 @@ Type checking has configuration drift: `pyproject.toml` installs pyright and `CO
 
 The docs dependencies are a dependency **group**, not a `[project.optional-dependencies]` extra. The `pip install -e ".[docs]"` example in `CONTRIBUTING.md` therefore does not match current packaging; prefer the group-based command above for documentation tools. `just docs-serve` additionally attempts to kill listeners on port 8000 before launching the server; use the direct command when that side effect is unwanted.
 
-## What is actually verified
+## Test availability and workflow smoke checks
 
-The checked-in `tests` tree contains `fixtures` and `test_old_code_alignment` directories, but no executable test files were found during this inspection. CI's pytest and coverage steps describe intended automation, not existing regression coverage or a green build. Do not infer successful test collection from a declared pytest marker or coverage threshold.
+At the time of this update, `HEAD` tracked executable tests under `tests/`, but those files were absent from the working tree. The CI test job checks out the revision being tested before invoking pytest with coverage; local working-tree deletions do not describe that checkout. Neither the CI configuration nor this inspection establishes successful test collection or a green build.
 
-For future verification, exercise the narrow analysis boundary with representative inputs before trusting a full case-study run: use a small depth grid with valid `event_iloc/x/y` dimensions, a consistent identity mapping CSV, and explicit output/overwrite choices. Then inspect actual variables, coordinates and artifacts rather than file existence alone. External case-study runs additionally need configured weather, flood, mapping and GIS resources; YAML examples do not prove those resources are available. These are recommended verification strategies, not tests executed here.
+Use small inputs, a scratch output directory, and an explicit overwrite choice. Reopen outputs and inspect variables, coordinates, and values rather than checking only that files exist:
+
+- **Flood hazard:** Supply a small TRITON Zarr with `max_wlevel_m` on `event_iloc`, `x`, and `y`, plus a watershed polygon and the configured CRS. No event mapping is read at this boundary. Use a polygon with cells inside and outside it; inspect the masked depths, `empirical_cdf`, and `return_pd_yrs` in the flood probability Zarr.
+- **Bootstrap uncertainty:** Start at the flood probability Zarr, not the raw TRITON input. Use finite `max_wlevel_m` depths (zero for dry cells) and a CSV whose `year` and `event_iloc` values link resampled years to depth slices. Inspect sample depths indexed by `return_pd_yrs`, then check the configured quantile coordinate and finite values in the combined Zarr. Do not assume a hazard fixture with masked-out NaNs passes bootstrap: sample assembly rejects NaNs.
+- **Event comparison:** Use a weather time-series NetCDF and an event mapping CSV, not a flood depth grid. Give the events `event_iloc` labels that differ from their input order and map by `(event_type, year, event_id)`. Check the mapped labels in the `/univariate` and `/multivariate` nodes in the resulting Zarr or NetCDF.
+
+These are proposed checks, not executed tests. A full case-study run also depends on configured external resources; YAML examples do not establish their availability.
 
 ## Documentation deployment
 
@@ -87,3 +103,6 @@ MkDocs uses Material and mkdocstrings with Python source lookup under `src`, exc
 - [Analysis boundaries](../architecture/analysis-boundaries.md)
 - [Norfolk case study](../integrations/norfolk-case-study.md)
 - [Quickstart](../quickstart.md)
+- [Flood hazard](../workflows/flood-hazard.md)
+- [Bootstrap uncertainty](../workflows/bootstrap-uncertainty.md)
+- [Event return periods](../workflows/event-return-periods.md)
