@@ -14,7 +14,11 @@ from fast_track_eda.figures import (
     flooded_area_plot,
 )
 from fast_track_eda.hazard import FamilyHazard, HazardResult, Interval, ProjectGrid
-from fast_track_eda.notebook_check import check_notebook, notebook_inventory
+from fast_track_eda.network import DEFAULT_PAIRED_COMPARISONS
+from fast_track_eda.notebook_check import INVENTORY_KEY, check_notebook, notebook_inventory
+
+from .test_network_figures import EXCHANGE, LINK, PROXY, TIGHT, synthetic_network
+from .test_network_figures import PAIR as THRESHOLD_PAIR
 
 LEFT = ("combined", "swmm")
 RIGHT = ("combined", "triton")
@@ -91,46 +95,51 @@ def test_flooded_area_uses_projected_cell_size_and_disjoint_bins(result):
     assert any("18-year record" in caption.get_text() for caption in figure.texts)
 
 
+def _output(**data):
+    return {"output_type": "display_data", "data": data, "metadata": {}}
+
+
+def _cell(cell_id, *outputs):
+    return {
+        "cell_type": "code",
+        "source": ["display_figure(fig)"],
+        "id": cell_id,
+        "execution_count": 1,
+        "outputs": list(outputs),
+        "metadata": {},
+    }
+
+
+def _figure_cell(kind, key, target, caption_length=None):
+    outputs = [_output(**{"image/png": "cG5n", "image/svg+xml": "<svg/>"})]
+    if caption_length is not None:
+        outputs.append(
+            _output(
+                **{
+                    "text/markdown": (
+                        f"The 10-year result is limited by the {caption_length}-year record "
+                        "and conditional on its coverage-year roster."
+                    )
+                }
+            )
+        )
+    return _cell(figure_cell_id(kind, key, target), *outputs)
+
+
 @pytest.fixture
 def notebook(result):
-    def output(**data):
-        return {"output_type": "display_data", "data": data, "metadata": {}}
-
-    def cell(cell_id, *outputs):
-        return {
-            "cell_type": "code",
-            "source": ["display_figure(fig)"],
-            "id": cell_id,
-            "execution_count": 1,
-            "outputs": list(outputs),
-            "metadata": {},
-        }
-
     cells = [
         {
             "cell_type": "markdown",
             "source": "One-off improvisation, not prior art, with no design momentum.",
             "id": "disclaimer",
             "metadata": {},
-        }
+        },
+        _cell("inventory", _output(**{"application/json": notebook_inventory(result)})),
     ]
-    cells.append(cell("inventory", output(**{"application/json": notebook_inventory(result)})))
 
     def add(kind, key, target, length):
-        image = output(**{"image/png": "cG5n", "image/svg+xml": "<svg/>"})
-        outputs = [image]
-        if target == 10 or kind == "area":
-            outputs.append(
-                output(
-                    **{
-                        "text/markdown": (
-                            f"The 10-year result is limited by the {length}-year record "
-                            "and conditional on its coverage-year roster."
-                        )
-                    }
-                )
-            )
-        cells.append(cell(figure_cell_id(kind, key, target), *outputs))
+        cells.append(_figure_cell(kind, key, target, length if target == 10 or kind == "area" else None))
 
     for key, length in ((LEFT, 18), (RIGHT, 18), (OTHER, 12)):
         for target in (1, 2, 5, 10):
@@ -177,6 +186,96 @@ def test_checker_rejects_incomplete_executed_notebook(tmp_path, notebook, proble
     else:
         loose_ten["execution_count"] = None
     path = tmp_path / "hazard.ipynb"
+    path.write_text(json.dumps(notebook), encoding="utf-8")
+    with pytest.raises(ValueError, match=message):
+        check_notebook(path)
+
+
+def _add_network_cells(notebook, result, *, exchange):
+    project = LEFT[0]
+    years = result.projects[project].coverage_years
+    net = synthetic_network(project, years, exchange=exchange)
+    cells = notebook["cells"]
+    inventory = notebook_inventory(result, net)
+    cells[1]["outputs"] = [_output(**{"application/json": inventory})]
+
+    def add(kind, key, target=None):
+        caption = len(years) if target in (10, None) else None
+        cells.append(_figure_cell(f"network-{kind}", key, target, caption))
+
+    for target in TARGETS:
+        for key in net.frequency:
+            add("value", key, target)
+            add("ci-width", key, target)
+        for ((project, left), (_, right)), item in net.contrasts:
+            add("contrast", (project, left, right, item), target)
+        for key in net.paired_comparisons:
+            add("paired-comparison", key, target)
+    for key in net.thresholds:
+        add("minimum-exceedance", key)
+        add("bounds", key)
+    for ((project, left), (_, right)), item in net.threshold_contrasts:
+        add("threshold-comparison", (project, left, right, item))
+    for project, pair in net.threshold_pairs:
+        add("threshold-agreement", (project, pair.family, pair))
+    return inventory[INVENTORY_KEY]["network"]
+
+
+@pytest.mark.parametrize("exchange", [True, False])
+def test_checker_accepts_two_part_inventory_with_and_without_exchange(tmp_path, notebook, result, exchange):
+    inventory = _add_network_cells(notebook, result, exchange=exchange)
+    if not exchange:
+        assert {item["collection"] for item in inventory["absent"]} == {
+            "statistics",
+            "thresholds",
+            "paired_comparisons",
+            "threshold_pairs",
+        }
+        assert all(item != EXCHANGE[:2] for _, _, item in inventory["statistics"])
+        assert not inventory["paired_comparisons"] and not inventory["threshold_pairs"]
+    path = tmp_path / "network.ipynb"
+    path.write_text(json.dumps(notebook), encoding="utf-8")
+    check_notebook(path)
+
+
+@pytest.mark.parametrize(
+    ("problem", "message"),
+    [
+        ("missing-value", "Missing figure image.*network-value"),
+        ("missing-pair", "Missing figure image.*network-paired-comparison"),
+        ("missing-agreement", "Missing figure image.*network-threshold-agreement"),
+        ("missing-10-year-caption", "Missing record-length caption.*network-value"),
+        ("missing-threshold-caption", "Missing record-length caption.*network-bounds"),
+        ("invalid-absence", "Invalid recorded network absence.*max_flow"),
+        ("unlisted-figure", "Unexpected figure cell IDs:.*network-value"),
+    ],
+)
+def test_checker_rejects_incomplete_network_notebook(tmp_path, notebook, result, problem, message):
+    inventory = _add_network_cells(notebook, result, exchange=problem != "invalid-absence")
+    project = LEFT[0]
+    cells = notebook["cells"]
+    stat = project, TIGHT, LINK
+    if problem in ("unlisted-figure", "invalid-absence"):
+        inventory["statistics"].remove(stat)
+        if problem == "invalid-absence":
+            inventory["absent"].append(
+                {"project": project, "collection": "statistics", "item": LINK, "variable": LINK.variable}
+            )
+    else:
+        kind, key, target = {
+            "missing-value": ("network-value", stat, 1),
+            "missing-pair": ("network-paired-comparison", (project, DEFAULT_PAIRED_COMPARISONS[0]), 1),
+            "missing-agreement": ("network-threshold-agreement", (project, TIGHT, THRESHOLD_PAIR), None),
+            "missing-10-year-caption": ("network-value", stat, 10),
+            "missing-threshold-caption": ("network-bounds", (project, TIGHT, PROXY), None),
+        }[problem]
+        cell_id = figure_cell_id(kind, key, target)
+        cell = next(cell for cell in cells if cell["id"] == cell_id)
+        if problem.endswith("caption"):
+            cell["outputs"].pop()
+        else:
+            cells.remove(cell)
+    path = tmp_path / "incomplete-network.ipynb"
     path.write_text(json.dumps(notebook), encoding="utf-8")
     with pytest.raises(ValueError, match=message):
         check_notebook(path)
