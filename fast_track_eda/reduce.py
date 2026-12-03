@@ -17,7 +17,7 @@ import xarray as xr
 import zarr
 
 from .bundle import DEPTH_DIMS, DEPTH_FILE, EVENT_COLUMNS, EVENTS_FILE, MANIFEST_FILE, NETWORK_FILE, file_digest
-from .config import EXPERIMENT_ROLES
+from .config import EXPERIMENT_ROLES, is_epsg_crs
 from .swmm_geometry import read_geometry
 
 _EVENT_ID = re.compile(r"year\.(\d+)_event_type\.([a-z]+)_event_id\.(\d+)")
@@ -78,7 +78,7 @@ def _read_events(event_ids: np.ndarray, event_index: Path) -> pd.DataFrame:
     return pd.DataFrame(rows, columns=EVENT_COLUMNS)
 
 
-def _read_crs(dataset: xr.Dataset, root, family: str, group: str) -> str:
+def _read_crs(dataset: xr.Dataset, root, family: str) -> str | None:
     depth = dataset[_SOURCE_DEPTH]
     mapping = depth.encoding.get("grid_mapping", "spatial_ref")
     if mapping in dataset.variables:
@@ -86,10 +86,12 @@ def _read_crs(dataset: xr.Dataset, root, family: str, group: str) -> str:
         for key in ("spatial_ref", "crs_wkt", "epsg_code"):
             if attrs.get(key):
                 return str(attrs[key])
+        if attrs.get("grid_mapping_name"):
+            return str(attrs)
     for attrs in (depth.attrs, dataset.attrs, root[f"{family}/triton"].attrs, root[family].attrs, root.attrs):
         if "crs" in attrs and attrs["crs"]:
             return str(attrs["crs"])
-    raise ValueError(f"{group}: missing CRS")
+    return None
 
 
 def _group_depth(dataset: xr.Dataset, group: str) -> tuple[xr.DataArray, np.ndarray, np.ndarray, np.ndarray]:
@@ -306,6 +308,7 @@ def reduce_datatree(
     output_dir: Path,
     expected_families: tuple[str, ...],
     *,
+    crs: str,
     network_families: tuple[str, ...] = (),
     swmm_model: Path | None = None,
     analysis_config: Path | None = None,
@@ -316,6 +319,8 @@ def reduce_datatree(
         raise ValueError("expected_families must contain distinct family names")
     if len(set(network_families)) != len(network_families):
         raise ValueError("network_families must contain distinct family names")
+    if not is_epsg_crs(crs):
+        raise ValueError(f"--crs: expected EPSG:digits, got {crs!r}")
     if network_families and (swmm_model is None or not swmm_model.is_absolute()):
         raise ValueError("network_families requires --swmm-model with an absolute path")
     if not math.isfinite(max_footprint_gb) or max_footprint_gb < 0:
@@ -353,13 +358,18 @@ def reduce_datatree(
         raise ValueError(f"estimated footprint {estimate:.6g} GB exceeds --max-footprint-gb {max_footprint_gb:g}")
     with ExitStack() as stack:
         depths = {}
-        event_ids = y = x = crs = None
+        event_ids = y = x = None
+        resolved_crs = crs
         for family, group in groups.items():
             dataset = stack.enter_context(xr.open_zarr(datatree, group=group, chunks=None, decode_coords="all"))
             depth, group_events, group_y, group_x = _group_depth(dataset, group)
-            group_crs = _read_crs(dataset, root, family, group)
+            group_crs = _read_crs(dataset, root, family)
+            if group_crs is not None:
+                if group_crs != crs:
+                    raise ValueError(f"{group}: recorded CRS {group_crs!r} differs from --crs {crs!r}")
+                resolved_crs = group_crs
             if event_ids is None:
-                event_ids, y, x, crs = group_events, group_y, group_x, group_crs
+                event_ids, y, x = group_events, group_y, group_x
                 if not (event_ids.size and y.size and x.size):
                     raise ValueError(f"{group}: empty event_id or grid axis")
                 if not pd.Index(event_ids).is_unique:
@@ -367,7 +377,7 @@ def reduce_datatree(
             else:
                 if not np.array_equal(group_events, event_ids):
                     raise ValueError(f"{group}: event_id order differs from {next(iter(groups.values()))}")
-                for field, actual, expected in (("y", group_y, y), ("x", group_x, x), ("CRS", group_crs, crs)):
+                for field, actual, expected in (("y", group_y, y), ("x", group_x, x)):
                     if not np.array_equal(actual, expected):
                         raise ValueError(f"{group}: grid {field} differs from {next(iter(groups.values()))}")
             depths[family] = depth
@@ -384,14 +394,14 @@ def reduce_datatree(
         output_dir.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output_dir) as temporary:
             staged = Path(temporary)
-            counts = _write_depth(staged / DEPTH_FILE, depths, y, x, len(events), crs)
+            counts = _write_depth(staged / DEPTH_FILE, depths, y, x, len(events), resolved_crs)
             events.to_csv(staged / EVENTS_FILE, index=False)
             manifest = {
                 "datatree": str(datatree),
                 "experiment": experiment,
                 "driver_role": role,
                 "groups": dict.fromkeys(groups.values(), [_SOURCE_DEPTH]),
-                "grid": {"y": y.tolist(), "x": x.tolist(), "crs": crs},
+                "grid": {"y": y.tolist(), "x": x.tolist(), "crs": resolved_crs},
                 "event_ids": event_ids.tolist(),
                 "script_commit": commit,
                 "nonfinite_counts": counts,
@@ -427,6 +437,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--event-index", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--expected-families", nargs="+", required=True)
+    parser.add_argument("--crs", required=True, help="project CRS in EPSG:digits form")
     parser.add_argument("--network-families", nargs="*", default=())
     parser.add_argument("--swmm-model", type=Path)
     parser.add_argument("--analysis-config", type=Path)
@@ -438,6 +449,7 @@ def main(argv: list[str] | None = None) -> None:
             args.event_index,
             args.output_dir,
             tuple(args.expected_families),
+            crs=args.crs,
             network_families=tuple(args.network_families),
             swmm_model=args.swmm_model,
             analysis_config=args.analysis_config,

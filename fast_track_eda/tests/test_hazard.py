@@ -64,6 +64,7 @@ def project(tmp_path):
             families,
             tuple(roster or sorted(set(years))),
             folder,
+            crs="EPSG:26918",
         )
 
     return make

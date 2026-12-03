@@ -72,7 +72,12 @@ def test_refuses_other_experiment_even_when_role_grid_and_events_match(bundle_fa
 )
 def test_refuses_pairing_different_grids(bundle_factory, source_changes, message):
     _, reference = bundle_factory()
-    _, other = bundle_factory(project="coastal", experiment=COASTAL, changes=dict.fromkeys(FAMILIES, source_changes))
+    _, other = bundle_factory(
+        project="coastal",
+        experiment=COASTAL,
+        crs=source_changes.get("crs", CRS),
+        changes=dict.fromkeys(FAMILIES, source_changes),
+    )
     with load_bundle(reference) as left, load_bundle(other) as right, pytest.raises(ValueError, match=message) as exc:
         pair_events(left, right)
     assert str(reference.bundle_dir) in str(exc.value)

@@ -22,7 +22,6 @@ from .conftest import COASTAL, COMBINED, CRS, EVENT_IDS, EVENT_STARTS, FAMILIES,
         ({FAMILIES[1]: {"missing_variable": True}}, "triton_only/triton/summary: missing variable max_flood_depth"),
         ({FAMILIES[1]: {"event_ids": EVENT_IDS[::-1]}}, "triton_only/triton/summary: event_id order differs"),
         ({FAMILIES[1]: {"x": tuple(x + 3.5 for x in X)}}, "triton_only/triton/summary: grid x differs"),
-        ({FAMILIES[1]: {"crs": "EPSG:26917"}}, "triton_only/triton/summary: grid CRS differs"),
         ({"extra_family": {}}, "family set ['extra_family', 'triton_only', 'tritonswmm'] differs"),
     ],
 )
@@ -30,7 +29,7 @@ def test_refuses_incompatible_groups(datatree_factory, event_index, tmp_path, ch
     path = datatree_factory(changes=changes)
     output = tmp_path / "bundle"
     with pytest.raises(ValueError, match=re.escape(message)):
-        reduce_datatree(path, event_index, output, FAMILIES)
+        reduce_datatree(path, event_index, output, FAMILIES, crs=CRS)
     assert not output.exists()
 
 
@@ -41,7 +40,7 @@ def test_refuses_incompatible_groups(datatree_factory, event_index, tmp_path, ch
 def test_refuses_event_without_a_valid_index_key(datatree_factory, event_index, tmp_path, event_id, message):
     path = datatree_factory(event_ids=(event_id, EVENT_IDS[1]))
     with pytest.raises(ValueError, match=rf"{re.escape(event_id)}.*{message}"):
-        reduce_datatree(path, event_index, tmp_path / "bundle", FAMILIES)
+        reduce_datatree(path, event_index, tmp_path / "bundle", FAMILIES, crs=CRS)
 
 
 def test_footprint_stop_precedes_index_and_writes(datatree_factory, tmp_path, capsys):
@@ -58,6 +57,8 @@ def test_footprint_stop_precedes_index_and_writes(datatree_factory, tmp_path, ca
                 str(output),
                 "--expected-families",
                 *FAMILIES,
+                "--crs",
+                CRS,
                 "--max-footprint-gb",
                 "0",
             ]
@@ -67,6 +68,41 @@ def test_footprint_stop_precedes_index_and_writes(datatree_factory, tmp_path, ca
     assert "Estimated footprint:" in captured.out
     assert "exceeds --max-footprint-gb" in captured.err
     assert not output.exists()
+
+
+@pytest.mark.parametrize(
+    "recorded_crs",
+    [None, "EPSG:26917", 'PROJCRS["NAD83 / Virginia South"]', {"grid_mapping_name": "lambert_conformal_conic"}],
+)
+def test_cli_crs_falls_back_only_when_unrecorded(datatree_factory, event_index, tmp_path, capsys, recorded_crs):
+    path = datatree_factory(changes={FAMILIES[0]: {"crs": None}, FAMILIES[1]: {"crs": recorded_crs}})
+    output = tmp_path / "bundle"
+    configured_crs = "EPSG:32147"
+    args = [
+        "--datatree",
+        str(path),
+        "--event-index",
+        str(event_index),
+        "--output-dir",
+        str(output),
+        "--expected-families",
+        *FAMILIES,
+        "--crs",
+        configured_crs,
+    ]
+    if recorded_crs is not None:
+        with pytest.raises(SystemExit) as exc:
+            main(args)
+        assert exc.value.code == 1
+        assert f"recorded CRS {str(recorded_crs)!r} differs from --crs {configured_crs!r}" in capsys.readouterr().err
+        assert not output.exists()
+        return
+
+    main(args)
+    manifest = json.loads((output / "MANIFEST.json").read_text())
+    assert manifest["grid"]["crs"] == configured_crs
+    with xr.open_dataset(output / "peak_depth.nc") as dataset:
+        assert dataset.attrs["crs"] == configured_crs
 
 
 def test_bundle_records_values_join_digests_and_nonfinite_counts(bundle_factory):
@@ -106,7 +142,9 @@ def test_source_identity_fallback_and_root_precedence(datatree_factory, event_in
         ("root", COMBINED, COMBINED, "combined"),
     ):
         source = datatree_factory(name=name, analysis_id=root_id)
-        bundle = reduce_datatree(source, event_index, tmp_path / f"bundle-{name}", FAMILIES, analysis_config=config)
+        bundle = reduce_datatree(
+            source, event_index, tmp_path / f"bundle-{name}", FAMILIES, crs=CRS, analysis_config=config
+        )
         manifest = json.loads((bundle / "MANIFEST.json").read_text())
         assert (manifest["experiment"], manifest["driver_role"]) == (expected, role)
 
@@ -117,7 +155,7 @@ def test_source_identity_fallback_and_root_precedence(datatree_factory, event_in
 def test_refuses_unknown_or_missing_source_identity(datatree_factory, event_index, tmp_path, analysis_id, message):
     source = datatree_factory(analysis_id=analysis_id)
     with pytest.raises(ValueError, match=message):
-        reduce_datatree(source, event_index, tmp_path / "bundle", FAMILIES)
+        reduce_datatree(source, event_index, tmp_path / "bundle", FAMILIES, crs=CRS)
 
 
 @pytest.mark.parametrize(
@@ -126,6 +164,9 @@ def test_refuses_unknown_or_missing_source_identity(datatree_factory, event_inde
         ({"event_index": None}, "event_index: missing"),
         ({"record_length": 42}, "record_length: unexpected"),
         ({"coverage_years": [True]}, "coverage_years: expected"),
+        ({"crs": None}, "crs: missing"),
+        ({"crs": 32147}, "crs: expected str"),
+        ({"crs": "EPSG:32147x"}, "crs: expected EPSG:digits"),
         ({"network_families": ["swmm_only", 4]}, "network_families: expected"),
         ({"swmm_model": "model.inp"}, "swmm_model: expected an absolute"),
         ({"datatree": "relative.zarr"}, "datatree: expected an absolute"),
@@ -167,7 +208,9 @@ def test_refuses_incompatible_network(datatree_factory, event_index, swmm_model,
     source = datatree_factory(network=True, network_changes=changes)
     output = tmp_path / "bundle"
     with pytest.raises(ValueError, match=message):
-        reduce_datatree(source, event_index, output, FAMILIES, network_families=NETWORK_FAMILIES, swmm_model=swmm_model)
+        reduce_datatree(
+            source, event_index, output, FAMILIES, crs=CRS, network_families=NETWORK_FAMILIES, swmm_model=swmm_model
+        )
     assert not output.exists()
 
 
@@ -180,6 +223,7 @@ def test_refuses_node_without_coordinates(datatree_factory, event_index, swmm_mo
             event_index,
             tmp_path / "bundle",
             FAMILIES,
+            crs=CRS,
             network_families=NETWORK_FAMILIES,
             swmm_model=swmm_model,
         )
@@ -195,6 +239,7 @@ def test_network_footprint_alone_stops_reduction(datatree_factory, event_index, 
             event_index,
             output,
             FAMILIES,
+            crs=CRS,
             network_families=NETWORK_FAMILIES,
             swmm_model=swmm_model,
             max_footprint_gb=depth_only_limit,
