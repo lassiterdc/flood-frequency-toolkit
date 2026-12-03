@@ -1,10 +1,10 @@
-"""Check the executed hazard notebook against TO-4.
+"""Check the executed hazard and infrastructure notebook against TO-4.
 
 Display ``{"application/json": notebook_inventory(result)}`` with IPython's
-``display(..., raw=True)`` after computing the hazard. Give each figure cell
-its ``figure_cell_id(kind, key, target)`` and use ``display_figure`` in it.
-The required kinds are binned, continuous, ci-width, contrast and area; the
-area cell uses no target. Run ``python -m fast_track_eda.notebook_check PATH``.
+``display(..., raw=True)`` after computing the hazard and optional network.
+Give each figure cell its ``figure_cell_id(kind, key, target)`` (for network
+maps, use the IDs yielded by ``network_figures``) and call ``display_figure``.
+Run ``python -m fast_track_eda.notebook_check PATH``.
 """
 
 import argparse
@@ -14,20 +14,93 @@ from re import fullmatch
 
 from .figures import figure_cell_id, record_length_caption
 from .hazard import HazardResult
+from .network import _RULES, DEFAULT_PAIRED_COMPARISONS, DEFAULT_THRESHOLD_PAIRS, NetworkResult, Statistic
+from .network_figures import _network_inventory, _network_maps, _tuples
 
 INVENTORY_KEY = "fast_track_eda_hazard_inventory"
 TARGETS = (1, 2, 5, 10)
 
 
-def notebook_inventory(result: HazardResult) -> dict:
-    """JSON witness of which families, paired contrasts and rosters actually ran."""
-    return {
-        INVENTORY_KEY: {
-            "coverage_lengths": {project: len(grid.coverage_years) for project, grid in result.projects.items()},
-            "families": [list(key) for key in result.families],
-            "contrasts": [[list(left), list(right)] for left, right in result.contrasts],
-        }
+def notebook_inventory(result: HazardResult, network: NetworkResult | None = None) -> dict:
+    """JSON witness of the hazard and, when supplied, network analyses."""
+    inventory = {
+        "coverage_lengths": {project: len(grid.coverage_years) for project, grid in result.projects.items()},
+        "families": [list(key) for key in result.families],
+        "contrasts": [[list(left), list(right)] for left, right in result.contrasts],
     }
+    if network is not None:
+        inventory["network"] = _network_inventory(network)
+        inventory["network"]["exchange_projects"] = sorted(
+            {project for project, _, item in network.frequency if _is_exchange(item)}
+        )
+    return {INVENTORY_KEY: inventory}
+
+
+def _is_exchange(item: Statistic) -> bool:
+    return item in _RULES and _RULES[item].absent == "exchange"
+
+
+def _check_absences(inventory: dict, projects: set[str]) -> None:
+    exchange_projects = set(inventory["exchange_projects"])
+    seen = set()
+    for absence in inventory["absent"]:
+        project, collection, variable = (absence[name] for name in ("project", "collection", "variable"))
+        item = _tuples(absence["item"])
+        key = (project, "tritonswmm", item)
+        statistic = None
+        if collection == "statistics" and len(item) == 2:
+            statistic = Statistic(*item)
+        elif collection == "thresholds" and len(item) == 5:
+            statistic = Statistic(*item[:2])
+        elif collection == "paired_comparisons" and item in DEFAULT_PAIRED_COMPARISONS:
+            key = (project, item)
+            statistic = Statistic("node", item[0])
+        elif collection == "threshold_pairs" and item in DEFAULT_THRESHOLD_PAIRS:
+            statistic = Statistic(*item[2][:2])
+        identity = (collection, key)
+        if (
+            statistic is None
+            or statistic.variable != variable
+            or not _is_exchange(statistic)
+            or project not in projects
+            or project in exchange_projects
+            or identity in seen
+            or any(_tuples(row) == key for row in inventory[collection])
+        ):
+            raise ValueError(f"Invalid recorded network absence for {project}: {collection} {item!r} ({variable})")
+        seen.add(identity)
+
+
+def _add_network_figures(expected: dict, inventory: dict, hazard_lengths: dict) -> None:
+    families = [tuple(key) for key in inventory["families"]]
+    family_set = set(families)
+    lengths = inventory["coverage_lengths"]
+    if (
+        len(family_set) != len(families)
+        or lengths.keys() != {project for project, _ in families}
+        or any(type(length) is not int or hazard_lengths.get(project) != length for project, length in lengths.items())
+    ):
+        raise ValueError("Network inventory families and coverage lengths must match their hazard projects")
+    targets = inventory["targets"]
+    if len(targets) != len(TARGETS) or set(targets) != set(TARGETS):
+        raise ValueError("Network inventory must name the 1-, 2-, 5- and 10-year targets")
+    _check_absences(inventory, set(lengths))
+
+    for spec in _network_maps(inventory):
+        project, *details = spec.key
+        if spec.kind == "network-paired-comparison":
+            participating = ("tritonswmm", "swmm_only")
+        elif spec.kind in ("network-contrast", "network-threshold-comparison"):
+            participating = details[:2]
+        else:
+            participating = details[:1]
+        label = f"{spec.kind} {spec.key!r}" + ("" if spec.target is None else f" at {spec.target:g} years")
+        if any((project, family) not in family_set for family in participating):
+            raise ValueError(f"Unknown network family in {label}")
+        cell_id = spec.cell_id
+        if cell_id in expected:
+            raise ValueError(f"Duplicate figure in network inventory: {label}")
+        expected[cell_id] = label, record_length_caption(lengths[project]) if spec.needs_caption else None
 
 
 def _expected_figures(inventory: dict) -> dict[str, tuple[str, str | None]]:
@@ -68,6 +141,8 @@ def _expected_figures(inventory: dict) -> dict[str, tuple[str, str | None]]:
     missing_contrasts = [key for key in families if key[0] in projects_with_multiple_families and key not in contrasted]
     if missing_contrasts:
         raise ValueError(f"Hazard inventory lacks contrasts for {missing_contrasts!r}")
+    if "network" in inventory:
+        _add_network_figures(expected, inventory["network"], lengths)
     return expected
 
 
