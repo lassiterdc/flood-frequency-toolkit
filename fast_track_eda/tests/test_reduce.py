@@ -7,11 +7,12 @@ import pandas as pd
 import pytest
 import xarray as xr
 
+from fast_track_eda.bundle import load_network
 from fast_track_eda.config import load_config
 from fast_track_eda.config import main as check_configs
 from fast_track_eda.reduce import main, reduce_datatree
 
-from .conftest import COASTAL, COMBINED, CRS, EVENT_IDS, EVENT_STARTS, FAMILIES, X, Y
+from .conftest import COASTAL, COMBINED, CRS, EVENT_IDS, EVENT_STARTS, FAMILIES, NETWORK_FAMILIES, X, Y
 
 
 @pytest.mark.parametrize(
@@ -69,7 +70,7 @@ def test_footprint_stop_precedes_index_and_writes(datatree_factory, tmp_path, ca
 
 
 def test_bundle_records_values_join_digests_and_nonfinite_counts(bundle_factory):
-    _, config = bundle_factory()
+    _, config = bundle_factory(network=True)
     output = config.bundle_dir
     manifest = json.loads((output / "MANIFEST.json").read_text())
     assert manifest["experiment"] == COMBINED
@@ -79,7 +80,8 @@ def test_bundle_records_values_join_digests_and_nonfinite_counts(bundle_factory)
     assert manifest["groups"] == {f"{family}/triton/summary": ["max_flood_depth"] for family in FAMILIES}
     assert manifest["nonfinite_counts"] == {FAMILIES[0]: 1, FAMILIES[1]: 2}
     assert manifest["sha256"] == {
-        name: hashlib.sha256((output / name).read_bytes()).hexdigest() for name in ("peak_depth.nc", "events.csv")
+        name: hashlib.sha256((output / name).read_bytes()).hexdigest()
+        for name in ("peak_depth.nc", "events.csv", "network.nc")
     }
     events = pd.read_csv(output / "events.csv")
     assert events.to_records(index=False).tolist() == [
@@ -124,6 +126,8 @@ def test_refuses_unknown_or_missing_source_identity(datatree_factory, event_inde
         ({"event_index": None}, "event_index: missing"),
         ({"record_length": 42}, "record_length: unexpected"),
         ({"coverage_years": [True]}, "coverage_years: expected"),
+        ({"network_families": ["swmm_only", 4]}, "network_families: expected"),
+        ({"swmm_model": "model.inp"}, "swmm_model: expected an absolute"),
         ({"datatree": "relative.zarr"}, "datatree: expected an absolute"),
         ({"project": "another_name"}, "project: must match"),
         ({"bundle_dir": "/bundle"}, "bundle_dir: expected a path within"),
@@ -142,3 +146,96 @@ def test_config_check_accepts_multiple_projects(project_factory, capsys):
     report = capsys.readouterr().out
     assert f"{combined}: combined OK" in report
     assert f"{coastal}: coastal OK" in report
+
+
+def test_config_accepts_empty_network_families(project_factory):
+    assert load_config(project_factory(network=True, changes={"network_families": []})).network_families == ()
+
+
+@pytest.mark.parametrize(
+    ("changes", "message"),
+    [
+        ({("swmm_only", "swmm_link"): {"missing_group": True}}, r"missing group swmm_only/swmm_link/summary"),
+        ({("swmm_only", "system"): {"event_ids": EVENT_IDS[::-1]}}, r"swmm_only/system/summary: event_id order"),
+        ({("swmm_only", "swmm_link"): {"link_id": ["L2", "L1"]}}, r"swmm_only/swmm_link/summary: link_id differs"),
+        ({("swmm_only", "swmm_node"): {"node_id": ["N2", "N1"]}}, r"swmm_only/swmm_node/summary: node_id differs"),
+        ({"vary_flag": True}, r"is_coupling_node varies for node .*N1.*between events.*compound.*pluvial"),
+        ({("tritonswmm", "swmm_node_hydro"): {"dem_x": 104.0}}, r"node .*N1.*more than one grid cell"),
+    ],
+)
+def test_refuses_incompatible_network(datatree_factory, event_index, swmm_model, tmp_path, changes, message):
+    source = datatree_factory(network=True, network_changes=changes)
+    output = tmp_path / "bundle"
+    with pytest.raises(ValueError, match=message):
+        reduce_datatree(source, event_index, output, FAMILIES, network_families=NETWORK_FAMILIES, swmm_model=swmm_model)
+    assert not output.exists()
+
+
+def test_refuses_node_without_coordinates(datatree_factory, event_index, swmm_model, tmp_path):
+    source = datatree_factory(network=True)
+    swmm_model.write_text(swmm_model.read_text().replace("N2 103.5 203.5\n", ""))
+    with pytest.raises(ValueError, match=r"missing node geometry for .*N2"):
+        reduce_datatree(
+            source,
+            event_index,
+            tmp_path / "bundle",
+            FAMILIES,
+            network_families=NETWORK_FAMILIES,
+            swmm_model=swmm_model,
+        )
+
+
+def test_network_footprint_alone_stops_reduction(datatree_factory, event_index, swmm_model, tmp_path, capsys):
+    source = datatree_factory(network=True)
+    output = tmp_path / "bundle"
+    depth_only_limit = len(FAMILIES) * len(EVENT_IDS) * len(Y) * len(X) * np.dtype("float32").itemsize / 1e9
+    with pytest.raises(ValueError, match="exceeds --max-footprint-gb"):
+        reduce_datatree(
+            source,
+            event_index,
+            output,
+            FAMILIES,
+            network_families=NETWORK_FAMILIES,
+            swmm_model=swmm_model,
+            max_footprint_gb=depth_only_limit,
+        )
+    report = capsys.readouterr().out
+    assert int(re.search(r"(\d+) network bytes", report)[1]) > depth_only_limit * 1e9
+    assert not output.exists()
+
+
+def test_network_preserves_measured_group_payloads(bundle_factory):
+    _, config = bundle_factory(network=True)
+    with load_network(config) as bundle:
+        groups = {
+            "/swmm_only/swmm_link",
+            "/swmm_only/swmm_node",
+            "/swmm_only/system",
+            "/tritonswmm/swmm_link",
+            "/tritonswmm/swmm_node",
+            "/tritonswmm/swmm_node_hydro",
+            "/tritonswmm/swmm_subcatchment_hydro",
+        }
+        assert set(bundle.groups) == groups | {"/tritonswmm/swmm_node_coupling"}
+        dimensions = {"event_id": "event", "link_id": "link", "node_id": "node", "subcatchment_id": "subcatchment"}
+        for name in groups:
+            actual = bundle.groups[name]
+            with xr.open_zarr(config.datatree, group=f"{name[1:]}/summary", decode_cf=False) as source:
+                assert set(actual.variables) == set(source.variables)
+                for key, variable in source.variables.items():
+                    copied = actual.variables[key]
+                    assert copied.dims == tuple(dimensions.get(dim, dim) for dim in variable.dims)
+                    assert copied.dtype == variable.dtype
+                    np.testing.assert_array_equal(copied.values, variable.values)
+                    assert set(copied.attrs) == set(variable.attrs)
+                    for attr, value in variable.attrs.items():
+                        np.testing.assert_equal(copied.attrs[attr], value)
+        flags = bundle.groups["/tritonswmm/swmm_node_coupling"]["coupling_node"]
+        assert flags.dims == ("node",)
+        assert flags.dtype == np.int8
+        np.testing.assert_array_equal(flags, [1, 0])
+        np.testing.assert_array_equal(bundle.geometry["link_kind"], ["conduit", "pump"])
+        np.testing.assert_array_equal(bundle.geometry["link_from"], ["N1", "N2"])
+        np.testing.assert_array_equal(bundle.geometry["vertex_x"], [102.0])
+        np.testing.assert_array_equal(bundle.geometry["polygon_subcatchment"], ["S1", "S1", "S1"])
+        np.testing.assert_array_equal(bundle.geometry["polygon_x"], [100.0, 103.0, 103.0])
