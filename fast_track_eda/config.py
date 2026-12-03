@@ -18,6 +18,8 @@ _FIELDS = {
     "expected_experiment": str,
     "expected_role": str,
     "expected_families": list,
+    "network_families": list,
+    "swmm_model": str,
     "coverage_years": list,
     "bundle_dir": str,
 }
@@ -33,6 +35,8 @@ class ProjectConfig:
     expected_families: tuple[str, ...]
     coverage_years: tuple[int, ...]
     bundle_dir: Path
+    network_families: tuple[str, ...] = ()
+    swmm_model: Path | None = None
 
 
 def load_config(path: str | Path) -> ProjectConfig:
@@ -56,15 +60,16 @@ def load_config(path: str | Path) -> ProjectConfig:
             raise error(field, f"expected {expected_type.__name__}")
     for field in contents.keys() - _FIELDS.keys():
         raise error(field, "unexpected field")
-    for field, item_type in (("expected_families", str), ("coverage_years", int)):
+    for field, item_type in (("expected_families", str), ("network_families", str), ("coverage_years", int)):
         values = contents[field]
-        if not values or any(type(value) is not item_type for value in values):
-            raise error(field, f"expected a non-empty list of {item_type.__name__} values")
+        if (not values and field != "network_families") or any(type(value) is not item_type for value in values):
+            qualifier = "" if field == "network_families" else "non-empty "
+            raise error(field, f"expected a {qualifier}list of {item_type.__name__} values")
         if len(set(values)) != len(values):
             raise error(field, "duplicate entries")
     if contents["project"] != path.stem:
         raise error("project", f"must match the file stem {path.stem!r}")
-    for field in ("datatree", "event_index"):
+    for field in ("datatree", "event_index", "swmm_model"):
         if not Path(contents[field]).is_absolute():
             raise error(field, "expected an absolute Rivanna path")
     bundle_dir = Path(contents["bundle_dir"])
@@ -81,6 +86,8 @@ def load_config(path: str | Path) -> ProjectConfig:
         expected_experiment=contents["expected_experiment"],
         expected_role=contents["expected_role"],
         expected_families=tuple(contents["expected_families"]),
+        network_families=tuple(contents["network_families"]),
+        swmm_model=Path(contents["swmm_model"]),
         coverage_years=tuple(contents["coverage_years"]),
         bundle_dir=path.resolve().parent.parent / bundle_dir,
     )

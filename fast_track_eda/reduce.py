@@ -1,4 +1,4 @@
-"""Reduce one Rivanna analysis datatree to an independently verifiable peak-depth bundle."""
+"""Reduce one Rivanna analysis datatree to a verified depth and network bundle."""
 
 import argparse
 import json
@@ -16,12 +16,15 @@ import pandas as pd
 import xarray as xr
 import zarr
 
-from .bundle import DEPTH_DIMS, DEPTH_FILE, EVENT_COLUMNS, EVENTS_FILE, MANIFEST_FILE, file_digest
+from .bundle import DEPTH_DIMS, DEPTH_FILE, EVENT_COLUMNS, EVENTS_FILE, MANIFEST_FILE, NETWORK_FILE, file_digest
 from .config import EXPERIMENT_ROLES
+from .swmm_geometry import read_geometry
 
 _EVENT_ID = re.compile(r"year\.(\d+)_event_type\.([a-z]+)_event_id\.(\d+)")
 _SOURCE_DEPTH = "max_flood_depth"
 _GB = 10**9
+_COUPLING_GROUP = "tritonswmm/swmm_node/timeseries"
+_ELEMENT_IDS = ("link_id", "node_id", "subcatchment_id")
 
 
 def _source_identity(root, analysis_config: Path | None) -> tuple[str, str]:
@@ -112,8 +115,8 @@ def _write_depth(path: Path, depths: dict[str, xr.DataArray], y, x, size: int, c
             target.createDimension(dim, count)
         target.createVariable("family", str, ("family",))[:] = np.asarray(list(depths), dtype=object)
         target.createVariable("event", "i8", ("event",))[:] = np.arange(size)
-        target.createVariable("y", y.dtype, ("y",))[:] = y
-        target.createVariable("x", x.dtype, ("x",))[:] = x
+        target.createVariable("y", y.dtype.newbyteorder("="), ("y",))[:] = y
+        target.createVariable("x", x.dtype.newbyteorder("="), ("x",))[:] = x
         result = target.createVariable(
             "peak_depth", "f4", DEPTH_DIMS, zlib=True, chunksizes=(1, 1, min(256, len(y)), min(256, len(x)))
         )
@@ -134,18 +137,187 @@ def _write_depth(path: Path, depths: dict[str, xr.DataArray], y, x, size: int, c
     return counts
 
 
+def _network_groups(root, families):
+    groups = []
+    for family in families:
+        for required in ("swmm_link", "swmm_node"):
+            group = f"{family}/{required}/summary"
+            if group not in root:
+                raise ValueError(f"missing group {group}")
+        groups.extend(
+            f"{family}/{name}/summary"
+            for name in sorted(root[family].group_keys())
+            if name not in {"triton", "performance"} and f"{family}/{name}/summary" in root
+        )
+    return groups
+
+
+def _array_bytes(array) -> int:
+    return math.prod(array.shape) * array.dtype.itemsize
+
+
+def _axis(dataset, name, group):
+    if name not in dataset or dataset[name].ndim != 1:
+        raise ValueError(f"{group}: missing one-dimensional {name}")
+    return dataset[name]
+
+
+def _write_variables(target, dataset):
+    for dim, length in dataset.sizes.items():
+        target.createDimension(dim, length)
+    strings = {}
+    for name, var in dataset.variables.items():
+        attrs = dict(var.attrs)
+        fill = attrs.pop("_FillValue", False)
+        if var.dtype.kind in "UO":
+            # NC_STRING represents Unicode losslessly but does not store a NumPy width.
+            result = target.createVariable(name, str, var.dims)
+            strings[name] = var.dtype.str
+            values = var.values.astype(object, copy=False)
+        else:
+            dtype = var.dtype
+            endian = {">": "big", "<": "little"}.get(dtype.byteorder, "native")
+            result = target.createVariable(name, dtype, var.dims, endian=endian, zlib=True, fill_value=fill)
+            values = var.values
+        result.set_auto_maskandscale(False)
+        result.setncatts(attrs)
+        result[...] = values
+    if strings:
+        target.setncattr("numpy_string_dtypes", json.dumps(strings))
+    coordinates = [name for name in ("event_id", *_ELEMENT_IDS) if name in dataset and name not in dataset.dims]
+    if coordinates:
+        target.setncattr("coordinates", " ".join(coordinates))
+
+
+def _open_network_source(stack, datatree, group):
+    return stack.enter_context(
+        xr.open_zarr(datatree, group=group, chunks=None, decode_cf=False, create_default_indexes=False)
+    )
+
+
+def _network_data(stack, datatree, groups, families, event_ids):
+    summaries = {}
+    elements = {}
+    for group in groups:
+        family, name, _ = group.split("/")
+        dataset = _open_network_source(stack, datatree, group)
+        event = _axis(dataset, "event_id", group)
+        if not np.array_equal(event.values, event_ids):
+            raise ValueError(f"{group}: event_id order differs from the depth groups")
+        dims = {event.dims[0]: "event"}
+        for element in _ELEMENT_IDS:
+            if name == f"swmm_{element.removesuffix('_id')}":
+                _axis(dataset, element, group)
+            if element not in dataset:
+                continue
+            ids = _axis(dataset, element, group)
+            dims[ids.dims[0]] = element.removesuffix("_id")
+            if name in {"swmm_link", "swmm_node"} or element == "subcatchment_id":
+                if element in elements and not np.array_equal(ids.values, elements[element]):
+                    raise ValueError(f"{group}: {element} differs across network families")
+                elements[element] = ids.values
+        summaries[f"/{family}/{name}"] = dataset.rename_dims({k: v for k, v in dims.items() if k != v})
+
+    if "tritonswmm" in families:
+        dataset = _open_network_source(stack, datatree, _COUPLING_GROUP)
+        event = _axis(dataset, "event_id", _COUPLING_GROUP)
+        node = _axis(dataset, "node_id", _COUPLING_GROUP)
+        if not np.array_equal(event.values, event_ids):
+            raise ValueError(f"{_COUPLING_GROUP}: event_id order differs from the depth groups")
+        if not np.array_equal(node.values, elements["node_id"]):
+            raise ValueError(f"{_COUPLING_GROUP}: node_id differs from the network summary")
+        flag = dataset["is_coupling_node"].transpose(event.dims[0], node.dims[0]).values
+        variation = np.argwhere(flag != flag[0])
+        if variation.size:
+            different, index = variation[0]
+            raise ValueError(
+                f"{_COUPLING_GROUP}: is_coupling_node varies for node {node.values[index]!r} "
+                f"between events {event_ids[0]!r} and {event_ids[different]!r}"
+            )
+        summaries["/tritonswmm/swmm_node_coupling"] = xr.Dataset(
+            {"coupling_node": ("node", flag[0])}, coords={"node_id": ("node", node.values)}
+        )
+    return summaries, elements
+
+
+def _geometry_data(model, elements, hydro, spacing):
+    geometry = read_geometry(model)
+    links = elements["link_id"]
+    nodes = elements["node_id"]
+    subcatchments = elements.get("subcatchment_id", ())
+    for kind, ids, coordinates in (
+        ("node", nodes, geometry.nodes),
+        ("link", links, geometry.links),
+        ("subcatchment", subcatchments, geometry.polygons),
+    ):
+        for element in ids:
+            if element not in coordinates:
+                raise ValueError(f"{model}: missing {kind} geometry for {element!r}")
+    if hydro is not None:
+        for node, x, y in zip(
+            hydro["node_id"].values, hydro["dem_x_coord"].values, hydro["dem_y_coord"].values, strict=True
+        ):
+            if node not in geometry.nodes:
+                raise ValueError(f"{model}: missing node geometry for {node!r}")
+            mx, my = geometry.nodes[node]
+            if abs(x - mx) > spacing or abs(y - my) > spacing:
+                raise ValueError(
+                    f"{model}: node {node!r} differs from swmm_node_hydro DEM coordinates by more than one grid cell"
+                )
+
+    def points(ids, lookup):
+        return [(element, x, y) for element in ids for x, y in lookup.get(element, ())]
+
+    vertices = points(links, geometry.vertices)
+    polygons = points(subcatchments, geometry.polygons)
+    link_details = [geometry.links[link] for link in links]
+    for _, start, end in link_details:
+        for node in (start, end):
+            if node not in geometry.nodes:
+                raise ValueError(f"{model}: missing node geometry for link endpoint {node!r}")
+    return xr.Dataset(
+        {
+            "node_x": ("node", [geometry.nodes[node][0] for node in nodes]),
+            "node_y": ("node", [geometry.nodes[node][1] for node in nodes]),
+            "link_kind": ("link", [kind for kind, _, _ in link_details]),
+            "link_from": ("link", [start for _, start, _ in link_details]),
+            "link_to": ("link", [end for _, _, end in link_details]),
+            "vertex_link": ("vertex", np.array([element for element, _, _ in vertices], dtype=str)),
+            "vertex_x": ("vertex", [x for _, x, _ in vertices]),
+            "vertex_y": ("vertex", [y for _, _, y in vertices]),
+            "polygon_subcatchment": ("polygon", np.array([element for element, _, _ in polygons], dtype=str)),
+            "polygon_x": ("polygon", [x for _, x, _ in polygons]),
+            "polygon_y": ("polygon", [y for _, _, y in polygons]),
+        },
+        coords={"node_id": ("node", nodes), "link_id": ("link", links)},
+    )
+
+
+def _write_network(path, summaries, geometry):
+    with netCDF4.Dataset(path, "w") as target:
+        for group, dataset in summaries.items():
+            _write_variables(target.createGroup(group), dataset)
+        _write_variables(target.createGroup("geometry"), geometry)
+
+
 def reduce_datatree(
     datatree: Path,
     event_index: Path,
     output_dir: Path,
     expected_families: tuple[str, ...],
     *,
+    network_families: tuple[str, ...] = (),
+    swmm_model: Path | None = None,
     analysis_config: Path | None = None,
     max_footprint_gb: float = 20,
 ) -> Path:
     """Write one bundle after validating source metadata and bounding write size."""
     if not expected_families or len(set(expected_families)) != len(expected_families):
         raise ValueError("expected_families must contain distinct family names")
+    if len(set(network_families)) != len(network_families):
+        raise ValueError("network_families must contain distinct family names")
+    if network_families and (swmm_model is None or not swmm_model.is_absolute()):
+        raise ValueError("network_families requires --swmm-model with an absolute path")
     if not math.isfinite(max_footprint_gb) or max_footprint_gb < 0:
         raise ValueError("--max-footprint-gb must be finite and non-negative")
     root = zarr.open_group(str(datatree), mode="r")
@@ -155,10 +327,30 @@ def reduce_datatree(
         if group not in root:
             raise ValueError(f"{datatree}: missing group {group}")
     families = set(root.group_keys())
-    if families != groups.keys():
+    if families != set(expected_families).union(network_families):
         raise ValueError(
-            f"{datatree}: family set {sorted(families)} differs from expected_families {expected_families}"
+            f"{datatree}: family set {sorted(families)} differs from "
+            f"expected_families {expected_families} plus network_families {network_families}"
         )
+    network_groups = _network_groups(root, network_families)
+    network_bytes = sum(_array_bytes(array) for group in network_groups for _, array in root[group].arrays())
+    if "tritonswmm" in network_families:
+        flag_path = f"{_COUPLING_GROUP}/is_coupling_node"
+        if flag_path not in root:
+            raise ValueError(f"{datatree}: missing variable {flag_path}")
+        network_bytes += _array_bytes(root[flag_path])
+    depth_bytes = 0
+    for group in groups.values():
+        source = root[group]
+        if _SOURCE_DEPTH not in source:
+            raise ValueError(f"{group}: missing variable {_SOURCE_DEPTH}")
+        depth_bytes += math.prod(source[_SOURCE_DEPTH].shape) * np.dtype("float32").itemsize
+    estimate = (depth_bytes + network_bytes) / _GB
+    print(
+        f"Estimated footprint: {estimate:.6g} GB ({depth_bytes} depth bytes; {network_bytes} network bytes)", flush=True
+    )
+    if estimate > max_footprint_gb:
+        raise ValueError(f"estimated footprint {estimate:.6g} GB exceeds --max-footprint-gb {max_footprint_gb:g}")
     with ExitStack() as stack:
         depths = {}
         event_ids = y = x = crs = None
@@ -180,13 +372,10 @@ def reduce_datatree(
                         raise ValueError(f"{group}: grid {field} differs from {next(iter(groups.values()))}")
             depths[family] = depth
 
-        # The staging files become the final bundle by rename; no second payload is written.
-        depth_bytes = len(depths) * event_ids.size * y.size * x.size * np.dtype("float32").itemsize
-        metadata_bytes = y.nbytes + x.nbytes + event_ids.nbytes
-        estimate = (depth_bytes + metadata_bytes) / _GB
-        print(f"Estimated footprint: {estimate:.6g} GB (scratch written and bundle; same files)", flush=True)
-        if estimate > max_footprint_gb:
-            raise ValueError(f"estimated footprint {estimate:.6g} GB exceeds --max-footprint-gb {max_footprint_gb:g}")
+        if network_families:
+            summaries, elements = _network_data(stack, datatree, network_groups, network_families, event_ids)
+            spacing = max(float(np.abs(np.diff(axis)).max(initial=0)) for axis in (x, y))
+            geometry = _geometry_data(swmm_model, elements, summaries.get("/tritonswmm/swmm_node_hydro"), spacing)
 
         events = _read_events(event_ids, event_index)
         commit = subprocess.check_output(
@@ -208,9 +397,27 @@ def reduce_datatree(
                 "nonfinite_counts": counts,
                 "sha256": {name: file_digest(staged / name) for name in (DEPTH_FILE, EVENTS_FILE)},
             }
+            if network_families:
+                _write_network(staged / NETWORK_FILE, summaries, geometry)
+                manifest["sha256"][NETWORK_FILE] = file_digest(staged / NETWORK_FILE)
+                manifest["network"] = {
+                    "families": list(network_families),
+                    "groups": {
+                        group: list(dataset.variables)
+                        for group, dataset in summaries.items()
+                        if group != "/tritonswmm/swmm_node_coupling"
+                    },
+                    "link_count": len(elements["link_id"]),
+                    "node_count": len(elements["node_id"]),
+                    "subcatchment_count": len(elements.get("subcatchment_id", ())),
+                    "swmm_model": str(swmm_model),
+                    "swmm_model_sha256": file_digest(swmm_model),
+                }
             (staged / MANIFEST_FILE).write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
-            for name in (DEPTH_FILE, EVENTS_FILE, MANIFEST_FILE):
+            for name in (*manifest["sha256"], MANIFEST_FILE):
                 (staged / name).replace(output_dir / name)
+            if not network_families:
+                (output_dir / NETWORK_FILE).unlink(missing_ok=True)
     return output_dir
 
 
@@ -220,6 +427,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--event-index", type=Path, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--expected-families", nargs="+", required=True)
+    parser.add_argument("--network-families", nargs="*", default=())
+    parser.add_argument("--swmm-model", type=Path)
     parser.add_argument("--analysis-config", type=Path)
     parser.add_argument("--max-footprint-gb", type=float, default=20)
     args = parser.parse_args(argv)
@@ -229,6 +438,8 @@ def main(argv: list[str] | None = None) -> None:
             args.event_index,
             args.output_dir,
             tuple(args.expected_families),
+            network_families=tuple(args.network_families),
+            swmm_model=args.swmm_model,
             analysis_config=args.analysis_config,
             max_footprint_gb=args.max_footprint_gb,
         )
