@@ -11,7 +11,7 @@ ContrastKey = tuple[FamilyKey, FamilyKey]
 
 @dataclass(frozen=True)
 class Interval:
-    """Depth and confidence bounds in metres, each shaped (target, y, x)."""
+    """Point and confidence bounds with a leading target axis for frequency results."""
 
     point: np.ndarray
     lower: np.ndarray
@@ -20,7 +20,7 @@ class Interval:
 
 @dataclass(frozen=True)
 class FamilyHazard(Interval):
-    """Per-target event indices and packed membership (target, y, x, byte)."""
+    """Per-target event indices and packed membership with a trailing byte axis."""
 
     event_index: np.ndarray
     ci_mask: np.ndarray
@@ -60,7 +60,7 @@ def calculate_return_period(positions: np.ndarray, n_years: int, n_events: int) 
     return 1 / ((1 - positions) * (n_events / n_years))
 
 
-def _return_period_axis(n_events: int, n_years: int) -> np.ndarray:
+def return_period_axis(n_events: int, n_years: int) -> np.ndarray:
     return calculate_return_period(calculate_positions(np.arange(n_events)), n_years, n_events)
 
 
@@ -74,7 +74,7 @@ def per_event_return_periods(depth: np.ndarray, n_years: int) -> np.ndarray:
     n_events = depth.shape[-1]
     order = depth.argsort(axis=-1)
     periods = np.empty(depth.shape, dtype=np.float64)
-    np.put_along_axis(periods, order, _return_period_axis(n_events, n_years), axis=-1)
+    np.put_along_axis(periods, order, return_period_axis(n_events, n_years), axis=-1)
     return periods
 
 
