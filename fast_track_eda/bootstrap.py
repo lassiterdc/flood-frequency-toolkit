@@ -237,8 +237,10 @@ def _run_tile(
         _write_bounds(samples, ci_alpha, point, lower, upper)
         n_bytes = result.ci_mask.shape[-1]
         packed = result.ci_mask.reshape(len(targets), -1, n_bytes)[:, start:stop]
+        # Compare event values at the stored bounds' precision.
+        membership_values = depth.astype(_FLOAT, copy=False)
         for target_index in range(len(targets)):
-            packed[target_index] = pack_ci_events(depth, lower[target_index], upper[target_index])
+            packed[target_index] = pack_ci_events(membership_values, lower[target_index], upper[target_index])
 
 
 def _bootstrap_columns(values, samples_plan, n_years, contrasts, targets, ci_alpha):

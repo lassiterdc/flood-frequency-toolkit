@@ -70,6 +70,7 @@ def _write_fixture(config, families, remove):
         node["smallest_depth_below_rim"] = columns(proxy, proxy, absent, absent, proxy)
         node["hours_surcharged"] = columns([np.nan, 2, 2, np.nan], *[absent] * 4)
         node["hours_flooded"] = columns([2, np.nan, 3, 1], *[absent] * 4)
+        node["depth_max"] = columns([0.1, 0.3, 0.2, 0.7], *[absent] * 4)
         node["outfall_max_flow"] = columns(absent, *[[1, 4, 2, 3]] * 4)
         node["storage_max_fill"] = columns(absent, *[[1, 4, 2, 3]] * 4)
         node["tot_flooded_vol"] = columns([0.001, 0.005, np.nan, 0.002], *[[0.0] * 4] * 4)
@@ -197,6 +198,19 @@ def test_frequency_ranks_absent_row_rules_and_event_ids(network_fixture):
     np.testing.assert_allclose(difference.point, [[0.0, np.nan]])
     np.testing.assert_allclose(difference.lower, difference.point)
     assert not difference.excludes_zero.any()
+
+
+@pytest.mark.parametrize(("seed", "lower", "members"), [(0, 0.1, EVENTS), (2, 0.3, ("seed-B", "seed-D"))])
+def test_ci_includes_events_at_rounded_float32_bounds(network_fixture, seed, lower, members):
+    config = network_fixture()
+    project = config.project
+    statistic = Statistic("node", "depth_max")
+    result = run(config, seed=seed)
+    frequency = result.frequency[project, LOOSE, statistic]
+    assert frequency.lower[0, 0] == np.float32(lower)
+    assert frequency.upper[0, 0] == np.float32(0.7)
+    assert network_xyear_event_ids(result, project, LOOSE, statistic, 1.25)[0] == "seed-B"
+    assert network_ci_event_ids(result, project, LOOSE, statistic, 1.25, "both") == list(members)
 
 
 def test_exchange_pairs_and_proxy_have_distinct_quantities_and_agreement(network_fixture):
