@@ -18,9 +18,9 @@ from .hazard import (
     HazardResult,
     Interval,
     ProjectGrid,
-    _return_period_axis,
     pack_ci_events,
     per_event_return_periods,
+    return_period_axis,
     select_xyear,
 )
 
@@ -83,6 +83,24 @@ def shared_year_draws(seed: int, n_samples: int, record: EventRecord, *paired: E
     return draws
 
 
+def draw_event_indices(record: EventRecord, seed: int, n_samples: int) -> tuple[np.ndarray, ...]:
+    """Stack the event positions of each drawn year in draw order, including repeats."""
+    draws = shared_year_draws(seed, n_samples, record)
+    event_years = record.events["year"].to_numpy()
+    by_year = {year: np.flatnonzero(event_years == year) for year in record.coverage_years}
+    return tuple(np.concatenate([by_year[year] for year in draw]) for draw in draws)
+
+
+def _sample_ranks(draws, n_years, targets):
+    ranks = {0: np.empty(0, dtype=np.intp)}
+    targets = np.asarray(targets)[:, None]
+    for indices in draws:
+        count = indices.size
+        if count not in ranks:
+            ranks[count] = np.abs(return_period_axis(count, n_years) - targets).argmin(axis=1)
+    return tuple((indices, ranks[indices.size]) for indices in draws)
+
+
 @dataclass(frozen=True)
 class _ProjectPlan:
     config: ProjectConfig
@@ -116,19 +134,8 @@ def _plan_project(
     )
     if len(events) != n_events:
         raise ValueError(f"{config.bundle_dir}: {DEPTH_FILE} and {EVENTS_FILE} have different event counts")
-    draws = shared_year_draws(seed, n_samples, EventRecord(config.project, config.coverage_years, events))
-    event_years = events["year"].to_numpy()
-    by_year = {year: np.flatnonzero(event_years == year) for year in config.coverage_years}
-    ranks = {0: np.empty(0, dtype=np.intp)}
-    samples = []
-    for draw in draws:
-        # Legacy __utils.py:1186–1211 stacks the events of each drawn year.
-        indices = np.concatenate([by_year[year] for year in draw])
-        count = indices.size
-        if count not in ranks:
-            axis = _return_period_axis(count, len(config.coverage_years))
-            ranks[count] = np.abs(axis[None, :] - np.asarray(targets)[:, None]).argmin(axis=1)
-        samples.append((indices, ranks[count]))
+    record = EventRecord(config.project, config.coverage_years, events)
+    samples = _sample_ranks(draw_event_indices(record, seed, n_samples), len(record.coverage_years), targets)
     return _ProjectPlan(config, (ny, nx), n_events, input_bytes, contrasts, tuple(samples))
 
 
@@ -136,19 +143,19 @@ def _interval(shape: tuple[int, ...]) -> Interval:
     return Interval(*(np.empty(shape, dtype=_FLOAT) for _ in range(3)))
 
 
-def _allocate(plan: _ProjectPlan, n_targets: int, grid: tuple[int, int]):
-    shape = (n_targets, *grid)
+def _allocate(names, contrast_keys, n_targets, column_shape, n_events):
+    shape = (n_targets, *column_shape)
     families = {}
-    for family in plan.config.expected_families:
+    for family in names:
         interval = _interval(shape)
         families[family] = FamilyHazard(
             interval.point,
             interval.lower,
             interval.upper,
             np.empty(shape, dtype=_INDEX),
-            np.empty((*shape, (plan.n_events + 7) // 8), dtype=np.uint8),
+            np.empty((*shape, (n_events + 7) // 8), dtype=np.uint8),
         )
-    return families, {contrast: _interval(shape) for contrast in plan.contrasts}
+    return families, {contrast: _interval(shape) for contrast in contrast_keys}
 
 
 def _write_bounds(samples: np.ndarray, ci_alpha: float, point: np.ndarray, lower: np.ndarray, upper: np.ndarray):
@@ -178,7 +185,8 @@ def _interval_tile(interval: Interval, start: int, stop: int):
 def _family_tile(
     depth: np.ndarray,
     result: FamilyHazard,
-    plan: _ProjectPlan,
+    samples_plan: tuple[tuple[np.ndarray, np.ndarray], ...],
+    n_years: int,
     targets: tuple[float, ...],
     start: int,
     stop: int,
@@ -186,7 +194,7 @@ def _family_tile(
     cells = np.array(depth[:, start:stop].T, order="C")
     invalid = ~np.isfinite(cells).all(axis=1)
     cells[invalid] = 0
-    periods = per_event_return_periods(cells, len(plan.config.coverage_years))
+    periods = per_event_return_periods(cells, n_years)
     point = result.point.reshape(len(targets), -1)[:, start:stop]
     event_index = result.event_index.reshape(len(targets), -1)[:, start:stop]
     for target_index, target in enumerate(targets):
@@ -194,8 +202,8 @@ def _family_tile(
     point[:, invalid] = np.nan
     event_index[:, invalid] = -1
     del periods
-    samples = np.empty((len(plan.samples), len(targets), stop - start), dtype=_FLOAT)
-    for sample, (indices, ranks) in enumerate(plan.samples):
+    samples = np.empty((len(samples_plan), len(targets), stop - start), dtype=_FLOAT)
+    for sample, (indices, ranks) in enumerate(samples_plan):
         _sample_depths(cells, indices, ranks, samples[sample])
     return cells, samples
 
@@ -204,13 +212,17 @@ def _run_tile(
     depths: dict[str, np.ndarray],
     families: dict[str, FamilyHazard],
     contrasts: dict[ContrastKey, Interval],
-    plan: _ProjectPlan,
+    samples_plan: tuple[tuple[np.ndarray, np.ndarray], ...],
+    n_years: int,
     targets: tuple[float, ...],
     ci_alpha: float,
     start: int,
     stop: int,
 ):
-    tile = {name: _family_tile(depths[name], result, plan, targets, start, stop) for name, result in families.items()}
+    tile = {
+        name: _family_tile(depths[name], result, samples_plan, n_years, targets, start, stop)
+        for name, result in families.items()
+    }
     for ((_, left), (_, right)), result in contrasts.items():
         point, lower, upper = _interval_tile(result, start, stop)
         np.subtract(
@@ -227,6 +239,29 @@ def _run_tile(
         packed = result.ci_mask.reshape(len(targets), -1, n_bytes)[:, start:stop]
         for target_index in range(len(targets)):
             packed[target_index] = pack_ci_events(depth, lower[target_index], upper[target_index])
+
+
+def _bootstrap_columns(values, samples_plan, n_years, contrasts, targets, ci_alpha):
+    n_events, n_columns = next(iter(values.values())).shape
+    families, intervals = _allocate(values, contrasts, len(targets), (n_columns,), n_events)
+    _run_tile(values, families, intervals, samples_plan, n_years, targets, ci_alpha, 0, n_columns)
+    return families, intervals
+
+
+def bootstrap_columns(
+    values: dict[str, np.ndarray],
+    record: EventRecord,
+    *,
+    contrasts: Sequence[ContrastKey],
+    targets: Sequence[float],
+    seed: int,
+    n_samples: int,
+    ci_alpha: float,
+) -> tuple[dict[str, FamilyHazard], dict[ContrastKey, Interval]]:
+    """Bootstrap aligned (event, column) arrays with the same ranks as depth tiles."""
+    n_years = len(record.coverage_years)
+    ranks = _sample_ranks(draw_event_indices(record, seed, n_samples), n_years, targets)
+    return _bootstrap_columns(values, ranks, n_years, contrasts, tuple(targets), ci_alpha)
 
 
 def memory_envelope(
@@ -252,14 +287,24 @@ def memory_envelope(
         depths = {
             family: np.zeros((plan.n_events, fixture_cells), dtype=_FLOAT) for family in plan.config.expected_families
         }
-        families, contrasts = _allocate(plan, len(targets), (1, fixture_cells))
+        families, contrasts = _allocate(depths, plan.contrasts, len(targets), (1, fixture_cells), plan.n_events)
         was_tracing = tracemalloc.is_tracing()
         if not was_tracing:
             tracemalloc.start()
         try:
             tracemalloc.reset_peak()
             before, _ = tracemalloc.get_traced_memory()
-            _run_tile(depths, families, contrasts, plan, targets, ci_alpha, 0, fixture_cells)
+            _run_tile(
+                depths,
+                families,
+                contrasts,
+                plan.samples,
+                len(plan.config.coverage_years),
+                targets,
+                ci_alpha,
+                0,
+                fixture_cells,
+            )
             _, peak = tracemalloc.get_traced_memory()
         finally:
             if not was_tracing:
@@ -332,10 +377,22 @@ def run_hazard(
             )
     for plan in plans:
         project = plan.config.project
-        families, contrasts_for_project = _allocate(plan, len(targets), plan.grid_shape)
+        families, contrasts_for_project = _allocate(
+            all_depths[project], plan.contrasts, len(targets), plan.grid_shape, plan.n_events
+        )
         for start in range(0, prod(plan.grid_shape), tile_cells):
             stop = min(start + tile_cells, prod(plan.grid_shape))
-            _run_tile(all_depths[project], families, contrasts_for_project, plan, targets, ci_alpha, start, stop)
+            _run_tile(
+                all_depths[project],
+                families,
+                contrasts_for_project,
+                plan.samples,
+                len(plan.config.coverage_years),
+                targets,
+                ci_alpha,
+                start,
+                stop,
+            )
         all_families.update(((project, name), result) for name, result in families.items())
         all_contrasts.update(contrasts_for_project)
     return HazardResult(targets, seed, n_samples, ci_alpha, grids, all_families, all_contrasts)
