@@ -1,6 +1,7 @@
 """Read the mock project schema shared with the private estate."""
 
 import argparse
+import re
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -19,6 +20,7 @@ _FIELDS = {
     "expected_role": str,
     "expected_families": list,
     "network_families": list,
+    "crs": str,
     "swmm_model": str,
     "coverage_years": list,
     "bundle_dir": str,
@@ -35,8 +37,13 @@ class ProjectConfig:
     expected_families: tuple[str, ...]
     coverage_years: tuple[int, ...]
     bundle_dir: Path
+    crs: str
     network_families: tuple[str, ...] = ()
     swmm_model: Path | None = None
+
+
+def is_epsg_crs(value: str) -> bool:
+    return re.fullmatch(r"EPSG:[0-9]+", value) is not None
 
 
 def load_config(path: str | Path) -> ProjectConfig:
@@ -72,6 +79,8 @@ def load_config(path: str | Path) -> ProjectConfig:
     for field in ("datatree", "event_index", "swmm_model"):
         if not Path(contents[field]).is_absolute():
             raise error(field, "expected an absolute Rivanna path")
+    if not is_epsg_crs(contents["crs"]):
+        raise error("crs", "expected EPSG:digits")
     bundle_dir = Path(contents["bundle_dir"])
     if bundle_dir.is_absolute() or ".." in bundle_dir.parts:
         raise error("bundle_dir", "expected a path within the estate root")
@@ -87,6 +96,7 @@ def load_config(path: str | Path) -> ProjectConfig:
         expected_role=contents["expected_role"],
         expected_families=tuple(contents["expected_families"]),
         network_families=tuple(contents["network_families"]),
+        crs=contents["crs"],
         swmm_model=Path(contents["swmm_model"]),
         coverage_years=tuple(contents["coverage_years"]),
         bundle_dir=path.resolve().parent.parent / bundle_dir,

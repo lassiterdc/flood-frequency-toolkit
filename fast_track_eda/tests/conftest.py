@@ -163,13 +163,13 @@ def datatree_factory(tmp_path):
             if i:
                 values[0, 0, 1] = np.inf
             dataset = xr.Dataset(
-                {
-                    "max_flood_depth": (("event_id", "y", "x"), values),
-                    "spatial_ref": xr.DataArray(0, attrs={"spatial_ref": options.get("crs", CRS)}),
-                },
+                {"max_flood_depth": (("event_id", "y", "x"), values)},
                 coords={"event_id": list(ids), "x": list(options.get("x", X)), "y": list(Y)},
             )
-            dataset["max_flood_depth"].attrs["grid_mapping"] = "spatial_ref"
+            if (crs := options.get("crs", CRS)) is not None:
+                attrs = {"spatial_ref": crs} if isinstance(crs, str) else crs
+                dataset["spatial_ref"] = xr.DataArray(0, attrs=attrs)
+                dataset["max_flood_depth"].attrs["grid_mapping"] = "spatial_ref"
             encoding = {"max_flood_depth": {"chunks": (1, 1, 2)}}
             if options.get("missing_variable"):
                 dataset = dataset.drop_vars("max_flood_depth")
@@ -215,6 +215,7 @@ def project_factory(tmp_path, event_index, swmm_model):
             "expected_role": EXPERIMENT_ROLES[experiment],
             "expected_families": list(FAMILIES),
             "network_families": list(NETWORK_FAMILIES) if network else [],
+            "crs": CRS,
             "swmm_model": str(swmm_model),
             "coverage_years": [2001, 2003, 2005],
             "bundle_dir": f"experiments/fast_track_eda/bundles/{project}",
@@ -232,8 +233,8 @@ def project_factory(tmp_path, event_index, swmm_model):
 
 @pytest.fixture
 def bundle_factory(project_factory, datatree_factory):
-    def make(*, project="combined", experiment=COMBINED, network=False, **source_changes):
-        config_path = project_factory(project=project, experiment=experiment, network=network)
+    def make(*, project="combined", experiment=COMBINED, network=False, crs=CRS, **source_changes):
+        config_path = project_factory(project=project, experiment=experiment, network=network, changes={"crs": crs})
         config = load_config(config_path)
         source = datatree_factory(name=project, analysis_id=experiment, network=network, **source_changes)
         reduce_datatree(
@@ -241,6 +242,7 @@ def bundle_factory(project_factory, datatree_factory):
             config.event_index,
             config.bundle_dir,
             config.expected_families,
+            crs=config.crs,
             network_families=config.network_families,
             swmm_model=config.swmm_model,
         )
