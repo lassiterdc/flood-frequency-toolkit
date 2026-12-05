@@ -1,0 +1,146 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:74f530e608f6c45a6696f9f0fe6e1a76d1cbf2f82bd0e0cde14dd92d5f1b69de",
+  "claims": [
+    {
+      "id": "claim_776d46de371443fa9b0ce2464379446a",
+      "statement": "The checkout-local fast-track hazard runner consumes verified reduced depth bundles and retains each project's event IDs, sorted coverage roster, grid, CRS and manifest digest.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/README.md#L1-L5",
+          "version": "repo-lines-v1:sha256:34981fb3af75b60b2f569d4b4d742a1374e3b975ddb2afd824545023bfc41b69:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkzNzRiNTdlNzM3YTZmNWIzNTRjYWU0NTAxOGQ0NGM5M2EwNjgzODhmMmM2OTc0OGY2OTFlZDZkNWU2ZjQ3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTRjYjkxN2NiZDY5NDBkNWQ1ZDc5YjU4ZDg4ZTdlYTkzYmM2NzA3NzFkMTAwNDFmNzQ5ZGYzMmIwZDRiZmNlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOWVkMzE5MmEwMjlkNGQxMWY2ODNlMTMzMjRlYjhlNGIxNDc3OTI5YTBjZTA3NDI5NzE1M2EyZDU2YzM5NTc5NyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L364-L379",
+          "version": "repo-lines-v1:sha256:de9cf0f1378099a5585f69bec1ee754dee071520dbe2ddd6a1a36955d59dcf9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NjNiMWJjNTRmYTljYjA2NzZlZWRkM2JkN2JmZmRmY2QyNjAzN2RhZWZlZThlYzg0OWFiNzgyMGQ1MDY3M2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwMjMwNjNhZGY5YzJmMjY4ZDc2YWI3NjE2ZDkyMGY0MjkyYmJlOGFkNjU3ZmEzMWJhODZkZWNjMzljOGVlM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQzYmFjMTVmZWJkYmU2MTVjMTczZjA3NWZlZDE0ZGZmZWFiZDg0OTY5ZTA3YjA4M2UwNjdkNzI2MjJhNzE3YzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_60864369a959488da2c569457b261072",
+      "statement": "Peak-depth point estimates select the nearest unrounded Weibull return period using the event rate over the coverage roster, without interpolation; any nonfinite event depth masks its entire cell.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L161-L166",
+          "version": "repo-lines-v1:sha256:087543eb64c039383b409f56076d26bd942a108dcb6b1453ed6e6e7098626974:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2NjRhYzM0ODlhMWU3YTNiYTc5Mzc2NTFkM2FmN2E4NDQ5OTk0NWZjYTZjMjI2NjFjM2Y4NTY2NjI1NTllZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRmNDA3MDczMmFiNjhkZDA1MGQ2MTcwYmJiODIyYWY5MmI4ZWJlYmRhNDY4ZTllN2E3NGUwNDU0MjY5Y2I5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQxZTE0ZWM3MzE4ODViNDFmNDJiYTI1NzMyNjQ0NTBiYTBmYjBkNmEzMzYxNmYxM2E1NmU0OWNmNThiZGEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYzZjVmODVhZjUwMzE1ZjAyMjBjZTQ1NzgyZmUzZWQzYjdlNjUwNzQ3ZDhhMWFlZDg2MmU0MmUzMTMyMmViNiJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L194-L208",
+          "version": "repo-lines-v1:sha256:175d348b32ee800915b2eb2f054f8bf1037c9037669a5e93ef7f03e5d431c53b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwYjAxODk5YWVjMmZkN2U2OTY0MjdlMWU2NWEzYjllZjQ2NGIzZWQ4NWFjZGY4NGZkYTUxNmY1NTFlYTZjNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmYzBjZjExYjk1Yzc1MzliZDhmMDE5NTljOGVhYzA4Mjg2NTRjMGYxNGQxNTJkMjMwZWJjNmVmNTI5NjFjYWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZjBmZGMxYmQyZThlNmM4MjJjNmYyOTc5ZThlOTBhZDAyNWVlMmQ0MzVkMDQ3NmY1MTQyMzczZjYzZGEyZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5YTkzODM3NzAwNjQyMDhhOGVkMTQ3OWE3NjhjNDM5MjFjZWY2NjBkMzk0NDM0MDk2YjJiZjEwYzY3OWNiMWMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/hazard.py#L52-L84",
+          "version": "repo-lines-v1:sha256:eaad4380230e7b0867a7010df80942207aeb22c36f1086d348a95135c365d41f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMjI4MWI0Y2EyNDI5YWIxZjhlYWRkYmE2NWE3NTMxOTY4M2UzNWUzNmViNGM4NDEyMDBmNWJkY2NjYzQ1YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NmNmOGY3YzZkZTMyNjIxMjQzYzdmYjA1NzQxODk1Njc5YWNiZGExYmEzYzBlYzBkMjE3YWMzMDBiMzZhNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjMWFkOTg5Y2JmZDVlZGZmZjliNWNmMWUzYzNhN2Y0YzI1MDcxMTA5OGQzNmUwMTgwNjBhMWFiMDQxZjAwMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjNDkyMGI0MTBjZWJjZmYxY2M0YTA0MDQ2NzMzODc4MDA2NzVmNzMzYTIxY2JhNTM0NTAzNjUwZjlmMWI0ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_980a585fcc62427fae9954d25268d3b7",
+      "statement": "Family attribution stores selected event positions and packed inclusive membership in stored interval bounds, which the helpers decode in original event order; contrasts retain only interval arrays.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L142-L158",
+          "version": "repo-lines-v1:sha256:447314a23eeddaf42fec897960e975d5e6cca9b630df8b0646529cda9bd0def5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczNWVkY2IxMTI1ZTgyNjljNDgzYmZlMzdhNGIxYzRiNjg5M2UzMTU5MDliM2M0Njg4NDg3NzNiMWFiZTUwMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3YzA0M2U0ODlhZjczYTVjYjdlN2FlOTI0N2U2NWEyYWIzYzY2MWFkNTdjMzEzM2QzODNkYzE0ZWYzNWVkYTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNDVlYjU5OWFlNjM5ZjU0MjRmMjJlOTJkNjY5Yzk3MjkxYTkyMzA0ODc4YTYzODBhYTVjYmI3NGNlOTc2MjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFkNTMwZWQwYjcxNzUyMGRiMTQyMzg2ZjA4Njk0Zjk5ZmY1ZTI5OTRhNzRlNWZkZTQwZmIxYzE4MzIzNGM2OGEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L234-L243",
+          "version": "repo-lines-v1:sha256:1cebbaf7521540653fd5e5394a42f061c21ff51bb73a4a8c7727388a36d71dd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0YWJlOTcxMWEzMmZlZTEyMTg0ZjA1MzIzYmJhMGVmMWIzNjQ2MGY2ZDg2NTc3Yzk5NzNkMDc3YjdhMmZjZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ZWI4MjM2OWM1MWMzODU0ZTVhMmY0YzQ3YjMwYjM5OWZjNzg1N2ZiODFjYzE4ZWI0MWE2MDA5NWRlZDBjY2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3ZWVhMmY2YTNiZDMyM2UyNjU5MmUwZmRhOWY4MWUzZGJmOWQ3NDNjODkwNmM5NzQ1ODZjODIzMjBjNTBmNjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3NTk0ZjJhOTUwMDhiM2MxMDdiM2Y0NzZhYTdiMzAyZmI3MTRlMDk1ZmJlNTQ1MGI1MGJiMTQ2M2UwZTk5ODQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/hazard.py#L87-L103",
+          "version": "repo-lines-v1:sha256:c1a49c44cb79d2a28197c8c60a51ffd5277aa9d3463983632f2f675cc33abeda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI3MjA4YzdjYjhjMTU4ZGI4NzM4ZDBmNTUwYTQ5YTQ0Y2M3ZDc1NzEzYTAwN2Y3OGY4OTE4MDkxYjhjZWMxMDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZWE0Y2U4MzFjZTJkMjg5OWVhNTU0NjU2ZTJlOTk0ZTUwYTYyNGViMTg1YjJmZjY0MWM3M2YwZjhkNTk5YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ZjA1ZGIyODVjMjI4NTAxNDBiZTUwOTRhNDczY2Y0OTk2OTc3OGJmMzE0MDhjZjY3NjdjOWJkYmYyZWVkMDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a204e56cf5f428c966a0c93138d5b51",
+      "statement": "Seeded bootstrap samples draw whole years with replacement from the sorted exposure roster, retaining zero-event years and repeated years; sample rank selection varies with sampled event count and an empty draw yields zero depth.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L124-L139",
+          "version": "repo-lines-v1:sha256:37a3c6ed4352ca4ec962db7a776cff0fdcdf39199b072c2625db87fd739a586d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwMzIyMTUwNWMwYWExYzEyN2UyMzkyYTNmZTFjOGU4Nzc0MTlkMTExYzgxMDY1NWMyYjM3MjA0MzJkNWIyMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNTQxODRkOTBjZTZkZWQzZmM5MmM1Yzg0NGExOTcwZTVkNzBhZDNlZGE5OGQ5YjA5YTkzODZmMGQwN2IxOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4NzdjZTliMzE3YmI5ZDE0YjRjOThmNzc4MzZiOWMyYTM2OTUwN2YwNTkxZmU4ZThmNTkwNDM2YzQ4ZDdiYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmMDk2NTY0Nzk0Y2Q5NGVkYTI4NzM2OTUxNGU0ZjNiNmFkODdhN2VlNTI5NzNjOGZlZmI1MjdkZTgxNzA5NWQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L169-L176",
+          "version": "repo-lines-v1:sha256:74a493d4bb2c8e2a7f44e181be80c852a1693a9b90948b9aa27bc553511277c8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWU1NzI0Y2U4Yjk1MDRlYjMwZDlkOWZjYWEzNDI2ODY1NDIyOTM2Mjg2MWIzMjY0ZGJlNzY3MDUyNzNlNzMxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI3ZmIyMTAxZGYwMjM0YzVhMWNiMTliOTc5MWQxODRhOGE2MzFlZDBmNDc1M2Y4YmQxYTI0ODEwY2UzYmY1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVhMWRiMDgzYzdhZTU2MmRkZDVhZDYwMWNiYmY1ZDRmMDY5YjExNjIzOGJjYjM0Mzc2ZjFlMWFlNGRkNTlmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2RjNmE5YjBkN2NjNGEwNWMyNGJmMWJkMTFlZTdlZTAzYTI5MWVmMTFhNWYxY2RiYzI1Nzc1M2ZjNWZjNGVmYSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L62-L101",
+          "version": "repo-lines-v1:sha256:b0575554c55d0fe5f8bf28f102712d6ef98b4890905d668754e4f1dcd272c9fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1MmQzYmM1NDVmODcyMGU4ZDVlMDEyZDkzNzJkZGZkYTdkNzY5MDI0NjY1MWY1OWFkYWI1ZTkxOGI3MTYwNjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZTY3N2U2ZmUyMzg2OWIzZGZlYTJkYTI3MDc4NTZjZWM4MTZiZDAyZWExNjQwZGZjNmFkMTA0YTM0MWVjM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllZGU1NjhjNDVlYmFkNGY3ZDhkMjQ2MTRhNTNjODkyZjNiMmJkOTgzZWNmM2M5YTU2MGU4Zjk5YjRiYTEzM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5baec8f9117e44978f1783cc95387d83",
+      "statement": "All families of a project share its draw schedule and signed contrast bounds are quantiles of paired replicate differences, not differences of marginal bounds; the runner rejects cross-project contrasts.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L161-L166",
+          "version": "repo-lines-v1:sha256:087543eb64c039383b409f56076d26bd942a108dcb6b1453ed6e6e7098626974:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU2NjRhYzM0ODlhMWU3YTNiYTc5Mzc2NTFkM2FmN2E4NDQ5OTk0NWZjYTZjMjI2NjFjM2Y4NTY2NjI1NTllZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDRmNDA3MDczMmFiNjhkZDA1MGQ2MTcwYmJiODIyYWY5MmI4ZWJlYmRhNDY4ZTllN2E3NGUwNDU0MjY5Y2I5MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzQxZTE0ZWM3MzE4ODViNDFmNDJiYTI1NzMyNjQ0NTBiYTBmYjBkNmEzMzYxNmYxM2E1NmU0OWNmNThiZGEwMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWYzZjVmODVhZjUwMzE1ZjAyMjBjZTQ1NzgyZmUzZWQzYjdlNjUwNzQ3ZDhhMWFlZDg2MmU0MmUzMTMyMmViNiJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L222-L237",
+          "version": "repo-lines-v1:sha256:c18c96f1cdd90ebaf350b85a752e4cbff08670571e627e56b081df314f190e9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZWUwYmFiOGIwMDE0MTU3NGU3YTZjMzBkMGVmMzkxMjdhYjBjMGYzYjllZTc1ZjA5MzdlNWJhNjgyNDlhZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZjEwNzIyYmM5ZWUxZWQ5ZTFmODljNDljODM4NDBjZTc5M2VkZjQ3YzM0Mzc0OTQwYjE4N2QwYWRhMDdlOTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxODU0ZmQ1NmZhMWJmM2Y5YjU0MzAyZWFmMTFlMWI1Mjg4MzlhNGE4M2NmNzYwYjRiODYwMDE1MmY1OGUyZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiNWNjYjY1ZmNhODFjMDA3NGZiMzU4ZDc4YjE3OWU1YTI3NTlmN2U2NGE0MGFmNTQ3OGI4YTk3NzMxYWQzZmEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L330-L345",
+          "version": "repo-lines-v1:sha256:0c47afc8e9b8102f54dea401bf3d81649d85b3c23dae63bdd3cadb368294a5eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NjE0NzYxZTUyMTk0MWQwYzk4YjcxZmNhN2E1ZDBkYmYxMGY2OGJlNjU4MjFjNzBiM2Y0YzRhYjRiMWRiN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjYTRlYWIyMjIxZjJjNDUwY2E3NjFlNjZhY2QwYzA2ZWVhYmYxMDVmZjZkMjU3ZThkOTc4ODhiMWMyZDY1OTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViNzlkNjdiMmU0YzliNWE5NWMwZjEzZjMxNDM2YWIyYjU5NTU2ODQ3YWNiOTM1ZWM2ZDU3N2I1NDMwY2Q1ODAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiMzg3YjY4NTVkYjIyMTAwNjkwMTkzMGI4MjUzYzk4YWMxYzcyODIxYzdmYmE1YmRkYzY5Yzk4OGEwNjJkNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a9971e96bc764ecc894a131574736bcb",
+      "statement": "The whole-run preflight estimates all resident depths, retained arrays and schedules plus peak scaled scratch from a small tracemalloc tile, and fails before all depths are verified and materialized if the estimate exceeds the budget; tiling does not bound resident inputs or retained outputs.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L115-L139",
+          "version": "repo-lines-v1:sha256:0ae3fad74f10a252a5c7cea0d048b519a85f1c5af31ad81c802c71378376e6d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YWIxYzU0OTA0YWMwMmQ4ZjNkZjFiYmE2YzI0Y2FhZmM0YWQ3M2MwYmE4NmQ2Y2Y0YTM1ZTBjYjhlODRmMWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNTQxODRkOTBjZTZkZWQzZmM5MmM1Yzg0NGExOTcwZTVkNzBhZDNlZGE5OGQ5YjA5YTkzODZmMGQwN2IxOTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2ZDZjMTMzM2EyNmQ1NGRjYTljYjA4YWFhNmZhMzM3Y2Q3Njc2MTllODc4YjQ0ZDFlY2NlMWZlN2RjZmFkOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmMDk2NTY0Nzk0Y2Q5NGVkYTI4NzM2OTUxNGU0ZjNiNmFkODdhN2VlNTI5NzNjOGZlZmI1MjdkZTgxNzA5NWQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L269-L316",
+          "version": "repo-lines-v1:sha256:fdb0230b3e9c2a0fda9e764f429055cbc044a10bba036c63eb4107e8ce104e68:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5OGFiZjA3NDgxYjIyZTc2MWNmNTBiYTk5MzcxZWYxMjg0NmJjMTkwZTBhMDlhMDNhZTBjYTg4ZTE5MzE5MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4NDlkNTBiNGQyNjY1NzQ2NjE1ZTE1YTQ4MDc4NDk3Y2ExYjNhYjkwNTUzYzA1M2IyMjhjYjQyMjVhZWJjOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyYWRiOTY2ODU3YmI1ODhiMDFmYWU3ZTE4ZjQ1MDU2ZGFmMTQ1ZjcwNjgxM2VkYzM3MjEzNTQ1NzkyNmUzZTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ4MjQ4YjVmZGQ3MjgwNDI5YWZhNzcwMmNiYzRhYzY0YzRlZWYxYjRmYWVhMjVmMDYwODEyNmE0NmRiYjNmMDAifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L354-L400",
+          "version": "repo-lines-v1:sha256:929d9905fac43208bda41dc29dcfba3c8f464482d1c8a624ce820a137821ebc6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0ZjU4ZWYxOWVkNDg1MTYyODZjZmZiMjlmOTcwZTg3M2JhY2VlMThmNGY0MDE3NDdmYzRkMTdmNmQ2ZjFmZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0OWI0YWQ5YjYyMjJlYWEyZWFjNjU4NDY0YTY5MGRjNzU3MDhkNTA0NTQ0ODM0YTZiNzVkZmNkNDE0YmI2NTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MjA0YzhhY2Q1ZWFhNDk2ZTc1NTg4NjhkODYwOTIyYTRhOGE5NDUzNDk0NmFjNWY4MmJiNzMxNzA4ZTU2MzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a566cf216d9e4cbfb7241d915ae270c0",
+      "statement": "Display thresholds do not alter hazard estimates: maps apply masks to computed points, widths and differences, and contrast markers show visible paired intervals strictly excluding zero.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L319-L334",
+          "version": "repo-lines-v1:sha256:ebeeadb77eac70c8ccfa5b14977beaa04630f8dc6280f2a4467bd1c13240b4af:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OTdmNDRmYjM4N2Y3OTE2YzZmZGMzM2JiMzhhOWZhNjYyMTNmMGIxOGFjMDg0Y2FjNjI4YjY2ZWE1YmVjN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxNTEyNGJmYTE3NzVkNTQ5NzM5M2YyMDE1ZDA1MGZhNjU4OWVhZjBmMDAyM2JiZWZiMzhhZWZlYTM2NGJiZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1NmVhNTBjNmUzN2Q1ZTZkNDNjYTQxZDkyNWJhYWZhNTUyODk0ZTcxOGYxYmYxOGNkZmQ0ZGFkYTVhOWM2NTcifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures.py#L66-L155",
+          "version": "repo-lines-v1:sha256:b0d5a44801a028cdd01984a434bddcc531f4a28f2b45c6831f51ff599b0140a4:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2MzE3ZjczMGYzNWI4Zjc0OWM5YWJmNGE4ZjE1MTY3OTI2Mzc4ZTA5Y2I4ZmZhZjI0N2VjY2YzNDBlY2RlOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYmE5Njc1OWRkNDNjNTgwNmJmOGVlZDJkYWE1Y2QyYjVjYWFkZWNjNGNhMTcxMGI4ZjcxOTdmOGRhNzhmMzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYmRkZGE5YzJiMTVmNTc5NzQzYzYwY2NiZTBjZDFlM2U2NWZhOGEyZjFiNTBmZTJmYmFmZmE5M2MzZjUwZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzY2RhOTNiMDRkNDc0MzY2ZTkxZGZlM2I3YjBhZTUyYmE0ODA3NzUxZWJkYzQ3MTE1MmI5YWM1Zjg5NGNjNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e2ef457854d4cfaa1d9b88184102fb8",
+      "statement": "Flooded-area figures require a projected grid, separate nuisance from severe area, and show the higher threshold as a severe-area subset; figures containing the ten-year target carry the coverage-length caveat.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures.py#L170-L219",
+          "version": "repo-lines-v1:sha256:009eb1e0962961750b347f7a0d9979598699ab163c63f5dea0049b9c978ef4dc:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNTJlMzViZmMyMDVkYzlmY2RiNjM5OWFlNzY5MzA2YzJmMWQ4MzU2M2VjYmVlZDZkOTNkMzU0ZmUxOTVlZDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjczYWM1NDAzNWRiZjRkMGZjODk3ZjRkNjU1MTU1MzE2ZGYxYjdiZGZhNjU0MTM0ZDcyYzhmMzM0MGY1MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEwMmVlYzU4ODZmYzA2ZDQxZjhjMGMzZTBiY2Q5MGI5MGQ5NjQzMjYyMWM1YjgxZjUyYjRmOWYzNDZiM2Y3MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NWIwYzBiN2EyNDk2MTg4M2RhNzYyNzUwMjFhNWY5ZTkzYWNiNDRmNTNhNjU0NzI4YzE3MWM3NGEwNzA0MjMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures.py#L28-L43",
+          "version": "repo-lines-v1:sha256:015860b694190b5afa6de7f007ac2c1c3f0cbd9e0165812cd875196bc147df20:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjNzMyYjY0ODcwMDg5NTU3MzY3MDRmYmI1ZTAwZjRmNGE4MGE3NWUyYjM4MTEwZWZhY2U3NDVkYzNiZmI2YmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYWIzYmU5NGFkYzJiNjdkN2MyOWE0MjQyYmY4M2I5MDI5ZWUwOTMzOTNkMDNmNTE3NmM4MDY5NjE3OWY0N2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ZjkzMDgzYzE5NzEyMWI5ODI3MDBiYThhZmFiZDE3MjJjZjFkM2U3NDA0NTA5ZTgwZWZhMjcyNDdmNjJmMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAwMmFhYmZjNGFlMzEyMTlkNDViMDM5ODg2MDcyZWI2NDliNTE3OTkwNTJmNDMyYjNkNDc0YWE3NjhiZWFlYjIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures.py#L62-L63",
+          "version": "repo-lines-v1:sha256:20b872791d7dafa62a09d6bc073ef0cbaf15826b90acd3d923f7cad1ecf6b9e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGEzNWYwYjVhODdmMjBjYTY3MDg5ODNhZWExNTFiMjQ0YTE3MjU3MWVlOThmMTc2ZjZkOGU1NTg3MzVlMDczZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmFkNTY1ODI4ZjgyZjk2ODY5YjNiYzQ1ZDA3OThjNmRiNTdkYjFiZmM0MjIxOTNhNjA2ZjMxYTE5Yjc2MDczOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTczYjNkN2Y5ZTJmMTA2ZDllNTM4OTQzYzE3YzI0MGMzMTljMTlmOWVjOTk2ZGIyODRlM2E1NWFkOWJhNjMyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjAwNTcxOTA1ZWNmNDBlOTljYWZlZThmNDNhYWI4ODI1ZjIxNTMwNWM2YWEyOGIwMTlhMzAzMjJiYzUxNjBmYSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-05T05:00:33.359Z"
+  }
+}

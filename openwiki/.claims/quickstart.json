@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4cfe1c65fdc7f7e2916e5d9d41fb1c2a35e6e1dc7a35d3f21cafc6a399055395",
+  "pageVersion": "sha256:6c3177577f2949785d18a10f160cfea793cc743074b9c5afd36b913e6ff22dbe",
   "claims": [
     {
       "id": "claim_8f08e0cc6d3641018066f282b7467f93",
@@ -135,10 +135,46 @@
           "version": "repo-lines-v1:sha256:2c98966b29bf3015adb6066c6a9796add1183dc3e6f97d12c39f5dfe86d8de49:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1ZWJjNTY3YTE3MjgxOTU0ZWNlMzY3NjcyZThlMzljZDg1ZDJkNDQxMWNlZmRlZmNjYTBmOTFhOWNkOTdjZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMGNlYjdhYWUxZTAxM2Q5ZmVmMzhjNTJmZDY2ZGM3N2NmNDU1ZDI3MmJjZjBhZGJkNDYzNDU1ZGFhYTk0YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlYTVmMjEzNmYxYjRmNDBhMTkxNTc3NmIwMjk1YTA0YjU2YWM2ZTZhZTBjMWFmMGViYjFjZjdjMGEwZjAyMTgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_950e1527bf0549a6836bb200bf46bfba",
+      "statement": "Fast-track exploration is a temporary checkout-local workflow, separate from the installed toolkit console and case runners; it uses the private estate project schema to prepare and verify reduced Rivanna bundles before analysis.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/README.md#L1-L30",
+          "version": "repo-lines-v1:sha256:b6c1f825dde81785c223a348d95fe8c4ae2d24f80cb015a5b207e19cd985a61d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5Mzc0YjU3ZTczN2E2ZjViMzU0Y2FlNDUwMThkNDRjOTNhMDY4Mzg4ZjJjNjk3NDhmNjkxZWQ2ZDVlNmY0NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YjlmNDg2MjU4YjU3MDUwZjFiZjNkZDExZDA1OGQ5MDlkZjVmMzAzNTQ4Nzg5MTk1OTZhY2YzYTliNTc0MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Zjk5MGI5OWNkYmQ5ZDczYzQ0MGNmM2Y5MmNjNGE3ZmJiMWRhNzFmNzg1MWFjNTg5ZGI5ODllNTU2NDQ2N2YifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/config.py#L15-L27",
+          "version": "repo-lines-v1:sha256:5730f2e18a88268d8d7a4744ef0c160faa80defdb57617b5d75e383434bf57e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZTgzOTBlMWIxMTdmMDYxMzhmMDhiZDg4NmE0NTBkM2IyZjQ2NzgyZjg3MThmYzc4NGVjODc1MjM1MzA2ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwYmZiMmI1NjlmZjVlMGZhMWJmZGVhZDk1YjQ2YzZmZTdkNzEyY2VlMDFlMWVlOGUzOGQ5ZjRjNWQ4ZjRjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/config.py#L77-L115",
+          "version": "repo-lines-v1:sha256:775fb549dceb1a388e779155df536d375648b0200cf98e818c0c0b4644b93938:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Mzk3OTViZTFlNTMzZjIxYzJjNjgxZjgyZmJiZWI0ZGQ5ZDQ0OGU3MWY5YTlkY2E2NGQyMDZlZjJhMzBkNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MTdiN2MwMTllMTZiZGU5Y2I4YzlkZWNiMzczMDE2YTQ4OWI2YmZlZTg2ZDZlZDMzNWZiYjY3N2Q2Y2QwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZTkyZjZlOWY0NmVjNDE5ODk4NGI4YTdhNDljN2MxM2NmNjBkMDQzMWEyZDZjOGJkNmY3OTcxMGE0NDg3ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/cli.py#L12-L18",
+          "version": "repo-lines-v1:sha256:5c7535fef572f7bbf49456a5d80344a6ce7aca90b78b11a696d312be18f3f171:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ0OGJkZWNkYjBmZWFkNjgzZjBjYjg2NWQ2YzlhOGJkNzJhMzE3NmFhOGM5ZjlhYzZlZTllZTc4OGRiNjU1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdiZTVjZDY5OThmZDAxMGUwYmQwYzAxNTIzNjhiYjk2ZmQwOTBkMDI5NDdkYmNmZWU1NmQ3MzMwMTQ1YjkxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI1NmRlNGVkZTgxMTI1OGNjZmUwODcxY2U0NDBkY2U3ZDQ4Y2NiYTllNGRhZDM3NDI0Yzg5NjJjNDkwYWM1YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_19ea4d0656184a92bc719c7ea93782ca",
+      "statement": "The fast-track notebook checker inspects the already executed saved artifact rather than rerunning the notebook.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L153-L182",
+          "version": "repo-lines-v1:sha256:439333420c74dde1485a516c7545fd4afd38da8e2fd0cd7ed98866e2839bb394:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGY1YzQyNzdkNmEyZjQwMjdhOTQ4MmI4NmJlNzkwMDA2YzRjNjZjNjUzNDdhMmE2NjIxMjJhMzg1Y2E5ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2OTViNmQ3Njg1ZGFkNzM4M2I5Mzk1NzFmOTk3NzQxMDc5OGQzNmVlNGNjODQzODhkZTBhNmU5YTdjYmJmY2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMWI1YTNmOWFmOWM0ZTI1OWIwNTBlZTUzZmE5OTdkNGRkMDU4MzMwM2UzZjViNDM1ZjhlYzI0ZWI3Nzc2ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4OWRmMDBmNGUwMDc2NWYwZDkxYzE0YTFlOTYwNThhOWI4ZDU4NWQxOGMyZGE2ZmI3N2Q1NDI3ZTcwYjYzZmQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L207-L215",
+          "version": "repo-lines-v1:sha256:561d7f13077c32c7e547b489e26f3fd625084003987483bfcd8d7c18b15eb8c3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzBiYzUxMjY1ZGEzYzQ5NGJkZDI5NDA4YzBlMTc3NjY1YmZlYWQ2ZmQyNzkzNmYwNTlkMmM1NTdiMTlhM2NlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTUwYTZlZGUyMWVkNTgwNjYxNjhhZTllNDhmZTk1MDI0MTRmMjE4ZjIzZWU4NjdjMTU4YzlkZWZkOTU3YjQ4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg5MzFmN2VhYWMwMTcyYWU0ZjgxMGE1ODJkNjFmNTQwOGRlMDA3YzU4MWMzNDNlZWY3NjQ1NWY2NmEzMzc2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2Q0MTM0MGNjMjM5YTE1OWNlOWI2MDIyZTlmNjMyMjgzMmUyZWFkNzZjYWU5ZTQ3NTRkMjEwZWI4ZmI2ZDVlOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T05:16:26.868Z"
+    "at": "2026-12-05T05:00:33.359Z"
   }
 }

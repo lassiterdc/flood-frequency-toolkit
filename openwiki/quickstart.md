@@ -1,11 +1,11 @@
 ---
 type: guide
 title: Quickstart and task routing
-description: Set up the scientific environment, prepare local case inputs, run the flood-hazard entrypoint, and find the relevant analysis and operations guides.
+description: Set up the scientific environment, run the toolkit flood-hazard entrypoint, or find the separate fast-track exploration and verification workflows.
 tags: [quickstart, configuration, flood-hazard, workflows]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-05T05:00:33.359Z
 sources:
   - id: openwiki-source-20453dfb428084efb0756546
     resource: repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml
@@ -13,6 +13,12 @@ sources:
     resource: repo://cases/norfolk_ssfha_comparison/system.yaml
   - id: openwiki-source-790678b0228405d401f13444
     resource: repo://environment.yaml
+  - id: openwiki-source-937fa3f1277ce9e10bb889f6
+    resource: repo://fast_track_eda/config.py
+  - id: openwiki-source-2bf9176878acb85a94a5fda4
+    resource: repo://fast_track_eda/notebook_check.py
+  - id: openwiki-source-c10ed23849e2f2046f607d7d
+    resource: repo://fast_track_eda/README.md
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-e0d4b6f216358cdef005953f
@@ -29,7 +35,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/runners/event_stats_runner.py
   - id: openwiki-source-b18234f2f800e2a8550ab942
     resource: repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+generated: { by: "omp", at: "2026-12-05T05:00:33.359Z" }
 ---
 
 # Quickstart and task routing
@@ -92,6 +98,9 @@ Exit status is 0 on success, 2 for argument errors or missing configuration file
 | Locate or replace result stores | [Data storage](operations/data-storage.md) | Per-analysis output paths, Zarr/NetCDF/CSV boundaries and replacement semantics. |
 | Adapt Norfolk examples | [Norfolk case study](integrations/norfolk-case-study.md) | External data paths, event identity mappings and method comparisons. |
 | Develop or assess verification | [Development and verification](operations/development-and-verification.md) | Dependency/tooling drift, commands and limits of checked-in coverage. |
+| Prepare inputs for fast-track exploration | [Fast-track bundle preparation](workflows/fast-track-bundle-preparation.md) | Validate private-estate project YAMLs, reduce on Rivanna, then verify the transferred bundle. |
+| Estimate peak depths and paired uncertainty from a reduced bundle | [Fast-track depth hazard](workflows/fast-track-depth-hazard.md) | `fast_track_eda.bootstrap.run_hazard`; not the toolkit sample and combine runners. |
+| Map SWMM network hazard or check an executed notebook | [Fast-track network hazard](workflows/fast-track-network-hazard.md) | `fast_track_eda.network.run_network` and `python -m fast_track_eda.notebook_check PATH`. |
 
 For weather-event statistics, the explicit invocation is:
 
@@ -104,6 +113,10 @@ python -m flood_frequency_toolkit.runners.event_stats_runner \
 
 That runner validates the supplied system configuration but does not pass it into the event analysis. This is a separate weather-statistics path, not an automatic prerequisite launched by the flood-hazard runner.
 
+## Start the separate fast-track exploration
+
+`fast_track_eda` is a temporary package run from the toolkit checkout (or with its root on `PYTHONPATH`), not from the installed console command. Start with the private estate's project YAML files and `python -m fast_track_eda.config --check /path/to/estate/projects/*.yaml`. Those files use a different schema from the Norfolk analysis and system YAMLs above. Validate and reduce inputs before running the depth or network notebook analyses; checking an executed notebook afterward does not rerun it.
+
 ## Verification boundary
 
-These commands document source-supported entrypoints; no Conda environment creation, scientific computation, or external-data download was executed for this page. No executable test files were found during wiki planning. Follow the focused verification guidance before treating a case-study result or a declared workflow toggle as validated behavior.
+These commands document source-supported entrypoints; no Conda environment creation, scientific computation, or external-data download was executed for this page. See [development and verification](operations/development-and-verification.md) for the distinction between tracked test sources and local working-tree availability, and for focused workflow smoke checks.

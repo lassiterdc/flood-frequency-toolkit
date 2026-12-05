@@ -5,7 +5,7 @@ description: Scientific environment setup, CI and local verification commands, a
 tags: [development, verification, dependencies, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-02T17:23:37.428Z
+    at: 2026-12-05T05:00:33.359Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -15,6 +15,8 @@ sources:
     resource: repo://CONTRIBUTING.md
   - id: openwiki-source-790678b0228405d401f13444
     resource: repo://environment.yaml
+  - id: openwiki-source-2bf9176878acb85a94a5fda4
+    resource: repo://fast_track_eda/notebook_check.py
   - id: openwiki-source-c59fe4336a371ea1052a01dd
     resource: repo://justfile
   - id: openwiki-source-757f2a5291d89612677f740d
@@ -33,7 +35,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/bootstrapping.py
   - id: openwiki-source-8221d48197932108b4b7bd69
     resource: repo://src/flood_frequency_toolkit/core/flood_probability.py
-generated: { by: "omp", at: "2026-12-02T17:23:37.428Z" }
+generated: { by: "omp", at: "2026-12-05T05:00:33.359Z" }
 ---
 
 # Development environment and verification boundaries
@@ -86,6 +88,8 @@ The docs dependencies are a dependency **group**, not a `[project.optional-depen
 
 At the time of this update, `HEAD` tracked executable tests under `tests/`, but those files were absent from the working tree. The CI test job checks out the revision being tested before invoking pytest with coverage; local working-tree deletions do not describe that checkout. Neither the CI configuration nor this inspection establishes successful test collection or a green build.
 
+The same distinction applies to `fast_track_eda/tests/`: the revision tracks pytest sources in both directories, but all tracked files under both were locally deleted in this checkout. To distinguish revision contents from worktree status without restoring files, compare `git ls-tree -r --name-only HEAD -- tests fast_track_eda/tests` with `git status --short -- tests fast_track_eda/tests`.
+
 Use small inputs, a scratch output directory, and an explicit overwrite choice. Reopen outputs and inspect variables, coordinates, and values rather than checking only that files exist:
 
 - **Flood hazard:** Supply a small TRITON Zarr with `max_wlevel_m` on `event_iloc`, `x`, and `y`, plus a watershed polygon and the configured CRS. No event mapping is read at this boundary. Use a polygon with cells inside and outside it; inspect the masked depths, `empirical_cdf`, and `return_pd_yrs` in the flood probability Zarr.
@@ -93,6 +97,10 @@ Use small inputs, a scratch output directory, and an explicit overwrite choice. 
 - **Event comparison:** Use a weather time-series NetCDF and an event mapping CSV, not a flood depth grid. Give the events `event_iloc` labels that differ from their input order and map by `(event_type, year, event_id)`. Check the mapped labels in the `/univariate` and `/multivariate` nodes in the resulting Zarr or NetCDF.
 
 These are proposed checks, not executed tests. A full case-study run also depends on configured external resources; YAML examples do not establish their availability.
+
+## Check an executed fast-track notebook
+
+Run `python -m fast_track_eda.notebook_check PATH` from the toolkit checkout against an already executed `.ipynb`. The TO-4 checker reads the saved notebook JSON; it does not execute cells, regenerate figures, or validate the underlying hazard estimates. It requires an opening disclaimer, executed nonempty code cells without saved error outputs, and exactly one hazard inventory in a JSON output. It derives the expected figure IDs and record-length captions from that inventory, including network figures when network data are declared, and rejects missing or extra image cells.
 
 ## Documentation deployment
 
@@ -106,3 +114,5 @@ MkDocs uses Material and mkdocstrings with Python source lookup under `src`, exc
 - [Flood hazard](../workflows/flood-hazard.md)
 - [Bootstrap uncertainty](../workflows/bootstrap-uncertainty.md)
 - [Event return periods](../workflows/event-return-periods.md)
+- [Fast-track bundle preparation](../workflows/fast-track-bundle-preparation.md)
+- [Fast-track network hazard](../workflows/fast-track-network-hazard.md)

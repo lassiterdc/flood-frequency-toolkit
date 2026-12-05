@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:73cc065f136ed122a53bbe3fbd0fecb43afdf5dace34e3849ffffabcb614c127",
+  "claims": [
+    {
+      "id": "claim_21fa248b63bb435b98df27f0b31399f9",
+      "statement": "Network metadata planning enforces T8 eligibility by element kind and variable, including allowable family and frequency or threshold use; the runner computes all available frequency statistics, with the requested statistics selecting the displayed subset.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network.py#L240-L264",
+          "version": "repo-lines-v1:sha256:f5c3315ae259818129a650a800772020ddf13789ff18fbcad67fb8c3cb297868:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2MWQ3ZTMxOTBhMzgxZTE1N2I4ZTRlNjgyMTVmNTQwZDNkYTMzMDdjZGVhNDE5ZjRiM2E3NWMxMWQwMTNlYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiZDU4MDIxMTE4ZmRlM2Q2ZTVkMmJmZTlmNTRlOTk4YmM3MDRhZjU4MWFhM2NiOTA5NmE4OGU3YTc2MmY4MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NzdiNDFhYmVjNjQ4OTIyODM3MGM4ODI5YmQ2YmRjOWZjYmE2OWQyYTdmM2NjOTAwZDM4ZTM3MGZiYzQ3MTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMGU5OWEwNDE1Y2RiOWM2NzQ0OTNjMDY5MDlmYjY0MmU0YjQyOWFjMDY0YmIxYThkNWY3Y2E5MjA2NTJjNDgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L297-L349",
+          "version": "repo-lines-v1:sha256:42a3e56364c9250ab984bad1448142e0f134d92d1c06e235e3241cb616c8bb99:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlNTI0MTE4OGUyMDNjMThhZThkMWYzZDYzMzUxYjkxMzZmMTQ1ODFkODNhMzZhYTcxOWE5ZDdjZTAxYzZjMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2YzJlZDQ0OTY2MThkMmYxOWZkOWUwNGE1MDNhNjkwMDFkZDdhMWU1MzYwYTc4YjI2OWM1YjUxYTI5Yzk2Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiOWI1MGFlNjc3NGE1MjIwMjhlZDExY2M5YTRhYTA1MzE5MDczOWE3ODMzMTZmYzBjZDQ2NDUyN2U5MmY3ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwZGEyYjU2YTg1YTczMGU3ZDVjOTZlYTY0MzAzMmZjMGMwM2IyNzgyODQwZjEyMjQ0ODRkNWM2MWUxMWVjYmEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L568-L604",
+          "version": "repo-lines-v1:sha256:8ee0ffe50ab813c29438cbe8711bc7f1a46077bacdb802322044f64193d7eca1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNTk3NWFlNDJjYzU1NTYwZTI4ODI4MjE1Y2NmMjg2ZDJiYzg4M2RmYzkzNDlmNDY4ZWZjZGI1YmM1YjVhZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg3ZDljMjI1OTg1MzEzYjFlMmM2NjNlZTNkOTE4ZGNjOWU4MzRkYjFmOGFlMTE2MjAyYjY4OWMxOWM5MTIxY2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmOGYyOGI4ZTU3MDcyNjliMTRkMjJjZWM4OTJhNDBjMjhhYmExMTgyZjQyMjJiZDI0YzVjOGIwYzRjMTg2MDMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network_figures.py#L55-L68",
+          "version": "repo-lines-v1:sha256:94e1f2093517f727bcb782d5a76130bd0e65a5234eb6025082147c38ed206bff:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNzYyYzM3NjA1Y2VjMzg1ZTgwZDhjZDg2ZDQ5OTkwNTQyMjgzZWUyOGE2ODU4ZDlhMjk5Nzk4Y2I3MWRmMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY0YTI2OTFhNWFhMWI2YTI5ODAxNTBiNGNmYmQxMjkwYWUzY2M2OTZlOWU1NjhkNzY1YTY1MjQ3ZDEwZDczYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZTFhOGMyNjgyMWE3MWRkZjMzYmZjYTcxMmVlNjlmOGRlNzQxZjliM2NiYjRlMzY0YjNhOGRjMTQ5YjU2YzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_41d15d8fee544e0d98ab3cd5b48340c2",
+      "statement": "Network missingness rules zero-fill selected summary NaNs, mask exchange outside coupling nodes and allow recorded absences for requested exchange only when exchange fields are entirely absent; tied selected raw values suppress point-event attribution while CI membership remains available.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network.py#L319-L329",
+          "version": "repo-lines-v1:sha256:e167e23856e638813b9befcef15f4a55afc8eec2518af8df522502d2729555d2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczODVmMTcyMzk4MzBhMjI5M2FkYjEzNWM5YzEyMGExNzYyNTYyYjUwZTlkYzQyOWNhODRiMjlhODE4M2NlZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjNzkxMTZmMjU5MDNmZGRkMTk5YjM0NmZlNmEyYzIxOWQwOWRmYTZhNmNmZGRmNWZmNmRlMmQxYWRjZjlhNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5NWYxZmVjMWRjZTg4MTgyOGI2MjM2NTNmZWQ0MmNmZWYxNWY3NzczODg2ZTUwNWZmZDIxNzNlMjczMjYwNjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5N2NiN2IyYmVmZjI5MGVhZWI5M2Y4ZmQ1ODVmZDAxNzE1MzA1MDIwOGRiYmE3NTQxMmQ0MThmNjA3YjQxY2QifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L474-L492",
+          "version": "repo-lines-v1:sha256:c298cdcb9ddd1abbaf458303541c9b1535855bc00ef3e64207e3deac66268ae3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MjBmZDlhZjgwNjMyOGMwNjgyOTI2NTA4MDE3MjFiNDcyZDdmNzFjM2M2MzdiNzE4ZDY5NTg5ZmM4YmFmZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllODk5OTIyNDQ0MTYwMzA0ZjQ0N2I2ZDlkYzg0OWQ1MzRiYTU4MDkzY2Y1NTYzYjhjMWQ4YTFiOGE1NDY3NmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZkMDExYjU3MjIxMjgxODcxOTA1YjhhMmEyYzI5OTU4OWM2NjU4N2Q1ZTY2MWI5NDY4OGNlODNkY2U4ZGQ1NDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmZGVkODVkMDRiN2U2M2MxZmYyZmUyMWYwOWZhMTk3MjVhMmE5ZmVmYWZlZDZkODFlZWZiZTUxMjdmMjUxOWQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L717-L734",
+          "version": "repo-lines-v1:sha256:f20dc2d6a45973e65e46fd4afe030fbbfda6b4bd1815564689a4635f81bdd4f4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMTJlMDEzN2JkY2YxNWEyMWFjZDg4YTMwMTIzMDQ4NmUxN2YyZTYzMmIwYzc3MTlhMWVlNjc1M2MzODdiMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ZWE0Y2U4MzFjZTJkMjg5OWVhNTU0NjU2ZTJlOTk0ZTUwYTYyNGViMTg1YjJmZjY0MWM3M2YwZjhkNTk5YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MjIzMTA2ZmQ4NzQyYjcwZWEyMzNmOWRjMzU5ZjRiMDJiYmIwNjliNzI4M2VlZjc2MjQ5OTUxNmJkN2I5YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L80-L113",
+          "version": "repo-lines-v1:sha256:020bd30582ed1ca3e1170e275ac47874e31fc6facfb020986d5f0f4fc420e17b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYWM3YjNmYjU2YWM3MzA0MTljNGQyMDY4MjIxZmU4MGYzYmRmODAxZjY2OGQ5NzkyYTIzZjIwZGQ4ZmJlMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNmJiOWJkNDU2ZmY5NWFmN2YzNWVhNDA4NTMyZjM2YzI5ZmJiY2RmMGY0MTE0ZTA3ZjNiNWE3NDA0MzE1MWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMzM4N2RiMjUzMzI5YjlkNzViYzY5ZmM4YjVmYzkyMTk0YzU2Y2E1MWY0NDJlNmZjOGRhZTVmZmU5MGFlOGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNGZmNTkwMDk1NWJlNGZmMDc3NGE4MTI2NTE1YmRiY2UyOWM3MjhlMjk2OGY4OWYwYmRmNTNjNzY1YzJmOTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d48965ee65574e95bbdaa0fd4313ee9e",
+      "statement": "Threshold periods use the shortest qualifying empirical rank, preserve positive infinity for valid non-exceedance and NaN for out-of-domain elements, and use lower/higher order-statistic bounds; rim-depth NaNs count as no exceedance.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network.py#L108-L113",
+          "version": "repo-lines-v1:sha256:cd96c54c072adabec6b0da8a9222594f9e0cfcc665859aa8695fdd09e57a8616:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzFhYzdiM2ZiNTZhYzczMDQxOWM0ZDIwNjgyMjFmZTgwZjNiZGY4MDFmNjY4ZDk3OTJhMjNmMjBkZDhmYmUwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2I2YmI5YmQ0NTZmZjk1YWY3ZjM1ZWE0MDg1MzJmMzZjMjlmYmJjZGYwZjQxMTRlMDdmM2I1YTc0MDQzMTUxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQzNTlkYmQ3ZmE3MDEzNzI4M2E5ZDZhZmZiODQ1M2VkOWYwY2NjMzU5MmNlMDdiNjcyNjc5ODkzZTY3ODlkNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y0ZmY1OTAwOTU1YmU0ZmYwNzc0YTgxMjY1MTViZGJjZTI5YzcyOGUyOTY4Zjg5ZjBiZGY1M2M3NjVjMmY5NiJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L511-L541",
+          "version": "repo-lines-v1:sha256:4e9d48b19b45c8206e98f3319437de0fd22b0ae944be35d33ebf2f852b573232:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkYzhkMjIzNDhkMTFkMzQ1Mzg5OTgzZjI0OTAzOWFjZGU4NDZiMjFlNWM5MTFjNGEzZjA5OGUzMTNjZjhjZDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5NzFjYTA4MmNlNzk1MzQwM2U3NmY0YzRlZGI3MWJkZTZkZWZmOTE1Mzg4MzE3NzNhNzdhYzUzYmUwZmQyNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5MGEwYzBmMWNkZDZiMGRkNzkxNTcwYTkyYWZhN2YyZDMyMjA4MjQ5NmU1MzcxYWU1NTA0Mjg0YjRkNDQ3OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQxMDk0Yzc2N2M1ZmRjYjk1ZDQ5ZGYwMDRjNGFlMDQwZGJmNWZjMzNmYzRmNDUxNjA2MTJlYjc3ZWJlNmQ5MjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7bd84c7093d34e6095f2b8d7037cbb18",
+      "statement": "Threshold agreement counts neither, each side only and both in the joint domain, retaining paired periods only for both; the rim-depth proxy versus surface exchange is a record-coincidence comparison, not a calibration.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network.py#L150-L162",
+          "version": "repo-lines-v1:sha256:fcba02c82859138895e5d41d89a5296206c54573fecabf967ab88f9e6d28299e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMTNjZDk3MDhlNDg0MzJhMGE0N2JmNGQzMjlkYWMwYzU3ODU2YTBlZTE2NWFhZGQ5YTVhYjczMzE1NmM2OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2NTI5MjczMGZmNzJmODE4ZTUzYzMyZTM3MmYzYWQ5MDNlOTNjZGRmOWIwNmY1NmI1ZGUxMzAzODYwZDUyODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5YzU1MWE0YTFhNmI4NTVjYWY5ZjkzMTE4ZTIzN2FmMjJiNTk5ZTFmM2QwY2Y2ZDg4MzBlMmJlZjQ2YmE1YjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NzNhN2EzODIwZjE0ZTVjNjEyYmQyZGY5MzM4MWQ3MDc0MjhjNDQ3YWMzOTRmZDdiNzg2NDAwMjUyMjM0ODkifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L544-L550",
+          "version": "repo-lines-v1:sha256:4f18728ae44fa99f105a4e534171e36508f35c6ec428804dc1d7e7ece7be6390:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZhODVmN2VlYjE5ZDYzYTNiNjQ1MWQ5ZjFiMzk1NThkOGIyMTMyZGI0ZmM3ZGFkOWFmYTY2NTQ5NGUyM2MxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGJiYWE3MWEwZTY1YjZhYWY4YTQ5NjFkMzc2ZDBjNmE2MDBlMGRiODliMGQ2OWEzNDZjM2ZmYjllZjhmOWU5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWQwMWM4NmRkZTc4MjQ0MzViZDcxOWNhYTQ3MmJlY2NlMTFiMTRhNDgxZmNiMWI5MDM2MmRjODY3NWEwZjNhOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTE4YjZmN2NmNmU1Yzc3M2U3YzU5ZjlmNWM1ZmZlMWFkNWVjNDg5ZDg2MThlMDRmOWI1ODdkMDFmYTMxNjgzMyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L612-L629",
+          "version": "repo-lines-v1:sha256:13de17d3b3bdd2655f183c4eca52777505293b1a1cc400ab7c34d9e428849819:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhiOWM2YThlZWJhNGZhNWVhODI4OGU3NjVlNDY3MDQ0YTNjNzhlYzA1MTU1ZmJkNTRhZmU0NjUyZDhmY2ZiM2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwODYzMDk2OGEyN2VjZTdhM2I4MWRiYzM0ZmVjOTZkYTIxOTJiODg3N2ZkZTM4M2ZhNDZkN2Y0YWNkYzk4NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmMGU0NTM0MTI2ZDhjM2QzMWY1NDVkZGNiN2NhZGY5NzIyNzA4YzgxYjYzM2Y2YTM3NDBlZDg3NDlhNzliNmEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network_figures.py#L232-L249",
+          "version": "repo-lines-v1:sha256:661a049cdc2d182f1b8ab329b2d60cb8d085fe4317b6edcb06de7132bdb83557:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlODYwZWEwNDI0MjhjZDI0ZTA3M2UzMWViMDRiZjViMzU3MTI1NmVmMThmNDk0NTVjMTdhYjk5YWYzY2Y4ZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5ZDg4YTFjOWE2N2EyOTYyYjk1M2QzY2QxYWU2M2FhOTRjNmM3M2Q3YWYxMDI1NjdkZjg1YzAzNDFjZjEyNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlkMWU3NDJmYTI1NzZiNjdiZjU2MTM0MjY2MTMxYWY1MDEzNDE4MDkyMTZkZTMzZGRlN2U4ZTdmMTI5NjA4N2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwMTVkNDc5MDA5N2VkN2FkYmNmZDgwZjY4NzdhMWVmN2IzMDgxZWNhYWM0N2FmNTAyZGNmMzNjYTY1NmQyNmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a90d14718a68481da0e6cb09808a9370",
+      "statement": "Same-quantity network contrasts accept only within-project tritonswmm minus swmm_only and use paired bootstrap draws; the difference bundles engine and coupling rather than isolating coupling.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bootstrap.py#L222-L233",
+          "version": "repo-lines-v1:sha256:ef31b46a4d248c857ac064fec68501fb12def6a9e557ac03697805b44b44b60e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZWUwYmFiOGIwMDE0MTU3NGU3YTZjMzBkMGVmMzkxMjdhYjBjMGYzYjllZTc1ZjA5MzdlNWJhNjgyNDlhZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiMWZmZTVlZTI3NmYzNzAxODFmM2JhNjBhMDIwMDk5NDgxMWI0YjdmZWRiMDM2MDI3YjYyMDJmMjM2ODhjNTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxODU0ZmQ1NmZhMWJmM2Y5YjU0MzAyZWFmMTFlMWI1Mjg4MzlhNGE4M2NmNzYwYjRiODYwMDE1MmY1OGUyZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NDUwMjlkMTQ0MzkzNjRhOWYxNmNlZjJmMmFiNjdhN2ZkYjdmYzQ2YmVjZWQ5YWY4N2NhYTFjMWE3MmFmNDgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L29-L35",
+          "version": "repo-lines-v1:sha256:f753401d33f782f5b4372e72b1fb795390db5ed3025b1c8c1404805252b968f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZmMjA4MjA4NmMwNGZhMzg3OWYxMDQwZDE5NjYyZWY0NjkzYWQyMWVmMDU4MzhkYjYyOTY4ZDA5MGQ2MzFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU0YmU4MmU5ZmFiMDgyMDE5NTJlNjNlMDcxNzgwMTAxMDQ5NzBmYzAwOGFhN2FjMWExODMxOTcwOGMwNmQzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTcwNDMwMzMwOWJhNDI3ZGNjYWVhMjNhNjQ0N2U3YTAxOTYyOWRhMTE2YWE4NDZmNTA1YzRmZDY4NWVjNDlmNSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L580-L604",
+          "version": "repo-lines-v1:sha256:10c0efd61cff7a147d815d51ffb19eb6a84c1e4d5b222f8f8b678443b2a4fda4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2Y2Y3NWIwMjBhNTZiNjY2YjlkMmU1ODZjMzY2ZWFhZWQxM2VkNjJmZTJlZjE3ZWMwNmFkNDk5NGM4NjAxMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDM0ODFjNTdkMGYwZGMwZjc2Y2QyY2M4YjM2MDRjNGU4Mjk2ZGE0MTIyYWRkMTllODE3NDVkYzdlMzMxYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYmIzODA2YTFmYjIxMTA0ZjE4ODk4YjQwNWQxMGU0MDgwZTMzMDYzMjAyMmMzNGI2MDE4YzVmZjk3NjcwOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmOGYyOGI4ZTU3MDcyNjliMTRkMjJjZWM4OTJhNDBjMjhhYmExMTgyZjQyMjJiZDI0YzVjOGIwYzRjMTg2MDMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L648-L659",
+          "version": "repo-lines-v1:sha256:562708a56425acb86c6b56f405e93f28276d516bb7039c75b628d777a2df8a4a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYTFiY2MwNmRiNzBiNGY1ZDc0OWNlOTdjMzcxZjc0Y2MzNjEyYjJiYzRjYWM3ZTlkNGZkMjU2NGFjZGNiNDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzODc3MDg5ZDBiNDc2ODQwZDk1Y2E3MmJhNTE2MzMwNWFmYzlmZmE3OTNjNGFjNGYwNWI0ZDdiYzU4ZDU0MGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmMTMwODc3ZGY1NTYzOGQ1Mjg1YjQ4YzAzODMwMGZiODcwYzNiZTUyMzkyYmE2YjNlMzEwMzg2MTEzNTgyZTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_38279241a77a4d7c927f332fd70d3875",
+      "statement": "Supported cross-quantity comparisons subtract SWMM-booked flooded volume or peak rate from coupled surface exchange at coupling nodes only, scaling the loose volume by 1000; they include differences in quantity definition and are not network-wide overflow balances.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network.py#L158-L161",
+          "version": "repo-lines-v1:sha256:b20c99ac7187e468f73491215d399c1afd3fb82d1c2fa31a069a0f56b1e5f976:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Q5NDBkOGI5NjBiNTgxYmU2OTJlZGFhMDQ2MTNmOWRlZDNmY2FjNWU4M2I3YmQ2ODlkOTQ4ODVhYTFmYmU2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2ZkZWNlZTcyMmIyNjhkYzkwMzUxYzRjMTk1MzUyZjFkYmZmZjY1MDgwNGRhMzBjNTI1ZDc4MWQ2NmQ4MDYzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjUyNzZjZDQ4NGRkYzJiMGNiODEzYzQzYTg4MGY2ZmRlYzcxZjc3OTZkOWM3MmI5MmVjYzYxMTNhOGJiNjE0YyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L29-L35",
+          "version": "repo-lines-v1:sha256:f753401d33f782f5b4372e72b1fb795390db5ed3025b1c8c1404805252b968f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2ZmMjA4MjA4NmMwNGZhMzg3OWYxMDQwZDE5NjYyZWY0NjkzYWQyMWVmMDU4MzhkYjYyOTY4ZDA5MGQ2MzFhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFmYmEwNTI3YzM5NTNjNGI2ZTBlNWI1NzM5YmE4MzYxMmY4MDUzYmNkYzk0NjY3MzAxOTNjZDFkNTkwYjQwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDU0YmU4MmU5ZmFiMDgyMDE5NTJlNjNlMDcxNzgwMTAxMDQ5NzBmYzAwOGFhN2FjMWExODMxOTcwOGMwNmQzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTcwNDMwMzMwOWJhNDI3ZGNjYWVhMjNhNjQ0N2U3YTAxOTYyOWRhMTE2YWE4NDZmNTA1YzRmZDY4NWVjNDlmNSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L501-L508",
+          "version": "repo-lines-v1:sha256:1917f4c7d80e9ceee684829485c4d8a697fb6ee3bd05d25279ad2acfcf0e534d:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDA2Mjk5ZWUzNWViYzMyMmMwZThjZDVjZjFjNmNlMDFiYWJlYjc1ZTZjMmRlYjEwYTEzNzFmMDU0ZmU2NWIwYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDk0ODc0Mjk1YWY0NzZkZTlhMzZlYjliZTA4YmE0YTdlNDY3YWNiM2JmNzQxZWJhYWE4MGExZGVhOWYyZmM2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA2ZTMwZDE0ZDIyMTBlODdhNDRlNjIzNzY4MDdmNWQ2NzM5N2UxZjE3YjQ1Y2U4OGE1ZmZmZjZmZmMyZmVkNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2a776f0456254feca405c01a58d43388",
+      "statement": "The network preflight estimates inputs, retained outputs including prior depth result arrays, schedules and max scaled scratch from a small traced fixture; over-budget estimates stop before verified network arrays are opened for computation.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network.py#L373-L416",
+          "version": "repo-lines-v1:sha256:facb896c0fe51702135f130fd2bec949eefbcf17df01866678fcbc28c2364d60:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NGY2ZTA3NTQ1MTljMDBlMmY4ZmExOGJmMThmYjE5ZTA0Y2ZlMWU0OWNjOWMwMTI3MzM5NzlmYjdkMDViZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ4MTcxY2VkNDVhYjViZjc4NTcwYThlNWM0OWQ5NTcxNzIxNmZlYTQ1ZDE3MDNjYzc4Y2QxZmY1OGI3OTMzNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgyZDYyMWVkNWY0MzQyNWZlNjc2Njg4OGMxMDcyZDZmMTNlYzhkZTY1ZjNlMzdjNThiMzY1ZTMwZTI3NTJhMzAifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L428-L471",
+          "version": "repo-lines-v1:sha256:22d878c5679fc8f36b4fa6d36a6aeb5e2bfa7d305d11b4b03168876dc25cb6a6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NDY2MDBmYTRiOTA5ZmU2ZTcwNDZhMDg3YzhkZjBmMTM3ZGViZWFjODFhNzY5OTkxNDBjYjExMGZjM2ZmODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlN2E2ZmNiODgwYWRjZTc3YTg1MWYyMjU2ZDgwYzkzNzM1ZmQwOWI0MDI0MGRhNDdmYzdjNjllZjA3NmI0MGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4OWI3ZTliMzY4ZWJkYzc5YWZlMDIyMzcyMTk3MWQyYWJlNjY0YmQ2NjliNTlmZmI3NWJlYjUxZDY2N2Y2YjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2NjkwZDNlMzVjMDY0NjdiOWVhZTNmMWFlZmQxYzAxZWQ3NjQ2ZDk3Yjc0NGUyODAyZjI2NTUwZDM0OTUyZjcifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network.py#L696-L714",
+          "version": "repo-lines-v1:sha256:7f3a802736a64f75d91e5fbf80def97c2736a45bc3f77a3a744dbb3f721f2686:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI2ODJlN2RmNGY3MGI0ODhmZmFjNmU4ZmI1NjM4YjE4NTE0MjU5ODI4NGJhNGJhYjNmYmYxNzE4YjI3N2UxYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyZDg2YmQ4MTQwYWQ2NDZjMzViYTFmYjU4NjQ4ZTliYjQzM2YxOTZlOTE3ZjRlZTA1ZTc1ODYzMGEyYzFhZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3YmZmYTdmYjc1ZjQ2OWU3OGYwMWJkOWZmZDNkNzMzNWYyNWYyMWJjNzM2MTMwYWFjZTAyNjU2NDdmYzk4MDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f2507c288bf4c48a39c11537a5ac391",
+      "statement": "Network maps use model geometry indexed by element IDs in the hazard project's grid extent, with paired-zero-exclusion markers, distinct infinite threshold and bounds styles, and four agreement classes excluding out-of-domain elements.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/network_figures.py#L101-L149",
+          "version": "repo-lines-v1:sha256:b6eeb5ff5a4a044050e5d94155c13ce42935eed9781f1a12f8fb5c884ed73591:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3NmY5NWM0ZGFlMWVhMGE3ZTI2YTMxMjQ3MDNiOTYzZjYxYjk3NjRlNzA3NWE4ZWQ1OGZjOGVmNDdkM2U4MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMjg1YzFlYWIwM2QwNjRjMWU4M2QyZWM0OWRiMDBjNzlmMmQ2YTE5Y2VmYjU1MDRmYTc5OGI3MTZkMWU2OGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyYjQwMWIxYjA0ZjY3ZmY1N2U0YzA5YjhhNjFjMTUxMDNmNjRiYWMwYTIyMTVhYzliNWEyNjI5ZDJhMDA5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE0MmM1MDNhMGI0YTViYWM1OWFhMjM0NWJlNzg5M2JmNWVmYWExZTA4M2FhNzBmYjFmOGE5NDEyYWZkMDBlMzYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/network_figures.py#L202-L305",
+          "version": "repo-lines-v1:sha256:545185dc35c01ffc53748188dd4b92d6e6a74ce5fe846778d3f17dd3422d0ac1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA0LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4MTdmOGQxMDMwZjcyNzNjODY1MTU2ZmJjMTUwZGZmMGU1M2U3MjQ1NjEwNjZlMzAxYmI3ZjdmOTA4NDI2NGJmIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwM2I3M2FjNTQwMzVkYmY0ZDBmYzg5N2Y0ZDY1NTE1NTMxNmRmMWI3YmRmYTY1NDEzNGQ3MmM4ZjMzNDBmNTJhIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiIyNzBmNjI1OTM3NTk1MmRhZDczMGRlZDIxOWVkYmJhZjA4NGJjYjdlYTFiMjg0ZGY1MmY1YTRiYmQxMjU0YTYwIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJiMTY3ZDBjMmYzM2NiNDZjZDYyZjg1MzYyMDNlZTI2OTA0YTk0ZGFjMjk1NWZiM2ExN2E4NmZhZDUzMzIxNjVlIn0"
+        },
+        {
+          "resource": "repo://fast_track_eda/network_figures.py#L308-L320",
+          "version": "repo-lines-v1:sha256:9f23ec032164f13fdcfa08caced24c968cfc61342bbeb366224a6579bf397126:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2MzlkNmJkNDQ5MjRkNmM1OTg2MDBmYWI4OTBlYTBhYzQ3OTllMGVhYmY0ZjkyMmQ1MGUzY2RhNDY5MjA3MzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjQ0MmQxNTY3MzAzMWQ1ZmMyYTEyZjM0M2U1MDY0ZjcwMmQ2YWRhMDViMTZmYzE5NDM0ZDY1M2FjNWQ5YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzY2RhOTNiMDRkNDc0MzY2ZTkxZGZlM2I3YjBhZTUyYmE0ODA3NzUxZWJkYzQ3MTE1MmI5YWM1Zjg5NGNjNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d12a288d2df4455cba7dd6f88ac1b08b",
+      "statement": "The notebook checker matches saved execution markers, disclaimer, images and required captions to one embedded inventory, validating declared network targets, coverage lengths, family references and exchange absences rather than running or scientifically verifying the notebook.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L153-L204",
+          "version": "repo-lines-v1:sha256:378adf5ef03ca96a1210d700d85e89857c0b83b818c43151ac732c502fdcf6e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGY1YzQyNzdkNmEyZjQwMjdhOTQ4MmI4NmJlNzkwMDA2YzRjNjZjNjUzNDdhMmE2NjIxMjJhMzg1Y2E5ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMjA4MGFmYmE1NzRmYTA2ODUzMTAxNWYyZDNkMWFmZWZlM2IyMTY1YjAwYWRkZWYwNDkxMDg2NmRlZTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMWI1YTNmOWFmOWM0ZTI1OWIwNTBlZTUzZmE5OTdkNGRkMDU4MzMwM2UzZjViNDM1ZjhlYzI0ZWI3Nzc2ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NzhlYjQyOTc4MDFjZTFlY2I0OGJmNmIxYzk3YTZmNDQ5ZTI4M2Y5ODQxYTUxZTJlMjNjMmQ0NjEyODY5NjEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L24-L36",
+          "version": "repo-lines-v1:sha256:65c347d48ad192060610a598a2e7b5f41c840341fc1a95d52051e071ddb6339b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmODAzYmE2MjRiNTgyYjFkMjMwMDhhNWYwMDU1ODYzM2I0YWIyM2FhZWZkZjdlYjc0MTRhYTA4ZjJmZTMwNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwZGYxMDVlYTQ4NDViNTA2MDFkMGU5MmEwNzc0ODdkNDI0MzI5M2M2MjUzYWY4OWQwNWVkMjg2OGFkZjZkNGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmOGQ2YTgyZDUxYTJiMDU2OGRiNmNlZWU4NTAwYjIwMjlkNzFkMGQ2NDJjMDRjNjY5NjAyZDI1NzU3NGViYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkODVlOWYxZWIzOTBmOTRhZDQxYWNjMDIyYmFiYTBiMmZlNGJmMGE2YWE0MjUxNjI3ZjU3NDk0OWE1NWFkY2QifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L43-L104",
+          "version": "repo-lines-v1:sha256:c0afa8e581d9f1045a2b4c2df9ef6d983903f363aff8071cb39b7e48b87f425d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYjlkOWNkYzE5OTFlMTA1MTNmMWVhYWMxMzJmMDA1MGZhNjgxODU2ZGI1MGFhYmIxYjIyNzgzM2VlNjY0YWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4MjI2M2QzNzAyZjU2NjAyN2I1YTc1YTNhMWYyYzUzNjg4NDcwYzE1YjYzZWYxZTcwNjU4MmYyZTk0M2U1MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1M2QxMDBlMDIzZDY1MzA1MmQ4N2JiMjlmYjNkNDVhNTdlOGQxNDc1YTE5OTNmZjIyOTUwOGY0MTU3YjQyOTcifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-05T05:00:33.359Z"
+  }
+}

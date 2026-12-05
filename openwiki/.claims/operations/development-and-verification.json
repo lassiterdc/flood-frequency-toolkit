@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b300bd4b65d0a3ff674c123c3d82c0070a9cea645cc5afedbd9f972978bb5c0b",
+  "pageVersion": "sha256:73c52d07022646b9f847a86b7f4449a01b574bfd868c6fdeacc2d1b5b222c240",
   "claims": [
     {
       "id": "claim_23ec7a1ef94f45afb3f360d337676b9f",
@@ -183,10 +183,34 @@
           "version": "repo-lines-v1:sha256:4145c619fa78520ec87fcf238dec7dc862572d88404c2300165c9f6b3728c682:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NTU4ZDNlNjhmMWRiYWM0NTRlNWZmNGY1YzNhY2U0Zjg4ZTYxNjA2ODc1NDVmMjNmMTBjOGY3YmVkODE1ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZmI2NmU1NDJiNGEyZTg1NmRkZDJkNmQ0MjU1Y2NjM2JiNTE0NTMwYzEzOTJjOTc5NWNlZDg5MWMyMWQ4OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMjYwM2ViZmE3NjBjZDNiNDZlMDUyM2ExZTkzYzQ1NzIxZDcwYTg5YTgxNTk2ZDQxOGMxMzBiOWZkNWRjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OTlmNDA5MTk3ZDBjNTdjZTUwNTkwOWU3MDdhMjViMWZmMzc1ZmE0ZjNiNTU0OTFiNDRlN2RlMzFmMWMzMTIifQ"
         }
       ]
+    },
+    {
+      "id": "claim_e84d6ff6a9ce4940a84221d17e0cd7ac",
+      "statement": "The TO-4 checker reads saved notebook JSON rather than executing cells or recomputing hazard results; it requires the opening disclaimer, execution markers for nonempty code cells, no saved code errors, and exactly one JSON hazard inventory.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L153-L197",
+          "version": "repo-lines-v1:sha256:eeb9bc8ee5df31b9830713e483495bee89b6ac1694cbb41d2cac9c44f8caad02:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGY1YzQyNzdkNmEyZjQwMjdhOTQ4MmI4NmJlNzkwMDA2YzRjNjZjNjUzNDdhMmE2NjIxMjJhMzg1Y2E5ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlODNkOGU3ODVjNzI4OTkxNjRiMjZiNjllODg5NTJkOTljNDg5ZDg5NWEyNjg3MmMwNDQyZTAxMTU2YTExNjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkMWI1YTNmOWFmOWM0ZTI1OWIwNTBlZTUzZmE5OTdkNGRkMDU4MzMwM2UzZjViNDM1ZjhlYzI0ZWI3Nzc2ZWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4NDIzM2M0MGFjY2I5NGVmNzI5ODEzMTAyNThiMzFlOGRmMjEzNTRmMmEwOWVlMWI2ZjMwNTM3MThkYmQzOGQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34cce5fbb84c4b029eaf0ff9ee67b95a",
+      "statement": "The notebook checker derives the expected figure set and required record-length captions from the embedded inventory, extends it when network data are declared, and rejects missing or unexpected figure cells.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L106-L146",
+          "version": "repo-lines-v1:sha256:51125a4a09829dbbf352ef5b1cd283006b82351cb102d27aa07e7cb2abfcb04f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkNWE3NjI1ZTc0YTcyNDEwYjYyNjE3ZGVhYzgyNThmNjU0ZTBjY2JiODVkZTVjYWIzNWY0ZmJhMmFmOWViMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ODU3YmU1NDJmZDFmY2NlZjA1ZmZlMDEzNWM1ODcwOTVlYTA3MWY3MmYyZTlmM2VhZjA0MDIxOTVlODI1ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImExNmIzNTgwNTYzNGNjNTBhNzBlMjczYjJjMTdiNWQ3Yzg0OWY0MTk3MzhmY2Y1NTc4OWNlOWY5YzE2YTBjMjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNmU5M2E1YTIyZmYzMzM0NWI3ZmQ5NjE0YjM3YWJjMmE3ZjFlYmY4YzM2OTcyNTZiY2IxNTE0ZTkxMGJmNTQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L183-L204",
+          "version": "repo-lines-v1:sha256:7e58b2d52db56d18c11dc7a3ea044300e783bf021d65b6d3510dcf40d318792d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwMzkxMmUwN2UyMjdhMTUxZmJmZGY3NjViNzljM2M4MjBmOGJlZjFmZWM1ZGY3NDczYTQyZjIwMDQyNDhlZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMjA4MGFmYmE1NzRmYTA2ODUzMTAxNWYyZDNkMWFmZWZlM2IyMTY1YjAwYWRkZWYwNDkxMDg2NmRlZTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiZTUzMDNjZmQzMzk4YzQ5YjM2NzI5NDRjMThmOTA2ZjY2YTZiYjQ5NTI2YTU1ODhmNDlmMWMyNjUwMWJmMGIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NzhlYjQyOTc4MDFjZTFlY2I0OGJmNmIxYzk3YTZmNDQ5ZTI4M2Y5ODQxYTUxZTJlMjNjMmQ0NjEyODY5NjEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-02T17:23:37.428Z"
+    "at": "2026-12-05T05:00:33.359Z"
   }
 }
