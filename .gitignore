@@ -227,10 +227,10 @@ hydroshare_data/*
 /.claude/settings.local.json
 /.clinerules
 /.codex/
-/.hermes.md
 /AGENTS.md
 /CLAUDE.md
 # <<< local agent entrypoints <<<
 
 # Local agent tooling state, ignored here rather than in the generated block above
 # because no workspace declares it in the manifest's generated_paths.
+/WATCHDOG.yml
