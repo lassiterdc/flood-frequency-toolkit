@@ -17,7 +17,7 @@ import xarray as xr
 import zarr
 
 from .bundle import DEPTH_DIMS, DEPTH_FILE, EVENT_COLUMNS, EVENTS_FILE, MANIFEST_FILE, NETWORK_FILE, file_digest
-from .config import EXPERIMENT_ROLES, is_epsg_crs
+from .config import MEMBER_PREFIX, RESOLUTION_ROLE, analysis_role, is_epsg_crs
 from .swmm_geometry import read_geometry
 
 _EVENT_ID = re.compile(r"year\.(\d+)_event_type\.([a-z]+)_event_id\.(\d+)")
@@ -25,6 +25,7 @@ _SOURCE_DEPTH = "max_flood_depth"
 _GB = 10**9
 _COUPLING_GROUP = "tritonswmm/swmm_node/timeseries"
 _ELEMENT_IDS = ("link_id", "node_id", "subcatchment_id")
+_MEMBER_COLUMNS = ("member_id", "threshold_m2", "conduits", "output_sha256", "input_sha256")
 
 
 def _source_identity(root, analysis_config: Path | None) -> tuple[str, str]:
@@ -45,9 +46,9 @@ def _source_identity(root, analysis_config: Path | None) -> tuple[str, str]:
         raise ValueError("missing datatree root analysis_id; provide --analysis-config")
     if not isinstance(experiment, str) or not experiment:
         raise ValueError(f"{source}: missing or invalid analysis_id")
-    if experiment not in EXPERIMENT_ROLES:
+    role = analysis_role(experiment)
+    if role is None:
         raise ValueError(f"{source}: unknown analysis_id {experiment!r}")
-    role = EXPERIMENT_ROLES[experiment]
     print(f"Source identity: {experiment} ({role}) from {source}", flush=True)
     return experiment, role
 
@@ -302,6 +303,43 @@ def _write_network(path, summaries, geometry):
         _write_variables(target.createGroup("geometry"), geometry)
 
 
+def _member_identity(variant_table: Path, member: str, swmm_model: Path) -> dict:
+    """The manifest keys of one resolution member (DR-41), after its variant row and .inp digest agree.
+
+    The row is the one whose member_id equals ``member``; the digest of ``swmm_model`` must equal that row's
+    output_sha256, the pruned model's own digest. input_sha256 is the baseline model's and is recorded as
+    lineage only, never compared.
+    """
+    table = pd.read_csv(variant_table, dtype=str, keep_default_na=False)
+    if missing := [column for column in _MEMBER_COLUMNS if column not in table.columns]:
+        raise ValueError(f"{variant_table}: missing columns {missing}")
+    rows = table[table["member_id"] == member]
+    if rows.empty:
+        raise ValueError(f"{variant_table}: no row for member {member!r}")
+    if len(rows) > 1:
+        raise ValueError(f"{variant_table}: {len(rows)} rows for member {member!r}")
+    row = rows.iloc[0]
+    digest = file_digest(swmm_model)
+    if digest != row["output_sha256"]:
+        raise ValueError(
+            f"{swmm_model}: sha256 {digest} differs from output_sha256 {row['output_sha256']} of member "
+            f"{member!r} in {variant_table}"
+        )
+    try:
+        threshold, conduits = float(row["threshold_m2"]), int(row["conduits"])
+    except ValueError:
+        raise ValueError(f"{variant_table}: member {member!r} has a non-numeric threshold_m2 or conduits") from None
+    if not math.isfinite(threshold):
+        raise ValueError(f"{variant_table}: member {member!r} has a non-finite threshold_m2")
+    return {
+        "member": member,
+        "threshold_m2": threshold,
+        "conduits": conduits,
+        "output_sha256": row["output_sha256"],
+        "input_sha256": row["input_sha256"],
+    }
+
+
 def reduce_datatree(
     datatree: Path,
     event_index: Path,
@@ -313,6 +351,8 @@ def reduce_datatree(
     swmm_model: Path | None = None,
     analysis_config: Path | None = None,
     max_footprint_gb: float = 20,
+    member: str | None = None,
+    variant_table: Path | None = None,
 ) -> Path:
     """Write one bundle after validating source metadata and bounding write size."""
     if not expected_families or len(set(expected_families)) != len(expected_families):
@@ -323,10 +363,23 @@ def reduce_datatree(
         raise ValueError(f"--crs: expected EPSG:digits, got {crs!r}")
     if network_families and (swmm_model is None or not swmm_model.is_absolute()):
         raise ValueError("network_families requires --swmm-model with an absolute path")
+    if (member is None) != (variant_table is None):
+        raise ValueError("--member and --variant-table must be given together")
+    if member is not None and (swmm_model is None or not swmm_model.is_absolute()):
+        raise ValueError("--member requires --swmm-model with an absolute path")
     if not math.isfinite(max_footprint_gb) or max_footprint_gb < 0:
         raise ValueError("--max-footprint-gb must be finite and non-negative")
     root = zarr.open_group(str(datatree), mode="r")
     experiment, role = _source_identity(root, analysis_config)
+    identity = None
+    if member is not None:
+        if role != RESOLUTION_ROLE:
+            raise ValueError(f"--member: refused for role {role!r}; only the {RESOLUTION_ROLE} role carries members")
+        if experiment != f"{MEMBER_PREFIX}{member}":
+            raise ValueError(
+                f"--member {member!r}: the tree's analysis_id is {experiment!r}, not {MEMBER_PREFIX}{member}"
+            )
+        identity = _member_identity(variant_table, member, swmm_model)
     groups = {family: f"{family}/triton/summary" for family in expected_families}
     for group in groups.values():
         if group not in root:
@@ -407,6 +460,8 @@ def reduce_datatree(
                 "nonfinite_counts": counts,
                 "sha256": {name: file_digest(staged / name) for name in (DEPTH_FILE, EVENTS_FILE)},
             }
+            if identity is not None:
+                manifest.update(identity)
             if network_families:
                 _write_network(staged / NETWORK_FILE, summaries, geometry)
                 manifest["sha256"][NETWORK_FILE] = file_digest(staged / NETWORK_FILE)
@@ -442,6 +497,8 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--swmm-model", type=Path)
     parser.add_argument("--analysis-config", type=Path)
     parser.add_argument("--max-footprint-gb", type=float, default=20)
+    parser.add_argument("--member", help="resolution member key; requires --variant-table")
+    parser.add_argument("--variant-table", type=Path, help="the campaign's variant_table.csv; requires --member")
     args = parser.parse_args(argv)
     try:
         reduce_datatree(
@@ -454,6 +511,8 @@ def main(argv: list[str] | None = None) -> None:
             swmm_model=args.swmm_model,
             analysis_config=args.analysis_config,
             max_footprint_gb=args.max_footprint_gb,
+            member=args.member,
+            variant_table=args.variant_table,
         )
     except (OSError, ValueError) as exc:
         parser.exit(1, f"{exc}\n")

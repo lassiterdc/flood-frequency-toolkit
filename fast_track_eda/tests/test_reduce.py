@@ -7,7 +7,7 @@ import pandas as pd
 import pytest
 import xarray as xr
 
-from fast_track_eda.bundle import load_network
+from fast_track_eda.bundle import load_bundle, load_network
 from fast_track_eda.config import load_config
 from fast_track_eda.config import main as check_configs
 from fast_track_eda.reduce import main, reduce_datatree
@@ -149,6 +149,15 @@ def test_source_identity_fallback_and_root_precedence(datatree_factory, event_in
         assert (manifest["experiment"], manifest["driver_role"]) == (expected, role)
 
 
+def test_loose_experiment_reduces_as_the_combined_role(datatree_factory, event_index, tmp_path):
+    experiment = "norfolk_observed_event_loose_v0_3_0"
+    families = (*FAMILIES, "triton_loose")
+    source = datatree_factory(name="loose", analysis_id=experiment, changes={"triton_loose": {}})
+    bundle = reduce_datatree(source, event_index, tmp_path / "bundle", families, crs=CRS)
+    manifest = json.loads((bundle / "MANIFEST.json").read_text())
+    assert (manifest["experiment"], manifest["driver_role"]) == (experiment, "combined")
+
+
 @pytest.mark.parametrize(
     ("analysis_id", "message"), [(None, "missing.*analysis_id"), ("unknown", "unknown analysis_id")]
 )
@@ -284,3 +293,224 @@ def test_network_preserves_measured_group_payloads(bundle_factory):
         np.testing.assert_array_equal(bundle.geometry["vertex_x"], [102.0])
         np.testing.assert_array_equal(bundle.geometry["polygon_subcatchment"], ["S1", "S1", "S1"])
         np.testing.assert_array_equal(bundle.geometry["polygon_x"], [100.0, 103.0, 103.0])
+
+
+# --- DR-41: the resolution member's variant row joins the reducer ---------------------------------
+
+MEMBER = "t0p1"
+RESOLUTION = f"member_{MEMBER}"  # a real member root: analysis_id member_{id}, no member_id (DR-52)
+MEMBER_KEYS = ("member", "threshold_m2", "conduits", "output_sha256", "input_sha256")
+
+
+def _digest(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+@pytest.fixture
+def member_inputs(datatree_factory, swmm_model, tmp_path):
+    """A resolution datatree, the pruned .inp, the unpruned baseline .inp and the campaign's variant table."""
+    baseline = tmp_path / "baseline.inp"
+    baseline.write_text(swmm_model.read_text() + "[OPTIONS]\nFLOW_UNITS CMS\n")
+
+    def make(*, rows=None):
+        table = tmp_path / "variant_table.csv"
+        rows = rows or [
+            ("full", 0, 1144, _digest(baseline), _digest(baseline)),
+            (MEMBER, 0.1, 848, _digest(swmm_model), _digest(baseline)),
+        ]
+        pd.DataFrame(rows, columns=["member_id", "threshold_m2", "conduits", "output_sha256", "input_sha256"]).to_csv(
+            table, index=False
+        )
+        return table
+
+    return datatree_factory(analysis_id=RESOLUTION, network=True), make, baseline
+
+
+def _member_args(source, event_index, output, model, table, *extra):
+    """The argument list the estate launcher builds from a member config (DR-41, SE56)."""
+    return [
+        "--datatree",
+        str(source),
+        "--event-index",
+        str(event_index),
+        "--output-dir",
+        str(output),
+        "--expected-families",
+        *FAMILIES,
+        "--crs",
+        CRS,
+        "--network-families",
+        *NETWORK_FAMILIES,
+        "--swmm-model",
+        str(model),
+        *extra,
+        "--member",
+        MEMBER,
+        "--variant-table",
+        str(table),
+    ]
+
+
+def test_member_pruned_inp_passes_and_records_member_keys(member_inputs, event_index, swmm_model, tmp_path):
+    source, make_table, baseline = member_inputs
+    output = tmp_path / "bundle"
+    main(_member_args(source, event_index, output, swmm_model, make_table()))
+    manifest = json.loads((output / "MANIFEST.json").read_text())
+    assert {key: manifest[key] for key in MEMBER_KEYS} == {
+        "member": MEMBER,
+        "threshold_m2": 0.1,
+        "conduits": 848,
+        "output_sha256": _digest(swmm_model),
+        "input_sha256": _digest(baseline),
+    }
+    assert manifest["driver_role"] == "resolution"
+    assert manifest["network"]["swmm_model_sha256"] == manifest["output_sha256"]
+
+
+def test_member_baseline_inp_refused_naming_output_sha256(member_inputs, event_index, tmp_path, capsys):
+    source, make_table, baseline = member_inputs
+    output = tmp_path / "bundle"
+    with pytest.raises(SystemExit) as exc:
+        main(_member_args(source, event_index, output, baseline, make_table()))
+    assert exc.value.code == 1
+    error = capsys.readouterr().err
+    assert "output_sha256" in error
+    assert MEMBER in error
+    assert not output.exists()
+
+
+def test_member_row_missing_refused(member_inputs, event_index, swmm_model, tmp_path, capsys):
+    source, make_table, baseline = member_inputs
+    table = make_table(rows=[("full", 0, 1144, _digest(baseline), _digest(baseline))])
+    with pytest.raises(SystemExit) as exc:
+        main(_member_args(source, event_index, tmp_path / "bundle", swmm_model, table))
+    assert exc.value.code == 1
+    assert f"no row for member {MEMBER!r}" in capsys.readouterr().err
+    assert not (tmp_path / "bundle").exists()
+
+
+def test_member_row_duplicated_refused(member_inputs, event_index, swmm_model, tmp_path, capsys):
+    source, make_table, baseline = member_inputs
+    row = (MEMBER, 0.1, 848, _digest(swmm_model), _digest(baseline))
+    with pytest.raises(SystemExit) as exc:
+        main(_member_args(source, event_index, tmp_path / "bundle", swmm_model, make_table(rows=[row, row])))
+    assert exc.value.code == 1
+    assert f"2 rows for member {MEMBER!r}" in capsys.readouterr().err
+    assert not (tmp_path / "bundle").exists()
+
+
+def test_main_without_member_unchanged(datatree_factory, event_index, swmm_model, tmp_path):
+    source = datatree_factory(network=True)
+    output = tmp_path / "bundle"
+    main(
+        [
+            "--datatree",
+            str(source),
+            "--event-index",
+            str(event_index),
+            "--output-dir",
+            str(output),
+            "--expected-families",
+            *FAMILIES,
+            "--crs",
+            CRS,
+            "--network-families",
+            *NETWORK_FAMILIES,
+            "--swmm-model",
+            str(swmm_model),
+        ]
+    )
+    manifest = json.loads((output / "MANIFEST.json").read_text())
+    assert manifest.keys().isdisjoint(MEMBER_KEYS)
+    assert manifest["driver_role"] == "combined"
+
+
+def test_member_needs_a_variant_table_and_a_resolution_datatree(
+    member_inputs, datatree_factory, event_index, swmm_model, tmp_path, capsys
+):
+    source, make_table, _ = member_inputs
+    table = make_table()
+    args = _member_args(source, event_index, tmp_path / "bundle", swmm_model, table)
+    for dropped, message in (("--variant-table", "given together"), ("--member", "given together")):
+        position = args.index(dropped)
+        with pytest.raises(SystemExit) as exc:
+            main([*args[:position], *args[position + 2 :]])
+        assert exc.value.code == 1
+        assert message in capsys.readouterr().err
+    combined = datatree_factory(name="combined", network=True)
+    with pytest.raises(SystemExit) as exc:
+        main(_member_args(combined, event_index, tmp_path / "other", swmm_model, table))
+    assert exc.value.code == 1
+    assert "only the resolution role carries members" in capsys.readouterr().err
+    assert not (tmp_path / "bundle").exists()
+    assert not (tmp_path / "other").exists()
+
+
+# --- C28 (DR-52, G48): a real member root names itself member_{id} ----------------------------------------------
+
+
+def _c28_args(source, event_index, output, model, table, member):
+    """The launcher's argument list for a depth-and-network member tree, as the DR-41 tests above pass it."""
+    return [
+        "--datatree",
+        str(source),
+        "--event-index",
+        str(event_index),
+        "--output-dir",
+        str(output),
+        "--expected-families",
+        *FAMILIES,
+        "--crs",
+        CRS,
+        "--network-families",
+        *NETWORK_FAMILIES,
+        "--swmm-model",
+        str(model),
+        "--member",
+        member,
+        "--variant-table",
+        str(table),
+    ]
+
+
+@pytest.fixture
+def t1p0_inputs(datatree_factory, swmm_model, tmp_path):
+    """A tree whose root analysis_id is member_t1p0, its model and a variant table holding two members."""
+    baseline = tmp_path / "baseline.inp"
+    baseline.write_text(swmm_model.read_text() + "[OPTIONS]\nFLOW_UNITS CMS\n")
+    rows = [
+        ("t1p0", 1.0, 175, _digest(swmm_model), _digest(baseline)),
+        ("t0p05", 0.05, 1090, "f" * 64, _digest(baseline)),
+    ]
+    table = tmp_path / "variant_table.csv"
+    columns = ["member_id", "threshold_m2", "conduits", "output_sha256", "input_sha256"]
+    pd.DataFrame(rows, columns=columns).to_csv(table, index=False)
+    return datatree_factory(analysis_id="member_t1p0", network=True), table
+
+
+def test_c28_reducer_member_tree_writes_experiment_load_bundle_accepts(
+    t1p0_inputs, project_factory, event_index, swmm_model
+):
+    source, table = t1p0_inputs
+    changes = {"member": "t1p0", "variant_table": str(table)}
+    path = project_factory(project="norfolk_resolution_t1p0", experiment="member_t1p0", network=True, changes=changes)
+    config = load_config(path)
+    main(_c28_args(source, event_index, config.bundle_dir, swmm_model, table, "t1p0"))
+    manifest = json.loads((config.bundle_dir / "MANIFEST.json").read_text())
+    assert (manifest["experiment"], manifest["driver_role"], manifest["member"]) == (
+        "member_t1p0",
+        "resolution",
+        "t1p0",
+    )
+    with load_bundle(config) as bundle:
+        assert bundle.peak_depth.sizes["event"] == len(EVENT_IDS)
+
+
+def test_c28_reducer_wrong_member_refused(t1p0_inputs, event_index, swmm_model, tmp_path, capsys):
+    source, table = t1p0_inputs
+    output = tmp_path / "bundle"
+    with pytest.raises(SystemExit) as exc:
+        main(_c28_args(source, event_index, output, swmm_model, table, "t0p05"))
+    assert exc.value.code == 1
+    assert "the tree's analysis_id is 'member_t1p0', not member_t0p05" in capsys.readouterr().err
+    assert not output.exists()

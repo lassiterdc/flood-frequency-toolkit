@@ -78,6 +78,17 @@ def per_event_return_periods(depth: np.ndarray, n_years: int) -> np.ndarray:
     return periods
 
 
+def depth_visible(depth: np.ndarray, threshold: float) -> np.ndarray:
+    """The cells whose return-period depth is finite and at or above the flooding threshold.
+
+    This is the one mask of every per-cell return-period product: a cell below it has no value, whatever the
+    events behind it hold. The threshold must be positive and finite.
+    """
+    if not np.isfinite(threshold) or threshold <= 0:
+        raise ValueError("The flooding threshold must be positive and finite")
+    return np.isfinite(depth) & (depth >= threshold)
+
+
 def select_xyear(depth: np.ndarray, return_periods: np.ndarray, target: float) -> tuple[np.ndarray, np.ndarray]:
     """Select the nearest unquantized period, from legacy __utils.py:682 (701–703)."""
     index = np.abs(return_periods - target).argmin(axis=-1)

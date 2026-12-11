@@ -5,7 +5,7 @@ import xarray as xr
 import yaml
 import zarr
 
-from fast_track_eda.config import EXPERIMENT_ROLES, load_config
+from fast_track_eda.config import analysis_role, load_config
 from fast_track_eda.reduce import reduce_datatree
 
 COMBINED = "norfolk_observed_event_v0_3_0"
@@ -212,7 +212,7 @@ def project_factory(tmp_path, event_index, swmm_model):
             "datatree": str(tmp_path / project / "analysis_datatree.zarr"),
             "event_index": str(event_index),
             "expected_experiment": experiment,
-            "expected_role": EXPERIMENT_ROLES[experiment],
+            "expected_role": analysis_role(experiment),
             "expected_families": list(FAMILIES),
             "network_families": list(NETWORK_FAMILIES) if network else [],
             "crs": CRS,

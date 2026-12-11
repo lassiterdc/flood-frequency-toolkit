@@ -28,7 +28,7 @@ from .hazard import ContrastKey, FamilyHazard, HazardResult, Interval, return_pe
 
 _TIGHT, _LOOSE = "tritonswmm", "swmm_only"
 _CONTRAST_LABEL = "tight minus loose framework (coupling plus engine)"
-_PAIRED_LABEL = "cross-quantity: coupled exchange versus SWMM-booked overflow"
+_PAIRED_LABEL = "cross-quantity: coupled exchange flow versus SWMM flooding"
 _PAIRED_NOTE = (
     "The difference includes the coupling, the engine, and the definitions of the two quantities. "
     "The comparison covers only coupling nodes; stock SWMM also books overflow elsewhere."
@@ -115,8 +115,7 @@ _rules(
     "node",
     "depth_last flooding_last flow_balance_error flow_balance_error_volume head_last inflow_flow_last "
     "lateral_inflow_last storage_evaporation_loss storage_exfiltration_loss time_of_max_depth time_of_max_flood "
-    "time_of_max_total_inflow time_of_storage_max_volume volume_last is_open_water_outfall type "
-    "coupling_exchange_volume_net",
+    "time_of_max_total_inflow time_of_storage_max_volume volume_last is_open_water_outfall type",
     fate="excluded",
 )
 _rules("node_hydro", "inflow_max total_inflow_volume", families=(_TIGHT,))
@@ -133,6 +132,17 @@ _rules(
     "coupling_exchange_volume_to_surface coupling_exchange_volume_to_network",
     absent="exchange",
     families=(_TIGHT,),
+)
+_rules(
+    "node",
+    "coupling_exchange_duration_to_surface coupling_exchange_volume_net",
+    absent="exchange",
+    families=(_TIGHT,),
+)
+_rules(
+    "node",
+    "coupling_exchange_time_of_peak_to_surface coupling_exchange_time_of_peak_to_network is_coupling_node",
+    fate="excluded",
 )
 
 DEFAULT_STATISTICS = tuple(

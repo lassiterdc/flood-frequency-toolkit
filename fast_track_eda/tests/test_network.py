@@ -15,7 +15,14 @@ from fast_track_eda.bootstrap import (
     draw_event_indices,
     run_hazard,
 )
-from fast_track_eda.bundle import EVENTS_FILE, MANIFEST_FILE, NETWORK_FILE, file_digest, load_bundle
+from fast_track_eda.bundle import (
+    EVENTS_FILE,
+    MANIFEST_FILE,
+    NETWORK_FILE,
+    file_digest,
+    load_bundle,
+    load_network,
+)
 from fast_track_eda.config import load_config
 from fast_track_eda.network import (
     DEFAULT_PAIRED_COMPARISONS,
@@ -349,3 +356,65 @@ def test_memory_envelope_accounts_for_prior_hazard_before_reading_network(bundle
     with pytest.raises(VenueDecisionRequired, match="resident inputs.*retained outputs.*tile scratch"):
         run(config, prior=prior, memory_budget_bytes=budget - 1)
     assert run(config, prior=prior, memory_budget_bytes=budget).frequency
+
+
+def test_exchange_duration_is_a_frequency_and_exchange_times_are_excluded(bundle_factory):
+    _, config = bundle_factory(network=True)
+    with load_network(config) as bundle:
+        order = {family: position for position, family in enumerate(config.network_families)}
+        groups = sorted(bundle.groups.items(), key=lambda item: order[item[0].split("/")[1]])
+        summaries = {group: dataset.load() for group, dataset in groups}
+        geometry = bundle.geometry.load()
+    node = summaries[f"/{TIGHT}/swmm_node"]
+    shape = (node.sizes["event"], node.sizes["node"])
+    for name in (
+        "coupling_exchange_duration_to_surface",
+        "coupling_exchange_time_of_peak_to_surface",
+        "coupling_exchange_time_of_peak_to_network",
+    ):
+        node[name] = (("event", "node"), np.ones(shape))
+    node["is_coupling_node"] = (("event", "node"), np.ones(shape, dtype="i1"))
+    _write_network(config.bundle_dir / NETWORK_FILE, summaries, geometry)
+    manifest_path = config.bundle_dir / MANIFEST_FILE
+    manifest = json.loads(manifest_path.read_text())
+    manifest["sha256"][NETWORK_FILE] = file_digest(config.bundle_dir / NETWORK_FILE)
+    manifest["network"]["groups"][f"/{TIGHT}/swmm_node"] = list(node.variables)
+    manifest_path.write_text(json.dumps(manifest))
+
+    duration = Statistic("node", "coupling_exchange_duration_to_surface")
+    result = run(config, statistics=(duration,))
+    np.testing.assert_allclose(result.frequency[config.project, TIGHT, duration].point, [[1.0, np.nan]])
+    for variable in (
+        "coupling_exchange_time_of_peak_to_surface",
+        "coupling_exchange_time_of_peak_to_network",
+        "is_coupling_node",
+    ):
+        assert network._RULES[Statistic("node", variable)].fate == "excluded"
+    with pytest.raises(ValueError, match="coupling_exchange_time_of_peak_to_surface.*not a T8 frequency variable"):
+        run(config, statistics=(Statistic("node", "coupling_exchange_time_of_peak_to_surface"),))
+
+
+def test_exchange_volume_net_is_a_signed_tight_only_frequency(bundle_factory):
+    _, config = bundle_factory(network=True)
+    with load_network(config) as bundle:
+        order = {family: position for position, family in enumerate(config.network_families)}
+        groups = sorted(bundle.groups.items(), key=lambda item: order[item[0].split("/")[1]])
+        summaries = {group: dataset.load() for group, dataset in groups}
+        geometry = bundle.geometry.load()
+    node = summaries[f"/{TIGHT}/swmm_node"]
+    shape = (node.sizes["event"], node.sizes["node"])
+    net = Statistic("node", "coupling_exchange_volume_net")
+    node[net.variable] = (("event", "node"), np.full(shape, -2.0))
+    _write_network(config.bundle_dir / NETWORK_FILE, summaries, geometry)
+    manifest_path = config.bundle_dir / MANIFEST_FILE
+    manifest = json.loads(manifest_path.read_text())
+    manifest["sha256"][NETWORK_FILE] = file_digest(config.bundle_dir / NETWORK_FILE)
+    manifest["network"]["groups"][f"/{TIGHT}/swmm_node"] = list(node.variables)
+    manifest_path.write_text(json.dumps(manifest))
+
+    rule = network._RULES[net]
+    assert (rule.fate, rule.absent, rule.families) == ("frequency", "exchange", (TIGHT,))
+    result = run(config, statistics=(net,))
+    # The signed net keeps its sign, and only coupling nodes carry a value (the exchange absent-row rule).
+    np.testing.assert_allclose(result.frequency[config.project, TIGHT, net].point, [[-2.0, np.nan]])
+    assert (config.project, LOOSE, net) not in result.frequency

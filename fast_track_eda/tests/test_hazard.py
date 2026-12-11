@@ -13,6 +13,7 @@ from fast_track_eda.hazard import (
     calculate_positions,
     calculate_return_period,
     ci_event_ids,
+    depth_visible,
     per_event_return_periods,
     select_xyear,
     xyear_event_ids,
@@ -236,3 +237,11 @@ def test_combined_input_bytes_alone_refuse_before_peak_depth_is_read(project, mo
     fitting = project("fitting", np.ones((2, 71, 1, 1)), (2000,) * 71)
     run([fitting], memory_budget_bytes=150_000_000)
     assert reads == [(2, 71, 1, 1)]
+
+
+def test_depth_visible_is_the_closed_threshold_on_finite_depths_and_refuses_a_bad_threshold():
+    depth = np.array([0.0, 0.0999, 0.1, 5.0, np.nan, np.inf, -0.2])
+    assert depth_visible(depth, 0.1).tolist() == [False, False, True, True, False, False, False]
+    for bad in (0.0, -0.1, np.nan, np.inf):
+        with pytest.raises(ValueError, match="positive and finite"):
+            depth_visible(depth, bad)

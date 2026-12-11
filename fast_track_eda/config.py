@@ -5,12 +5,27 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+RESOLUTION_ROLE = "resolution"
+
 EXPERIMENT_ROLES = {
+    "norfolk_observed_event_loose_v0_3_0": "combined",
     "norfolk_observed_event_v0_3_0": "combined",
     "norfolk_observed_event_coastal_only_v0_3_0": "coastal-only",
     "norfolk_observed_event_pluvial_only_v0_3_0": "pluvial-only",
-    "norfolk_observed_event_loose_v0_3_0": "loose",
 }
+# DR-52, OI-12 B: a resolution member's analysis id is member_{id}, a rule and not a table, so a producer
+# revision of the cohort edits no code. {id} is checked against the config's member and the reducer's --member.
+MEMBER_PREFIX = "member_"
+_MEMBER_ANALYSIS = re.compile(rf"{MEMBER_PREFIX}[A-Za-z0-9][A-Za-z0-9_]*")
+ROLES = (*dict.fromkeys(EXPERIMENT_ROLES.values()), RESOLUTION_ROLE)
+
+
+def analysis_role(analysis_id: str) -> str | None:
+    """The driver role an analysis id resolves to, or None for an id no role admits."""
+    if analysis_id in EXPERIMENT_ROLES:
+        return EXPERIMENT_ROLES[analysis_id]
+    return RESOLUTION_ROLE if _MEMBER_ANALYSIS.fullmatch(analysis_id) else None
+
 
 _FIELDS = {
     "project": str,
@@ -26,6 +41,9 @@ _FIELDS = {
     "bundle_dir": str,
 }
 
+# Fields only a resolution member config carries (DR-41); each is absent from every other config.
+_MEMBER_FIELDS = {"member": str, "variant_table": str}
+
 
 @dataclass(frozen=True)
 class ProjectConfig:
@@ -40,6 +58,8 @@ class ProjectConfig:
     crs: str
     network_families: tuple[str, ...] = ()
     swmm_model: Path | None = None
+    member: str | None = None
+    variant_table: Path | None = None
 
 
 def is_epsg_crs(value: str) -> bool:
@@ -65,7 +85,10 @@ def load_config(path: str | Path) -> ProjectConfig:
             raise error(field, "missing field")
         if type(contents[field]) is not expected_type:
             raise error(field, f"expected {expected_type.__name__}")
-    for field in contents.keys() - _FIELDS.keys():
+    for field, expected_type in _MEMBER_FIELDS.items():
+        if field in contents and type(contents[field]) is not expected_type:
+            raise error(field, f"expected {expected_type.__name__}")
+    for field in contents.keys() - _FIELDS.keys() - _MEMBER_FIELDS.keys():
         raise error(field, "unexpected field")
     for field, item_type in (("expected_families", str), ("network_families", str), ("coverage_years", int)):
         values = contents[field]
@@ -84,10 +107,28 @@ def load_config(path: str | Path) -> ProjectConfig:
     bundle_dir = Path(contents["bundle_dir"])
     if bundle_dir.is_absolute() or ".." in bundle_dir.parts:
         raise error("bundle_dir", "expected a path within the estate root")
-    if contents["expected_experiment"] not in EXPERIMENT_ROLES:
+    if analysis_role(contents["expected_experiment"]) is None:
         raise error("expected_experiment", "unknown analysis_id")
-    if contents["expected_role"] not in EXPERIMENT_ROLES.values():
+    if contents["expected_role"] not in ROLES:
         raise error("expected_role", "unknown driver role")
+    if (analysis_role(contents["expected_experiment"]) == RESOLUTION_ROLE) != (
+        contents["expected_role"] == RESOLUTION_ROLE
+    ):
+        raise error("expected_role", f"{RESOLUTION_ROLE} exactly for a {MEMBER_PREFIX}{{id}} expected_experiment")
+    if contents["expected_role"] == RESOLUTION_ROLE and "member" not in contents:
+        raise error("member", f"required when expected_role is {RESOLUTION_ROLE}")
+    if "member" in contents and contents["expected_role"] != RESOLUTION_ROLE:
+        raise error("member", f"refused unless expected_role is {RESOLUTION_ROLE}")
+    if not contents.get("member", "x"):
+        raise error("member", "expected a non-empty member key")
+    if "member" in contents and contents["expected_experiment"] != f"{MEMBER_PREFIX}{contents['member']}":
+        raise error(
+            "expected_experiment", f"must be {MEMBER_PREFIX}{{member}}, here {MEMBER_PREFIX}{contents['member']}"
+        )
+    if ("variant_table" in contents) != ("member" in contents):
+        raise error("variant_table", "required with member, and refused without it")
+    if "variant_table" in contents and not Path(contents["variant_table"]).is_absolute():
+        raise error("variant_table", "expected an absolute path (the Rivanna path of the campaign's variant_table.csv)")
     return ProjectConfig(
         project=contents["project"],
         datatree=Path(contents["datatree"]),
@@ -100,6 +141,8 @@ def load_config(path: str | Path) -> ProjectConfig:
         swmm_model=Path(contents["swmm_model"]),
         coverage_years=tuple(contents["coverage_years"]),
         bundle_dir=path.resolve().parent.parent / bundle_dir,
+        member=contents.get("member"),
+        variant_table=Path(contents["variant_table"]) if "variant_table" in contents else None,
     )
 
 
