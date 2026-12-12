@@ -5,7 +5,7 @@ description: Set up the scientific environment, run the toolkit flood-hazard ent
 tags: [quickstart, configuration, flood-hazard, workflows]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T05:00:33.359Z
+    at: 2026-12-12T06:04:52.266Z
 sources:
   - id: openwiki-source-20453dfb428084efb0756546
     resource: repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml
@@ -13,12 +13,20 @@ sources:
     resource: repo://cases/norfolk_ssfha_comparison/system.yaml
   - id: openwiki-source-790678b0228405d401f13444
     resource: repo://environment.yaml
+  - id: openwiki-source-a43fa26ba46203ebe5a2356c
+    resource: repo://fast_track_eda/attribution.py
   - id: openwiki-source-937fa3f1277ce9e10bb889f6
     resource: repo://fast_track_eda/config.py
   - id: openwiki-source-2bf9176878acb85a94a5fda4
     resource: repo://fast_track_eda/notebook_check.py
+  - id: openwiki-source-4397ade5870c1d80088e2788
+    resource: repo://fast_track_eda/products.py
   - id: openwiki-source-c10ed23849e2f2046f607d7d
     resource: repo://fast_track_eda/README.md
+  - id: openwiki-source-6a55cf970eb6a07b45aa74fd
+    resource: repo://fast_track_eda/resolution_store.py
+  - id: openwiki-source-17c5bd844a025646c5d0b1ae
+    resource: repo://fast_track_eda/runtime.py
   - id: openwiki-source-05ccef8d4cf1698187f20464
     resource: repo://pyproject.toml
   - id: openwiki-source-e0d4b6f216358cdef005953f
@@ -35,7 +43,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/runners/event_stats_runner.py
   - id: openwiki-source-b18234f2f800e2a8550ab942
     resource: repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py
-generated: { by: "omp", at: "2026-12-05T05:00:33.359Z" }
+generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
 ---
 
 # Quickstart and task routing
@@ -98,9 +106,6 @@ Exit status is 0 on success, 2 for argument errors or missing configuration file
 | Locate or replace result stores | [Data storage](operations/data-storage.md) | Per-analysis output paths, Zarr/NetCDF/CSV boundaries and replacement semantics. |
 | Adapt Norfolk examples | [Norfolk case study](integrations/norfolk-case-study.md) | External data paths, event identity mappings and method comparisons. |
 | Develop or assess verification | [Development and verification](operations/development-and-verification.md) | Dependency/tooling drift, commands and limits of checked-in coverage. |
-| Prepare inputs for fast-track exploration | [Fast-track bundle preparation](workflows/fast-track-bundle-preparation.md) | Validate private-estate project YAMLs, reduce on Rivanna, then verify the transferred bundle. |
-| Estimate peak depths and paired uncertainty from a reduced bundle | [Fast-track depth hazard](workflows/fast-track-depth-hazard.md) | `fast_track_eda.bootstrap.run_hazard`; not the toolkit sample and combine runners. |
-| Map SWMM network hazard or check an executed notebook | [Fast-track network hazard](workflows/fast-track-network-hazard.md) | `fast_track_eda.network.run_network` and `python -m fast_track_eda.notebook_check PATH`. |
 
 For weather-event statistics, the explicit invocation is:
 
@@ -116,6 +121,22 @@ That runner validates the supplied system configuration but does not pass it int
 ## Start the separate fast-track exploration
 
 `fast_track_eda` is a temporary package run from the toolkit checkout (or with its root on `PYTHONPATH`), not from the installed console command. Start with the private estate's project YAML files and `python -m fast_track_eda.config --check /path/to/estate/projects/*.yaml`. Those files use a different schema from the Norfolk analysis and system YAMLs above. Validate and reduce inputs before running the depth or network notebook analyses; checking an executed notebook afterward does not rerun it.
+
+Keep the three steps separate:
+
+1. **Prepare and verify inputs.** Follow [Fast-track bundle preparation](workflows/fast-track-bundle-preparation.md) for the Rivanna reducer and `python -m fast_track_eda.bundle --check PROJECT.yaml` after transfer. For a copied full results tree, `bundle --check-tree` checks family, analysis, and ordered event identity against the bundle manifest without reading flood or SWMM result arrays.
+2. **Choose an analysis.** Use the routes below for reduced bundles, copied results trees, or campaign records, as appropriate. These are checkout workflows, not new modes of the installed flood-hazard runner.
+3. **Inspect saved outputs.** `python -m fast_track_eda.notebook_check PATH` checks the saved hazard notebook's inventory, figures, and captions. Use one mode per call; the workflow-specific modes can require supporting inputs such as project YAMLs, an estate root, a readiness record, or an exposure manifest. See [Fast-track notebook acceptance](operations/fast-track-notebook-acceptance.md) for exact arguments and what each check proves.
+
+| Task | Read next | Entry point or boundary |
+|---|---|---|
+| Estimate peak-depth hazard and paired uncertainty | [Fast-track depth hazard](workflows/fast-track-depth-hazard.md) | `fast_track_eda.bootstrap.run_hazard`, not the installed toolkit sample and combine runners. |
+| Map SWMM network hazard | [Fast-track network hazard](workflows/fast-track-network-hazard.md) | `fast_track_eda.network.run_network`. |
+| Separate coastal, pluvial, and interaction contributions | [Fast-track attribution](workflows/fast-track-attribution.md) | `run_attribution` streams combined, coastal, and pluvial bundles; use `notebook_check --attribution` for saved output. |
+| Inspect event evolution or summarize events for comparison | [Fast-track event dynamics](workflows/fast-track-event-dynamics.md) | Saved-output checks: `--timelapse`, `--attribution-timelapse`, or `--event-summary`. |
+| Compare SWMM resolution members | [Fast-track resolution](workflows/fast-track-resolution.md) | `resolution_store --readiness` writes a record; `--verify-record` verifies a committed full-delivery record. `notebook_check --resolution-products` does not accept an interim notebook as delivery. |
+| Compare spatial differences and aggregate feature exposure | [Fast-track spatial differences and feature exposure](workflows/fast-track-spatial-exposure.md) | Notebook 06 requires full readiness and a staged exposure manifest; inspect the saved outputs with `--spatial-exposure-products`. |
+| Interpret campaign runtime and computing cost | [Fast-track runtime and computing-cost accounting](operations/fast-track-runtime-cost.md) | `fast_track_eda.runtime.check_cost_notebook` checks saved notebook 05 images and provenance, not the raw scheduler logs. |
 
 ## Verification boundary
 

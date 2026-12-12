@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9cdf36eef5651d5559231be1d7f75f82cca9233ab1775469f39667a6d00cf04e",
+  "claims": [
+    {
+      "id": "claim_767dd7c96cdb4b2695cbe9b6905a0d22",
+      "statement": "Runtime accounting consumes copied finished-job and preparation records; manifest validation rejects duplicate, missing, changed and extra records, while allocations are read separately as positive tasks and CPUs per task by campaign and job kind.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L1-L14",
+          "version": "repo-lines-v1:sha256:8ac117df7a8836215e6a5d627e0a373055cfaf46ad94d174a2dc8033c509a6b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxZGQ0ZjAyMmE3YmYyZTQ5NjgwMTkzMmM2ZmMwYWQ2NGJiZGE4ZGYyM2M4ODVjODZjOTIzNjkxN2M0NzM5NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyNjY2ODJiNjkxNDc0NGRjNzI0M2Q5YjczYjY5MmViZjgyMzFjZDMyMzJlZmI1N2Q4Njg5ZjRlYWEwMjFjODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4MWQ1ZDY4OTMzYzZiMDYzOTg0OGNiY2UzMTgxYTExMWIyZDdjYzcyOWY2OTFiZjMzMTFkMWQ1NTE0ODhkMGIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L121-L182",
+          "version": "repo-lines-v1:sha256:13fb8ef56341f7d3cf4982a0e09ee3f0b459e6446eeabea41c526106933891c8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1NjU0NjZjMmEyZGRhZmJmNTA1YjExNDQ5ZjkxMzliNzUwYTRiYTUwYmZlZWZmOWVkYmM3ZjI3NGQ0YjIwMWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjViNmZlYjk0YmY0Y2Y3YzcyODc1ZmJlODFkNzRjOTBlZGU2Y2NmYWQ2ZDAwMTZmNzI0OGEyMGU3OTgzNzc0NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyZDkyZDIzYjJjM2Q3Nzg0ZDU2ZGEyYjJhMzNjODQxZjMyNzM1MjkxY2VlZWJlYmQxNjc3ZmNkZmRhMzE0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3NzAyZTQyYTNmZTlmZTkyNTY0Mzg2M2ZiYTI1ZTUxYTczZGI1ZjlmMjUwOWNjY2JlMzZkNjA0Mjg4YTIzMjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10718550dc0549df89e3dde63da61ce7",
+      "statement": "A model wall-time record must contain one queue record and one completed attempt numbered zero. The runtime table requires the campaign configurations and exact event coverage; the preparation table also enforces event coverage within each observed campaign/member group.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L211-L253",
+          "version": "repo-lines-v1:sha256:85e88c0479a74d3107fb40ea4c9b62a94cd085c459c3dee4e645525e7b0ec476:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2OGNlNGIzNjQ3ZDZiNTMwMGM4MmE2NDgzZDkxODQ0MWRlMDYwNmMzODc0OTA5NjFiN2MyZjRjNjZlN2IzOWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMwNTM5OWU2MDMzZDc0ODFlMjY2ZmI2ZWFkYjE2MjVjZTAxOTU3MzMyMGEzZGI5MTdkMzNhZjRiYjgzOGRlZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L301-L393",
+          "version": "repo-lines-v1:sha256:810887c2c23701429aa03fa3bc230532ff12f2893f5ede27169482b0cdd3ae5f:eyJzZWxlY3RlZExpbmVDb3VudCI6OTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZWNmZjQ4YzFhMmQyNjAyYjhiOGRkMzBiYTNkZmE0YjU4YjFjNTM0N2RmZGRhNjZlMTI2ODc1Njc5ZGE1MjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MDA1ODZjNDM0MzlkZGVlMjY5ZTIzY2M3MWIxYjk4ZmYxMTVlNGU2OTY1MTliMDZlMWNiM2Y0YjM5OTUwNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU0ZmE2OWRmZjdlNzNlMjU3ZWZjODJhYWMyM2ZkNDg2NTIxOTIwMzc5MGMxNjE2YTI1ODkxZTEyMjZkMjQ1MTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNzYzNjVhNWUzMDdkYjgxMDk4MmVkZmFlOWJlZmI5MmE5M2UwZTkxYTY1NDAwM2ZjNDA2Y2E0MDRmNzNmNTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eec57c0fe6fc42d5b56e42731ed506cd",
+      "statement": "Measured core-hours multiply elapsed wall time by allocated tasks and CPUs per task, excluding queue time. Distribution and total statistics use one group at a time; resolution speed-up pairs the reference and comparison member by event and configuration.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L321-L352",
+          "version": "repo-lines-v1:sha256:e3eada6d2d1cdae37c2c9232aabe9db4a54833d197d802821beb99b49e8476d1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNWJhODBkNzEzNzBmMWQ5ODM5Y2ZlOTVjYjA0OTJmOTQwMDdjYjAzMDk1MTU3ODliODI4MDcxMjgyZjk2OGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1YTc5MmExNTJhZDEzMTJhMTM0ZjQwMGE5MmMyYWM3ZGJiN2QxNWQ3ZGVjMjY0YjkzMjUyMjllYjFmYzFjYjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5YzA3MmUxNDQ2YThmOWU4ZDlkODRjZTkzNGE3YzA2ODM4ZTkwNDU2MTgwZDZiZWJmZjI1OTdkNTRkNGUzMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU1NGM3ZTJmMjAxNWUxZDZlMWQwMTdkYjVkMDAzMjI4NTRlZjZiNzdlNjM3ZDExNTgzMWVjNWY3MTUyNzk0NzkifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L438-L445",
+          "version": "repo-lines-v1:sha256:f5e3f89ab602057a6b6550d3af49f0263754657cd3a39bd3e1e7c4baf3ebaeed:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODM0MmNhYmVkNzQ1ZmI5MzgxZmQ2OTRhYjE2NGI1YTA1OTNkM2ZhZWQxN2RhOGZiMWQxZDVjYjIxN2Y0ZjUwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ1MjZhZmQ3OGUyYmJkYzQ3ZDA4NmY2OWI5N2FmNjBlNDkyMDNkM2M0OWExMDAwM2Y1NDE3MTI4OWY5NjFlNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzM3OTVmNDczNzM2ZmU5NmRhMWI5ZTBmZjA4MTRlYTU4YTMwNjk5ZGMwMzAwMjI5NWI1M2E2MGZmN2MxZjg3MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjkzZDk2MDAxMjExOThkZTFjOTQ3N2Q0Y2QzOTkwYzAyODE2M2M0YjQ4NzEzOTMwOGM4NGYwZDMzMTFiNmI5YSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L469-L485",
+          "version": "repo-lines-v1:sha256:13df47285fc5039e66a7108f2d34a661ec0850e12aa7b138fbbd7dc2ada31db6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlNGE3YmJlNzk2N2MzOTdhYThkNzliZTNiMjhkMzBkMDRhZjY4MTkyMWI0YzQzYjRlMTI4ZmE5NjMwZDYxZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzI1YmRiN2YyOTFjYTYzODgxOWI5OGMwM2RlNWJmMTI2MTZjNjRmYzNlNzM1MjhhZDNjNmIyMDY0YWJiNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4NzIyYTYxNjY1MmI1MWY3ZjY1YjhlNGI3OGJkYzZhMTlhMjhlODA5ZjdmYzhlMWI0NDQ2NzllZGJhZmFkNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcyYTM1ZGU0ZjM4ZjM1MDhkMzcxMTQ5ZjBjYmNlYWM5MTk3OGE5YjA2MTNkZmU5ZWMyOGJhYzY5NThmNzQxYjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59ace5ec64f346a780e7b51769b760ac",
+      "statement": "Preparation spend totals only the retained attempt spans at the preparation allocation, with stage classification from source run counts and cached markers; it is not complete historical spend or a correction to measured job spend.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L267-L295",
+          "version": "repo-lines-v1:sha256:aad7cadfaf03ade2da826861ab221a3c78951ff1c4a5cee4f76c2e4f2b27ae5d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwYTg5YTdmZjZkMmM4MjUyYjFmYzM0YjI4Yjg5MTU5YWY2OTMwMTQyODU4NjhjOTdkMTBhM2NmMDJkNWQ5ZjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyOGEzZGM0OWYwNzAzZTQwM2VkYzg1ODFjNmJjNzQ4NDkwNGU5MWQ2M2FmYjg1YmU4MTliZWE0NjU0OTRkYzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5OTIzZjM4NjljNDAwMzE1ZDMzYTg3MGYxMzRmNTExODBjNWI0ZmYwNTQxNTRiMThlNzhlYThjYzFhYjQ3OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2ZmY3OTJkZTEyMDdkNzg5YjIyMzJiNmY2ODgzYzgxNjJmOGI3ZjcwY2Q2ODY3NmUzYjRmZGEwNDNiMWM3NzQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L355-L393",
+          "version": "repo-lines-v1:sha256:f349080dbc9209b6b972490a840145ed029ecf68c350032fe93743a7dfee8a96:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmMmRjYWUxMDNlZGY2NDk1YzZjODk2N2FkY2FkYjIwY2FjODkzZmI3NzQwYmNjODY4Njk2MDlhNzQzZDQwYWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MDA1ODZjNDM0MzlkZGVlMjY5ZTIzY2M3MWIxYjk4ZmYxMTVlNGU2OTY1MTliMDZlMWNiM2Y0YjM5OTUwNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYjZlNzA0ZDk3ODZlM2I5NTlkOGIwOTk0OTk1Y2IwYTc3YmJiYjUyMGM3YzJkZWVlMmRlOWViZDU1YWQyYmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzNzYzNjVhNWUzMDdkYjgxMDk4MmVkZmFlOWJlZmI5MmE5M2UwZTkxYTY1NDAwM2ZjNDA2Y2E0MDRmNzNmNTEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L448-L463",
+          "version": "repo-lines-v1:sha256:c6e7ce242415ae29e3651fcc8c4bd9a1b0c816cbb9412e4da7cb119a48742dd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MzlhYWI4NDRmODRkMzc2ZjcxN2Q5YTI4ZTk1MTAzZDdiOWVmMzBhOThlMjFkNGQ2NjA1OWYxOGZkMmI0ODciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExZjk0N2Y5Mjk3YTI2NmZkYTQ2ZTRiMjE2MjI4NTAwNDFjMDM3ZjZiN2ZiZDExYzdiNWM5MDc4MGNiY2ZkNGMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L673-L694",
+          "version": "repo-lines-v1:sha256:896c74ec59c33030ed78f58bf42b85008233e8f6734a9fba3f8db39e9f212618:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhMDBkYTBiNmNiOWU0ODhhNGUxNTc4YTVhMjUzMTIyOTA1ZTU2M2U2OWVkYzI3NWU2MGYzOTBiODk2ZmNjY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0NTI2YWZkNzhlMmJiZGM0N2QwODZmNjliOTdhZjYwZTQ5MjAzZDNjNDlhMTAwMDNmNTQxNzEyODlmOTYxZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NjhiZTMwYzViZjhmZWJmYWNjZWZjYjE4MzQyYmYxZjJhYzI3MDg1YWI5OWFkZGNjNjRlOTUwNDNiNWU5NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyYTIzMTE5ZGUxZWMwNDBkMmU3NDI5NTc4ZmExOTU4NDFlMzZiOGRlMWVhYTQxYmI4NjU2MWM5MmZlYmFmN2MifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L80-L110",
+          "version": "repo-lines-v1:sha256:d9886dd705d9ca2cb2eee4f428bb442c09a469e3bd1f43d04eca12dd1ac1163b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiZGRmMGY2Zjk4MTZjYTc3YjRjZjBlMjcxNGRmZGM2MjVmMjE4MjYyMzE4OTc0Yjc2YzJjYWQ0NmYxOTA3YTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkZDRhMjllOWM3NmNlMWJiZDU0OWJmZDYzMzg0OWYzMmZjN2E5NmUxNTg5OGE2NDM4YzEzYTg2YmUwNjhmNmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NGIyM2M4NmY4YjhjNDBiNGM3NzVmYjAyZjBkYmYzMTU5ODY4NTQ1ZmVkMjgwMjA3NWNmMjlmYWUzNTI0YTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNzVhMjMyZWM1OTc1OTM3N2YyN2Y3MzA4NWJjZmViOWI5N2FlMmFjYjYxMmNhOGI1Yzc4YjllYzFhNjBmMzcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_958caf80cf8842319585c54d661ae5eb",
+      "statement": "A chain with no preparation prerequisite has job-only bounds; one with an observed required source has job-to-job-plus-preparation bounds, and one with an unidentified, cached or unrecorded source has no upper bound. Missing required preparation records fail. Since preparation spans can be shared, bounds cannot be added across chains.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L579-L637",
+          "version": "repo-lines-v1:sha256:f33277e3508158438b68e36825ab2fba12149f36781f5982f73db3ce79a68039:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0NjY1MWI5MTY2ZGYwYmU3ZDFmNDhiODc3Yjc2ODUzZjAwNTY2NDkxYjkxOGU4MGUyNzc5MjZjODNlNDUzOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZmYxYThiZGY3NzIzMjNiNjYwYzAyOGNhNTQ2ZGY3N2RhODQzMzQ0MzlhMTNlNjI3ODBkZDhhMDQ1NmY1ZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNDQxZGRkYTQ4OWRiOTA4YWZkNmI1MjM5OWM4ZDQwZWI2NDViZDNiZWYwYmE5OWQyYzFlMmM5YTY0NzVhZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxN2FiYWI2NWM4MzIxNzU3MTgyOTBmZGFjZDNjYTQ5MjZhNzIyYTAxYzk3NDA3NTNmN2I5ZTQ5ZDdlYzIwMTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_db3bdba885444a00a9d2b45959bfcbe6",
+      "statement": "Chain summaries report event counts, totals and medians separately by campaign, configuration, member and preparation stage and keep incomplete upper bounds unknown.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L641-L670",
+          "version": "repo-lines-v1:sha256:a053d19aaeda1497d058a427b4bc3a1ef75b74b3a77774c58dff4161bb5bdaab:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NDdlYjFlNzNhZWRiMTJhMjUwNDVlYjEzOWM4YmViYjc0NTgzMDRhZjVhNjg0Zjc2MGFlZmYzMzE0MzEyNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiNjJkMTBhOTU4M2VjMDFiZmQ3ZDNjZjMzMjk3NGE5NjE1MTZjNmQxZGE0MjdlNjg2NDIwODBkMTI2ZjVlNjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxN2FiYWI2NWM4MzIxNzU3MTgyOTBmZGFjZDNjYTQ5MjZhNzIyYTAxYzk3NDA3NTNmN2I5ZTQ5ZDdlYzIwMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4YzMzNmE4NzQ0NTRlNzNjZWNlMzY5MDY1MDU5ZjI0NTBjZDBiZTk2NTY1M2IyOTk5ODRhYjg5OWYyYjNmMmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e946957868ec4f7f9ce7d534d94230ec",
+      "statement": "TRITON's coherent timers partition measured wall time into SWMM coupling, remaining timed work and time outside the timers; exact event alignment and finite nonnegative parts are required, while the caller owns tree identity checks.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L488-L527",
+          "version": "repo-lines-v1:sha256:e5946159c13af19900b86a504046281ecf875428c9f43770b30de8479cda5ebe:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZTMwYTM3MWM3NGQxMGFlZmExMmQ2ZmY3NTNjZGYwMWNjNDVjOWE0YmU5ODU0MWY2NTk5ZjRmMDg3YTgzZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlZTExMmE1YTllY2IyNTNmMzFiZTJlMTUxMjI2MzI0YWU4MmNiOWE3YTUxNTU5NTI4MzU4NzM0MTkxN2VhNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU3ZTQ4MzA3YTYyMGJlYjA5YWY2YzU3ZjdlNGFkMDgzNzQ5N2U3YmFlNzMyOTVhZGM2NzZiNjllNTcwZTQ1NGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3ZDMwZmRjYjVkMjBmM2FmMjM4MjRkYTU5Y2ExMWY3ZmYxMjE3YmZmZDk5ZTI4ZDU3ZDQ0MzNkZTBiZjFkMmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a50c7a9ce56342ebb94557a2acc0fa95",
+      "statement": "The saved runtime notebook checker enforces the ordered product views and checks recorded coverage, receipt/readiness statuses, bundle and parameter provenance, and the internal consistency of preparation spend and chain summaries without reprocessing raw logs.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L1688-L1718",
+          "version": "repo-lines-v1:sha256:3c3ff3f5d8a246c6e6a48d32f0f94ecb27f17136583c197c37c9d78242cb1303:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxYjc4ZDYxYjM1MjYxMTQ0NGE0MGNjZWQ1NmE1ZDBmOTZkNDNhZWE1YmM0MmVjMTUwYTQyZDBlYTRiYzFlYTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZDE3MjU4ZDQ2ODkyNjFjYTQwOTA5YmJjYmY3M2ZiMGUwOGEyYzUyNGMwYWY2ZGUxYzE2ZmNhNDI5NTNkODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOWE3MGZkOTYwNWViMjgxNTgyMjY2YzJhYWU1YWRkODgzNmM1MDI3OTY3MDRjYzhmOTc1NjgzYTExYTBhNmMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/runtime.py#L1825-L1890",
+          "version": "repo-lines-v1:sha256:ebff37558fbcceb37aef815bda49a96ba9a08ef691e61334b7c921c424d2723e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNDNjYjhkMWE4Nzk1MGY2YTM0ZjQ1MmFmY2RmYTQ3ZTJmY2E5YmYzZDZhNjMwMzZmOTQyMzIxZDQ3OTg1NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZjcxNTcwMGY5NGJhNWIzYWVmM2IxYTcwYjM0OTY3YzQwNjMwYzJjN2JlMTkxNTdiNWUxNTkyY2ViOTBjNDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGZiZjQ1M2Y3ZjFiZWJhYjcyODM2MWIwZjM5M2VlYjRjMWZiNjY4ZjllYTIyYjkxNmRhY2Y1ZGZmODFkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T06:04:52.266Z"
+  }
+}

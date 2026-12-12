@@ -5,7 +5,7 @@ description: Scientific environment setup, CI and local verification commands, a
 tags: [development, verification, dependencies, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T05:00:33.359Z
+    at: 2026-12-12T06:04:52.266Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -17,6 +17,8 @@ sources:
     resource: repo://environment.yaml
   - id: openwiki-source-2bf9176878acb85a94a5fda4
     resource: repo://fast_track_eda/notebook_check.py
+  - id: openwiki-source-4397ade5870c1d80088e2788
+    resource: repo://fast_track_eda/products.py
   - id: openwiki-source-c59fe4336a371ea1052a01dd
     resource: repo://justfile
   - id: openwiki-source-757f2a5291d89612677f740d
@@ -35,7 +37,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/bootstrapping.py
   - id: openwiki-source-8221d48197932108b4b7bd69
     resource: repo://src/flood_frequency_toolkit/core/flood_probability.py
-generated: { by: "omp", at: "2026-12-05T05:00:33.359Z" }
+generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
 ---
 
 # Development environment and verification boundaries
@@ -100,7 +102,9 @@ These are proposed checks, not executed tests. A full case-study run also depend
 
 ## Check an executed fast-track notebook
 
-Run `python -m fast_track_eda.notebook_check PATH` from the toolkit checkout against an already executed `.ipynb`. The TO-4 checker reads the saved notebook JSON; it does not execute cells, regenerate figures, or validate the underlying hazard estimates. It requires an opening disclaimer, executed nonempty code cells without saved error outputs, and exactly one hazard inventory in a JSON output. It derives the expected figure IDs and record-length captions from that inventory, including network figures when network data are declared, and rejects missing or extra image cells.
+Run `python -m fast_track_eda.notebook_check PATH` from the toolkit checkout against an already executed `.ipynb`. The positional TO-4 checker reads the saved notebook JSON; it does not execute cells, regenerate figures, or validate the underlying hazard estimates. It requires an opening disclaimer, executed nonempty code cells without saved error outputs, and exactly one hazard inventory in a JSON output. It derives the expected figure IDs and record-length captions from that inventory, including network figures when network data are declared, and rejects missing or extra image cells.
+
+Use a named product mode when the expected outputs must be established independently of the notebook's inventory. For example, `python -m fast_track_eda.notebook_check --hazard-products NB01 --combined C --estate E` derives the required product set from the combined bundle manifest, the notebook's parameters cell, the estate's combined identity receipt, and `OUTLINE.json`. Passing the positional check does not establish that the notebook passes this product check.
 
 ## Documentation deployment
 

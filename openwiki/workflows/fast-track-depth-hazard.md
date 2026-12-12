@@ -5,17 +5,21 @@ description: Compute empirical return-period depths, paired year-bootstrap inter
 tags: [fast-track, flood-hazard, bootstrap, event-attribution, memory]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T05:00:33.359Z
+    at: 2026-12-12T06:04:52.266Z
 sources:
+  - id: openwiki-source-a43fa26ba46203ebe5a2356c
+    resource: repo://fast_track_eda/attribution.py
   - id: openwiki-source-3fe873d531cd50213511dacc
     resource: repo://fast_track_eda/bootstrap.py
   - id: openwiki-source-f614f234ca7cfe1b02431e41
     resource: repo://fast_track_eda/figures.py
   - id: openwiki-source-6056ed5b12f59da0db75ed0a
     resource: repo://fast_track_eda/hazard.py
+  - id: openwiki-source-2bf9176878acb85a94a5fda4
+    resource: repo://fast_track_eda/notebook_check.py
   - id: openwiki-source-c10ed23849e2f2046f607d7d
     resource: repo://fast_track_eda/README.md
-generated: { by: "omp", at: "2026-12-05T05:00:33.359Z" }
+generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
 ---
 
 # Fast-track peak-depth hazard and uncertainty
@@ -42,7 +46,11 @@ On acceptance, `load_bundle` verifies each bundle and the runner materializes al
 
 ## Notebook output is a separate layer
 
-Figure builders apply flooding thresholds after analysis: binned and continuous maps mask depths below the chosen threshold, CI-width maps mask by the point depth, and contrast maps show finite differences where either family reaches the threshold. Contrast markers identify visible cells whose paired interval strictly excludes zero. Flooded-area curves use projected grid-cell areas and report disjoint nuisance and severe bins plus a higher sensitivity subset of severe area. Ten-year views carry a record-length caveat; the notebook checker validates saved outputs, not these estimates.
+The bootstrap takes no flooding threshold. Binned and continuous maps hide point depths below the chosen threshold; CI-width maps show finite widths where the point depth meets it. Contrast maps show the signed point difference where it is finite and either family reaches the threshold, without significance markers. The paired bounds remain available in the result.
+
+Flooded-area bars count only finite point depths inside the study area on a projected grid. They report square kilometers in three disjoint bins: from the flooding threshold to below 0.1 m, from 0.1 m to below 0.3 m, and at least 0.3 m. The 10-year record-length caveat belongs in notebook section headings, not in the figure image.
+
+The [attribution workflow](fast-track-attribution.md) uses the flooding threshold as a product mask, not just a rendering choice. For example, a cell whose combined X-year depth falls below the base threshold has no CI event population, even if the hazard result retained interval members there.
 
 ## Related pages
 
@@ -50,4 +58,5 @@ Figure builders apply flooding thresholds after analysis: binned and continuous 
 - [Toolkit bootstrap uncertainty](bootstrap-uncertainty.md)
 - [Fast-track bundle preparation](fast-track-bundle-preparation.md)
 - [Fast-track network hazard](fast-track-network-hazard.md)
+- [Fast-track notebook acceptance](../operations/fast-track-notebook-acceptance.md)
 - [Development and verification](../operations/development-and-verification.md)

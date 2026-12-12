@@ -1,0 +1,55 @@
+---
+type: workflow
+title: Fast-track compound-flood attribution
+description: Pair combined, coastal-only, and pluvial-only experiments and interpret event, return-period point, population, and network attribution products.
+tags: [fast-track, attribution, compound-flood, counterfactuals]
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-12-12T06:04:52.266Z
+sources:
+  - id: openwiki-source-a43fa26ba46203ebe5a2356c
+    resource: repo://fast_track_eda/attribution.py
+  - id: openwiki-source-eda1950bd3b04f9acabd6e7c
+    resource: repo://fast_track_eda/bundle.py
+  - id: openwiki-source-7e95a37750d37a1d81b73bdc
+    resource: repo://fast_track_eda/ensemble_check.py
+  - id: openwiki-source-5b6ea90365ebeb9e49ff6ba4
+    resource: repo://fast_track_eda/figures_attribution.py
+  - id: openwiki-source-2bf9176878acb85a94a5fda4
+    resource: repo://fast_track_eda/notebook_check.py
+  - id: openwiki-source-4397ade5870c1d80088e2788
+    resource: repo://fast_track_eda/products.py
+generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
+---
+
+# Fast-track compound-flood attribution
+
+## Verify the three roles before comparing cells
+
+Use the combined, coastal-only, and pluvial-only project configs and their verified bundles. `ensemble_check --probe-source CONFIG TREE` checks the source tree's experiment identity and family set. `ensemble_check --validate` opens the three depth and network bundles, checks event pairing and network element sets, and checks required statistics, including exchange fields required by the combined experiment's identity. The report records role digests and sources. Ordered grid coordinates and CRS must agree; `pair_events` matches IDs and `event_start` and returns the comparison bundle's positions in combined order. `event_start` is shared external index evidence, not an independent witness from each simulation store.
+
+`--verify-report` checks role coverage, current manifest digests, recorded source paths, and the shape of the historical section; it does not rerun the ensemble comparisons. The separate `--historical` mode compares aligned current and previous combined depths and reports finite differences, or records why that comparison was unavailable. A valid report is not a check of attribution values.
+
+## Read matched events and return-period points differently
+
+For a matched event, let `C`, `P`, and `K` be the combined, pluvial-only, and coastal-only depths at one cell. The three signed fractions are `P/C`, `K/C`, and `(C − max(P, K))/C`. They are not clipped or normalized to sum to one. A finite positive flooding threshold screens combined depth; nonfinite or below-threshold inputs produce undefined fractions. In the tiled attribution run the common domain for each family is the study-area mask intersected with cells finite in all three runs for every paired event.
+
+The threshold view asks which single-driver run reaches the flooding threshold. The four-class variant distinguishes both single drivers reaching it; the three-class variant resolves that case to the deeper driver, pluvial on an exact depth tie. The dominance view instead compares the fractions, preserves exact ties, and never lets a negative compound fraction win. A negative compound value means at least one counterfactual is deeper than the combined run; the workflow counts these cases and records which driver or drivers were deeper rather than clipping the residual away.
+
+- **Matched-event views:** One event identity is fixed across the map. `event_fractions` can recover the fractions for selected cells and event IDs in request order. The six-event overview presents combined depth and the three fractions in both row and column layouts; sharing the depth scale makes depths comparable across events.
+- **Single-event hazard points:** For each target, use the combined hazard result's stored event index at that cell, and sample all three paired runs at that event. Neighboring cells can select different events. Missing or below-threshold points are masked; this is not a comparison of three independently selected return-period maps.
+- **Network points:** Use the combined network statistic's X-year event ID for each element and align the other bundles by element and event IDs. Eligibility requires finite values and a nonzero combined value, not the depth threshold; reason codes distinguish missing event IDs, nonfinite values, and zero combined values.
+
+## Interpret populations and preflight memory
+
+At each configured CI target the tiled pass evaluates three per-cell event populations: membership in the combined bootstrap depth interval, an inclusive absolute band around the X-year combined depth (default ±0.05 m), and an inclusive relative band (default ±10%). A below-threshold X-year reference has no population. Membership counts and flooded-event summaries are distinct; aggregate fractions are ratios of sums, not averages of the individual fractions. CI products also report medians, spread, and sensitivity to flooding thresholds and attribution rules. Below-threshold reference cells stay hidden even in flooding-threshold sensitivity variants. Notebook 02's product contract limits multi-event targets to 1, 2, and 5 years; it still requires per-cell point products at every requested hazard target.
+
+`attribution_envelope` prices resident inputs, retained products, and tile scratch from the layout and reader policy. `run_attribution` raises `VenueDecisionRequired` before streaming result arrays when the estimate exceeds the supplied budget. The estimate includes population and sensitivity products as well as input and network costs; the bundle file sizes are not a substitute. The notebook's output contract is checked separately against the three manifests and parsed parameters.
+
+## Related pages
+
+- [Fast-track bundle preparation](fast-track-bundle-preparation.md)
+- [Fast-track depth hazard](fast-track-depth-hazard.md)
+- [Fast-track network hazard](fast-track-network-hazard.md)
+- [Fast-track event dynamics](fast-track-event-dynamics.md)
+- [Saved notebook acceptance](../operations/fast-track-notebook-acceptance.md)

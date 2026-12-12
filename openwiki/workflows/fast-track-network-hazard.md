@@ -1,24 +1,28 @@
 ---
 type: workflow
-title: Fast-track SWMM network hazard and notebook verification
-description: Analyze reduced SWMM network summaries, interpret paired framework differences and threshold agreement, and verify the structure of an executed infrastructure notebook.
+title: Fast-track SWMM network hazard and comparisons
+description: Analyze reduced SWMM summaries, interpret paired framework and cross-quantity differences, and distinguish threshold agreement from measures of exchange and inundation.
 tags: [fast-track, swmm, network-hazard, bootstrap, notebooks]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-05T05:00:33.359Z
+    at: 2026-12-12T06:04:52.266Z
 sources:
   - id: openwiki-source-3fe873d531cd50213511dacc
     resource: repo://fast_track_eda/bootstrap.py
+  - id: openwiki-source-89266bfcd2550593103af64f
+    resource: repo://fast_track_eda/exchange.py
+  - id: openwiki-source-478c7ae4ace72403f213f204
+    resource: repo://fast_track_eda/loose_coupling.py
   - id: openwiki-source-a2cfa66176b445db01690391
     resource: repo://fast_track_eda/network_figures.py
   - id: openwiki-source-a1f5a8f5594e37f957ca0520
     resource: repo://fast_track_eda/network.py
   - id: openwiki-source-2bf9176878acb85a94a5fda4
     resource: repo://fast_track_eda/notebook_check.py
-generated: { by: "omp", at: "2026-12-05T05:00:33.359Z" }
+generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
 ---
 
-# Fast-track SWMM network hazard and notebook verification
+# Fast-track SWMM network hazard and comparisons
 
 `fast_track_eda.network.run_network` consumes the [reduced network bundle](fast-track-bundle-preparation.md) and its shared event table. Within a project the ordered event and element axes make framework comparisons positional. The runner uses the same whole-year resampling and target ranks as [depth hazard](fast-track-depth-hazard.md), but works on event-by-element summaries instead of spatial depth cells.
 
@@ -39,15 +43,17 @@ Agreement classifies joint-domain elements as neither, only one, or both exceedi
 - **Same quantity:** Only `tritonswmm` minus `swmm_only` within one project is accepted. The two families use the same draws and bounds come from replicate differences. Tight versus loose bundles coupling and engine differences; it does not isolate coupling.
 - **Cross quantity:** The supported comparisons subtract SWMM-booked flooded volume or peak flood rate from the corresponding coupled exchange-to-surface statistic at coupling nodes only. For volume the loose value is scaled by 1000 before subtraction; for rate the scale is 1. Both contrasts include quantity-definition differences as well as coupling and engine differences. Stock SWMM can book overflow away from coupling nodes, so these comparisons are not network-wide overflow balances.
 
+Do not equate SWMM-booked overflow with water on the surface. `domain_exchange_totals` sums exchange and SWMM overflow on the flagged coupling-node cohort, whereas the loose-coupling `node_volume_totals` diagnostic sums the requested node group, joining by event ID and treating absent flooding as zero but absent lateral inflow as missing. In-domain X-year surface volume is a different calculation: sum the X-year depth grid times cell area within the study mask. [Raw-tree diagnostics](fast-track-event-dynamics.md) cover peak and final volumes of individual events.
+
 ## Budget and spatial presentation
 
 Before loading the verified network arrays, the preflight uses NetCDF metadata and event schedules to price inputs, retained geometry/IDs and frequency, contrast, threshold and agreement outputs. It adds the NumPy arrays in the supplied prior depth `HazardResult` (or zero for `prior=None`), schedules, and maximum estimated scratch across projects. The scratch estimate scales a traced fixture of up to 64 columns to the widest statistic; this is a byte estimate, not a process memory ceiling. An over-budget plan raises `VenueDecisionRequired`. The prior depth result is charged for memory, not used as a network computation input.
 
-Pass `hazard_result.projects` to `network_figures` for map extent and CRS. The saved model geometry supplies node points, link polylines through endpoint and intermediate vertices, and subcatchment polygons, matched by element ID. Signed maps mark paired CIs excluding zero. Threshold maps distinguish valid non-exceedance in grey from elements outside the domain, and bounds maps mark an infinite upper bound separately. Agreement maps depict the four joint-domain classes.
+Pass `hazard_result.projects` to `network_figures` for the map grid. The saved geometry supplies node points, link polylines through endpoint and intermediate vertices, and subcatchment polygons, matched by element ID. Signed difference maps are plain, without significance markers. Threshold maps show valid non-exceedance in grey and leave out-of-domain elements undrawn; bounds maps show the lower bound and mark an infinite upper bound separately. Agreement maps depict the four joint-domain classes.
 
 ## Accept the saved notebook, not the science
 
-Emit one JSON `notebook_inventory(hazard_result, network_result)` witness after analysis and display each figure under the stable cell ID produced by the figure builders. Run `python -m fast_track_eda.notebook_check PATH` on the executed artifact. The checker requires the opening one-off/not-prior-art disclaimer, execution markers with no saved errors, and exactly the expected image cells and record-length captions derived from the inventory. For network output it checks the 1-, 2-, 5- and 10-year target set, consistency with the hazard project coverage lengths, network-family references and the consistency of recorded exchange absences. This checks saved notebook structure against the embedded witness; it does not execute the notebook, reopen the bundles, check the content of plotted pixels, or certify the estimates.
+The inventory-based infrastructure checker matches saved execution markers, disclaimer, images and required captions to one embedded hazard inventory. It checks network targets (1, 2, 5 and 10 years), coverage lengths, family references and declared exchange absences; it does not execute the notebook or verify the scientific results. Use [notebook acceptance](../operations/fast-track-notebook-acceptance.md) to choose the checker for the particular artifact.
 
 ## Related pages
 

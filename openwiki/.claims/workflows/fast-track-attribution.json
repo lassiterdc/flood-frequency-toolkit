@@ -1,0 +1,164 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:b4c7d557d273828ed6081f4dd36d036919813827e3263bb72cffac513fdc57c9",
+  "claims": [
+    {
+      "id": "claim_ecf43b29aa26438796597e7e0b0718ad",
+      "statement": "Ensemble validation probes source identity and family metadata and compares three verified bundles for event pairing, network element sets, and required statistics, including recorded exchange obligations. Pairing checks ordered grid, CRS, event IDs and event_start; event_start is shared external index evidence.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bundle.py#L186-L205",
+          "version": "repo-lines-v1:sha256:fe164df0e520e037cb986e810f46f4dd502998f7069e234262d533f228235bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNTVjN2FmOWFmYTEzOTk3MzE2NWIyNzRlOTA3NDM4MDRiOGZiMTY1MWE5NmYzZmNjNjIyMTRkYWUyMTg3MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZWY1MGM5NWY2ZTNiY2JiY2IzMTRlYzRjODc3OWQ4ZWZmNGMxZDhhMDFlNmI0Y2E1OTRlZTgwODNhNWY3NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NjI1ZGRiMjdkOGUyOWEyYTI5YWU5NWU4NjVlNzI2MjNiNGVlNzMzMjIxMGQxNzY1Y2Q5MGZhNTI3YTM5OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMzRkZDdlZTJkMGZhOTQ1NWFiOTNmMWEwMWRiZTc1MDY3MTMyYTdkNDkzM2E1MjFjZGNlMzU0NmYzNmU1YTMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/ensemble_check.py#L20-L24",
+          "version": "repo-lines-v1:sha256:080c96dfcde628986349d353fea552b22f880b579e44f4bc86eeab4c237002e1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM2ODQxN2ViOTU4YzE5ODA0NTgyOGQzNzE4NzY2NDhlZDljZmIxOWIzOTI0NDI1MTBjNmM3ZTA3Yjc0YmUxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzE4MGFmOGI3MjFlYWQzNDAzNzg2NjU2NTJjOTNkMjNmYTMzNmI4YjAzOWI0MmFlNGYwZjNiNmM4OGYyODljYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI4YjJlNWNjMmY4YWQwODg3ZWJkMjNmYTkxZDgzNzgzOTBlY2MxNzhkODU4MWY1ZWJjMDMzZWMwZGVmMTBlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWZiNzFhOGU4NWYyNzRiOGI4YmY1ODE2NjE1ZjRiODZkNWQ0ZDYxNjVlYzIzYTYzYzkxYTY2MWExM2ZiODU3OCJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/ensemble_check.py#L98-L186",
+          "version": "repo-lines-v1:sha256:31666f7793f68c41a984794b2e799964b12c8b5875d42887eb1914fd1538abb0:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwZWFmMDI3ZmQ2YWUyNDVkOTAzYmFlOTRiYWE4ODU3MDQ3MzgxNWIyZWZmN2ZhYzYxYjY5NmMwNTZjYzA2MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMGQzMjE5ZmZhMDc1MTJjMDBkN2E4OGVhZmEzYzY5YTEzYzIzNmQyZmEyYjE1ZGFjZjM0M2RhYTVlODMyZTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUxY2IzNmUwZjhkYjMzMmQzZWNjMTRjMmVmYmZhYzJhZjY4ZjJjZjliYTYxZmFiZTI1MTdlZTllMmVmNjQ2N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNzg2MWY3YjU4YzEwMjYyOTQ5YzY4NWExZDdiNjg2NDAxZDI5MWJjZjIxZmNiMDU3MTQzMzE1MmEzNjBkNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c72ec4c949448d49dd0ecd8b157102a",
+      "statement": "Report verification checks role, manifest, source and historical section consistency without rerunning comparisons; historical comparison separately summarizes aligned finite depth differences or appends an unavailable reason.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/ensemble_check.py#L189-L305",
+          "version": "repo-lines-v1:sha256:7caa990c12064c1a187fd22a8a8dc767dcee015e026fb3c6d176ad5421bf9296:eyJzZWxlY3RlZExpbmVDb3VudCI6MTE3LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwMWNjMjdlZTFkMjE5MjlkNDcxNjFkYjI1ZDBiODZjNDU1ZDJkNzllNWZhZjdjMTcxZmM4NTA1NzM5YjM0YTAxIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI5Yzc3ODY1ZDQ5NmI4YTI1YzJiZjMzYWQ3MTdhNmRiZGE2MDAyM2ZmM2QzNWM3MzBjYWYxMDBlZTM3MGMxN2QwIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiJhYzg0OWRjY2ZhNjRlYmNlNWRmODhhYTAxYzM2NThlYTExYWE5Nzk0YmEzNjdhYmM1N2MwMDU3Y2VkZTBlNTJiIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI0Y2VjZjMyZjI3NjAyYmU1ZjJlY2JlMzMyZTFjOTE2YzQwZTk3MDUxMjE5NTQ1NDUwNTFkYjFkY2Q0OTNkOGE3In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_f47da06f27334a25a23334df2dda3ad6",
+      "statement": "Depth attribution returns signed, unclipped P/C, K/C and (C minus max(P,K))/C on finite flooded inputs. The tiled domain is the study area intersected with cells finite for every paired event across all three runs in a family.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L248-L286",
+          "version": "repo-lines-v1:sha256:4225daceb1e38048d79310e948cc8d3739aa5e2ef80002dd40560bb19e671b0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMDZlOWI5YjAwZTQ5YjRlNjU5MzM3MDQyYTIwNjdlZDYxYjk5N2RiYTNjNzA3OWM4N2NkNjZhYWI3ZmE0NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZWQyNDBjM2ViMWE5ZGViNmE5NWMzMzQ2NzkzNDc0NWI2OTJjOTc3YjM2ZGY1YmU2OTlmZDFhOTlkOWQ3NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmMDVjOTQ4ZjEzMTBiNTgyZTFlNTQ5M2I0MDNmYzljMjFiNTdlOTg2OGY5NTA5ZjAwYTQwZjhkMTljMGU3N2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2NWQ5OTI1YTdiNjNkZTJiNDNiZWY4YzRhNDY1MzM0OTc5ZWM5OTQzMzU3YTUzZjA2YTM1OTRjZjZiOTg3MTYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L900-L945",
+          "version": "repo-lines-v1:sha256:d3253007a2b782a1b7912b4c12b193ba0c3d101056a836e703833292f6eeeae0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlYTA5MzlmY2I1ZTg2YmRmMmZlMTA3ZTRkMTcxM2M3NmFkNDBiOWI0ODZhZjhmNDIyZmI2NDRiODQyZTEwMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUzOGEwZTgwY2IzZTZjNGM3YTU0Yjg5MGJiY2QyNjNiNDVkMmFmYzNhZTk5YWY2ODJkYjM3OTAxMDkxMTRiMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwMTgwZmEzY2M1OTE0NTdhZDY1YTNkODI1YTE0OGNkNzg2MjNlZTc5OGZkNjM2OTVhNzA5ZGExOTZiNGYyNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE4OWU4NDkzMGZkNzVlZmFjYTJmNGUwOGQyZTlmYjk1YTg2MWFjYzE0MGFkNTA1NmRkMDBiNTg4ZjUxYTczZWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63d8cfa4c6864832a0dea793b3d1abb1",
+      "statement": "Threshold classifications use which single drivers reach the threshold; the three-class rule resolves both-reaching to the deeper driver. Fraction dominance preserves exact ties and excludes a negative compound fraction from winning; deeper-run diagnostics retain rather than clip negative values.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L289-L350",
+          "version": "repo-lines-v1:sha256:f6ddcc79f5be78c5a98aa532fd2d2963bb6d3521f11c633eff649f41e406c0b3:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZjEzMDUzODhkYmVlYzZiZTQwY2ZmZmExMmUzYzNiMjNmNTZlZjViODk4M2QyODM1MWI4MzdiMzdmNGFiYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NDMxZTg4YTIwZGNhNzUzMWIzOGI4NmEwMTU4YmNhOGZmZGY1OTQzMWY4ZDE4YTNkOTFiYWNhM2JlN2U2MTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjMjNlYWMxNzQyODBlNGM5YzkxYjFmOWMwNDg4MDNkY2MyZTA5NWVkNmZlZmQ2ZDJhODVhNzcxM2JhMTQ2MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU0ZDcxZDlhYTA1NGEzYmY1NzMxYzIzNmRiNzU3MWZkY2UxZTFjNzg1MzNlMTE2YmVhZGU0NTI5MjA5YzMxYzcifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L946-L962",
+          "version": "repo-lines-v1:sha256:7aefbf0a002e1d404bdabdb5ffae5055fb6bdb38444714f8e720fb0ad967cd1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliYzg4NTQ0YjE5NTdlZDdkMDYwNWFlZWZmODgzMDRhNDdiMmU2NjYwYWNkNzQ5MWRlZGUyZDlmYjZkM2VjMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MGI4Y2JjNmYxYzgxOGU4M2FiMjAwNTA4MjZlOGM3Y2NjMDI5M2Q5MWYxOTgyNGZmZWY3YjM0ZGU5MDRiMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YjE0NzI5ODRmMGMwNmMwNGM0Y2NkMWIzZjhiNGYxYTk2MWRmNzZiN2M5MzU5YjgyY2IxMTFmOGJmOTQwNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0ODI2ZGRlYTY5Njg4ZDRkOTBiY2U3NTA1ZDcxM2YzMjA2NDkwYjUzNDQ4YjFmMjJhYThkOTJlNGQxN2M5OGEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_10ab8db590be4b57bac8c78f07918dba",
+      "statement": "Matched-event attribution uses one event identity and the six-event overview shares a depth scale across events, whereas a hazard point uses the combined hazard event index separately at each cell and excludes invalid or below-threshold points.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L1410-L1459",
+          "version": "repo-lines-v1:sha256:2a9abb7ec23bd02f368a506573c583915ea13dd7b275be6a3ca6fea589fe8ce6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZmMxNTIyMTc0MTI1NGEyZTNkOWFmZTE2NDdlNTY4MjNiYTkwOWNkODE2OWU1ODM3MGRhMGMyNzcxYWY5NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MmY5Njk1Yzc0NjdjNzQ3NzNjOWNlN2ZjNDI5YzVkMGQwZTQ4N2YzYzUxZDE1ZDY2NjhhM2QyNDA3MmJiOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ3MjIzMTA2ZmQ4NzQyYjcwZWEyMzNmOWRjMzU5ZjRiMDJiYmIwNjliNzI4M2VlZjc2MjQ5OTUxNmJkN2I5YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L979-L1003",
+          "version": "repo-lines-v1:sha256:cc9bfc7cbeb4e2ee7c0a49694a787ebe4c7e3335d803417c1ff5c287736d32ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDUzM2Y2ZjI5YWQ2YWU2MTljY2M1OTIyYzU2MTM4YTgxM2UxZjM4NTI4Y2Y2NzA2NWU4OTVmODViNDE5ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwM2NkNjM0N2RlMzRmYzA2MmM2YTg5OGRjZjRkNWFiMzk3MzNjYmY2NzdjNjhjY2FiYzNkYjA4NzBmOTY5NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YjUwYWQzM2E3MWE1ZTA5ZjU3MTMzYTc1NzBmNWRhNWY0NDZkMWNhNDlmNGUwZWQ0NjYxMzg0ODc1ZjkxOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YWQ4Y2ZiNzcwNmY5NTIwNTM5Yzg0OTcyMDMyMDkyN2I1YTg0MDlhM2IwM2ViNGJjYmIxYWRiYzc0MmM5ZmMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_attribution.py#L1019-L1059",
+          "version": "repo-lines-v1:sha256:dc4b97cce8bd73adcb5f680e111400ababa65f44b4f6e9133179a8e5af8a5ef2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MWRlNmY0MzViNWI4MDY2N2Y1MGVjYzM5MTU1ZDA4OGRjNjkwN2JmNTg0MTI0M2ZkMzE1MjM5MTc0NGU0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2Mzc0MDlmZDQ3Mzk1M2Y3YzJjNmY4NWQ0Nzc5MDNlNWRiYjU0MTBhMmM2ZDNiNzljYmU1NjZkNjhmYWRhNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MzhhOTY5ZTExZjE3M2VhZjkzYmYwMDk3NWY1YWUzN2I4YTkyM2E4MGFhYjllNmJjYjQwMDBhMDA5YjNjY2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c815a7c87c654361880ea56b166c3d0d",
+      "statement": "Network point attribution aligns element IDs and samples each bundle at the combined statistic's selected event ID for each element; ineligible points report reasons rather than applying a depth threshold.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L1297-L1326",
+          "version": "repo-lines-v1:sha256:dd94858b248309c794d0f489b4da3fe4e19bad9e54671a60d539efdf11e21f5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1YzU3OWNkYzk5MDE1ZGU1OTQ5ZjE0NDEzMGJmMWJhMDNjZThlMTA5MGFjMzUzNTcxNWJlZGRhMmY2ZTI0ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwZTRmYjRkNDIzZWMzZTYwYTFkMDNkYjA4OGU1N2U4YjM1MjIxZDkxMzg0OTM2YTg4ZmQ5Mzg5NzllZDlkOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgwOGQ4Y2ViNTVmZjI1N2ZhZjZlZTg4MmU2NzU5NmI3NDA0NjJmOTAxODkzZDIzNWVlNDA1YWM4ODFkODFkNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2ODJkYTFhMjQxMDgwNDcyMTA4NzY2YzUwZGY3Mzg4M2VjYjUyYzY1NWQ2NjU2NWI5ZDc0ZDQ2ZjQ2N2E5ODQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L268-L274",
+          "version": "repo-lines-v1:sha256:d1a82ec9f2e3fe65291633ff414d348873f4f0e1c35c24c848d630c6fa76fa50:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjIzYjUyYmI2YzhiOGQyNzI5ZmZiMDQ5ZDU0OTFiNjg4MDcyYzVmMTUxZWJiMmNiODM5ZjkyNzUzMWNiY2UyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NjMTBmZTM3Yzg2ZDlkZTA4NGE3MTkzZmUyODQ5OGIwYTQ3ODI3YjI1M2RmOGQ5MTgwZTdiYmIwZjUwZjljOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDYzMWY2YzAzYWNjMDhmYjFjNmZlMDYzY2UwZGZjMzQ0YTkxMjAzODdhMGJjODI3N2Q1ZTI0YjY2OWEzZTdiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDI4OTIwYjU4NGMyYzkzOGVkZWJiY2U2NjhlZGZlYjQ4NzNjYjFmODIwMDE2NmI3NTE5NGM0ZWE5YWY1OTQ1YSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L753-L762",
+          "version": "repo-lines-v1:sha256:da4aed048474ca5f4145a37cf26bc8ce0108ab107f95f6a5e3980561336cc65e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4M2Y3ODY5OTJlMWQyODI1NWQyYjdjNDAzZTg2YmRiNzc4M2E3ZjkwMzA5NzNiYTAyNzM1MDE1Mjc0MDExNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg2M2M3NDA3Yzk2MGMxOWEyZmViZTkzZjY1NTQ3MTdhNTZmNjgxZTI0Njg0ODc2ZGM1ZTQwMmNlNTdlMThiZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkOTM2MWEyNzA5OTlhNDA2YTY4NzZmMmY1MGE4NGU1NjcwYjgyMzkyZTk2Y2M4ZTUzYzM2ZjFkMmEyMWM4NzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1d8a421d5f0641cf97fff9f0029fad36",
+      "statement": "At each CI target the tiled pass reports bootstrap interval and inclusive absolute and relative depth-band populations, distinguishing membership counts from flooded-event aggregates. Below-threshold reference cells have no population and remain hidden in sensitivity scenarios.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L1005-L1049",
+          "version": "repo-lines-v1:sha256:fa2ec110f70b4d499e9691ceeeefd9995826ecee73232060077fdb430cd8c53d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlOTg3ODFmYzI1Zjg1MjJhN2EzYWY3ZTA4YzdkNzdmOGMzMmRlMTM2NWVhOTljMDdmMjAxMGI4YjU5Mzg1YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZTc0Nzc2YzAyMmMwYzJjYzZkZGQ5NzI1OTE4YzlmNzBmOTIyMzI1MDMyZGIwNjRhY2Y2ZDg3MTQxYTE3Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxMDk2YzU5MmY5NmI4MDBkOTVjY2FjMWFhNmFmOTEzY2M3ZWQ1MjU3YWZjY2Q1MDhlODM5MDdhMWU4NWQyNmYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L1094-L1146",
+          "version": "repo-lines-v1:sha256:b20f5d3b6711cc4c49e5b642fc2d6eae2c51512913e327ef126e0d0e6989ce38:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzNDdjOGI5NWM2ZTdjMjA2MzhmMDY2MWY0ZWFlNTY2MjhjMjJlODI1NDMxZTdkNjkzNGRlZWU4NWViYTM4NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczMDRhYzM3YmUxODA0MzAxYjM3MzRiMjBkMmY0NDAyOGEzNThlN2U3N2Y3NmQwMmZjN2Q2MGFlNjE5MGMwYjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRjNDkzNzlkYmQxMGJkNGY4OTEyZTNhYTZiNGU5N2M0YWJjMTQzNTFiM2I0MTc1OWMxOGM3YWY3YTU1YTIxOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjNWU1NTM2ZTI3MjkxNzdkYjZiOTQ0NGU5NTdiMTIzZTMzMjY1MDMxMWNiYjBkYjVhMjUyMGQ0YzNiZTBkZmIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L353-L371",
+          "version": "repo-lines-v1:sha256:1291b49bc2595f098848656d5802ce8d4920608427919c2ac95c66a4993c6927:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMzI0YmIwODA5NTBmYTMxZDUxYjYxOWQ3MzQwNWYyYzBlYjQzZTY1ZWYxYjFiODAxNzYxMmY3YWFkODc1NGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJhMzRmODhkOGY0ZDJlYjQ1ZGNlMjY1M2QyNDFiYmNkNDVmMDA5ZjE5MjkyMDYwZTRlMmMzMzVhMTI2NzkxMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNjcxZjllZGNjMWMyOGIzMTYxZGE0MTA1YjMzMTMxODQzOGUzNjQxMzNmM2QyOGYxYzgyMzE4NjdhZjBlNDcifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L79-L81",
+          "version": "repo-lines-v1:sha256:40240a247e218d572eddbe6cf80f3fe62691437e7d03d0aca0936942bf3d3ed6:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODYzMzc5OTc0ZTlhM2ZiMjM3YjY1NzVhMTU2ZWQzZmE1ZWFjOTU3MGEwYmY0ODllZGQ3ZjQ3NzEyZjQzYzI0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODg2Njg3OTg4MjAwMjI3ZjZiOTAyNWJjZDJlZmQwNWY2ZDA4NTNkOTFkYTUzMjQ0MmU0MzJjYWI2MTk0YTQ1OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY1M2U1Zjk4NTUxNzhiNmU4ODdmZDRjZjRkMjFmYWJkY2ViZjgxNGU2N2MxYTRlOGYzZTg0MDUxZGQ1MWExNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzgxNGU3M2NlZDZlMjA2ZjdiZGI3MzBhOWM3NDgxZjY4ZGMyNzIwNjI3ZDYyZmMwNGM0YWY3ZTQyNzdkMGFjOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bea7f76f3f5c48cd884e168d9bec9a7c",
+      "statement": "Notebook 02's product contract is derived from the three manifests and parsed parameters; it requires point products for all selected targets and limits multi-event targets to 1, 2, and 5 years.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L452-L469",
+          "version": "repo-lines-v1:sha256:83e70c37555784877c4fe568a05801c95139148c0213482aa1cc921732679c9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTRmZjJhZTEyNmE5OWY4ODlkZWY2MDUxODUyYjRkMWM5NzVmOTNhMjc5ZjZkOTIyZjZiZWZhOTA0ZjI5MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjAwOTA0NzNjYTVmMjRjMmQ5NzYzYmExZWU1ZDRiM2RmNzk1NzUzNDAyN2YzMDJmNTBjOGEzMDk5ZDNiYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4OTMxZjdlYWFjMDE3MmFlNGY4MTBhNTgyZDYxZjU0MDhkZTAwN2M1ODFjMzQzZWVmNzY0NTVmNjZhMzM3NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMWVhNTE3ZjdhMGVhZDg1ZDhkZTJjMjZkYjk3M2FkMzZjNmViNzZhZmE0NTk4OTM5NTgyNzAwODY4MDY5MTcifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L674-L698",
+          "version": "repo-lines-v1:sha256:d57f909b3115adeb8bcdf8577d8916a5aa551ac3649fa8684b4da9b849b65fc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZjcyNmU4ZjM3ZTEyNmE3ZmU1N2JhMzhlZGFlMDZjYjMwNTI4MjZhMmI4Zjc3NTY1NGRlNjkzNjIwMmNhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZmZhNTE5NmUzODAzMWEyMWI1ZjM0NzJhYmE3ZGNiZGM0ZjJjZGI1ZTdlNDlmYzU5ZjRjODI1N2IzOGZmYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZDQ1YjJiMmI3ZTg3NWVlMTdjYjg0YzgzNzk2OGQ0ZDk5ODRhNzQ0Mzg3MjY3MDk5YTI3ZTJmNWFlMTNjYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZjZmNzU4YWFiYWNjMmMwNjViOThkOGM0MjA4MDMxMTU2NzBkMzFlOTU4NzAxZTIyOTQ1ZmYyZGE4NzYxMTEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L715-L741",
+          "version": "repo-lines-v1:sha256:0403335d22dab793730974c1b930d4019b577fa7f2d1510bbb5cf35a7ad23ac9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYTgwM2I1ZDllMDY2ZjQ2N2VhYzZjNzc3MTJiMzVkYzFmMTZiNTE1ZmIxNmE0MmFjNmExZGRiNWNiNmFkMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZWNhOGYyZTNlOTNjYjdiZTI1M2U3OGY0YjJlZjM4Y2M4MDkyNTViNDBiZjkwYjcyYTIzOWJhNmE1MzMyMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYmJmMjNjNWVhY2I0NzNlOTA1MTY1ZjM0MDU1NWRkOGU4OWRjNGFjZjZlMmY3NWY2YTdkMjRlZjBkZWZjYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ODVkMDIzY2Y5NzI0NzZlZTE2MDM5YTAzNzQzZDgxM2YxY2I3MTk2YTMyMWExMjkyNjhiZGU2NzA0N2Y1YjUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L76-L78",
+          "version": "repo-lines-v1:sha256:e2f07d8a7dcc4b75fae1e1b9e6c9572847be8d560a8688899fed751d8d95bb24:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI5NmUyMmU3YWI0NTE0ZGE4YTE2ODU0ZGY5NDhhZGQzYjAzODJhMWFhMzk5NjM2YWQzYzhiYTRiZWVmZjY2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkM2I3YmY5NzVmN2Y4Mjc1MjFkZWZkYzA3Y2ExOWRiZjQ1ODEwNTkxMWM4ZjcwY2VjZmY0ODZjZGFjMTRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk2OGQwNWYzOTE0OTkzMDk0NzI2MjZmMTY3NTVjZGY1Y2EzN2JmZTZjYWU3OTExNTQ5YTYyMDQ5Nzk0OGUwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY3MzczZjE2ZDNmNmNiMTliNjhiYzBmZDY3MzQ2ZGY5NTlmMjU0NDkxZDE3YTVmODAwZDc3ZmY3NmYyNjMxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c497a52464c749638fca5714c4115673",
+      "statement": "Attribution accounts for resident inputs, retained outputs and tile scratch including sensitivity and population terms, and refuses a run above its memory budget before streaming result arrays.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L1329-L1357",
+          "version": "repo-lines-v1:sha256:6e3d7bd9402e5ae51ac6eb7e2e0d37d8a76308ee54b64882c574065b4ebbc125:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzMWZkYjRjMzBlN2ZhMDRhM2VlOTU0ZjdkM2U3MTFhYTEyNmJhZjg1N2I3ZTRlNjM1OTExZmVkMTVmOTZjMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhMGMxNzI3MTNjM2RlYTAxNWEzYmQ0NzU0NDFlYzVhNTQ0ZDhlNzVlZWJhZTkyMjhlNzE5MTFiNzE0Y2VhNzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxYzE5YmUyNTRmMjMzNTUxN2FhODM2NGJhYTk3ZDM5ZjRjN2FhODYwMWQxYTg5MzJkNmYwMzdmZDY1MDExNzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NzkwY2RlYjU3Yzc2NmFiODFmMzk2M2RhNDlmYzJkYWIzZWI4MTgxMzMxZmFjZThlNmFlZGY2NDA2Y2Y2NGUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L1385-L1407",
+          "version": "repo-lines-v1:sha256:a1ab6d62b55cde01b954ff776572d91397f75e9a5329726aaf267da5f07aaf01:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxOTVjN2YxNGY2NzM3NDVkMmUzYmEyZWM5ZTUzNDU4NGE5ODFlNWJhZTE0OTEyNjA3ZjcyYWVhN2Y0NDZhN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyMjc4ZWU0MWNmNmQ1NWIwNWU0NWZlMjA3YWYwZjdiMjIyZWEwZGZhMzY0MGQ4YzQ0OGM5MzI3NmMzMDEzMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliNWNmNWM5M2JjOWNiOTk2OGRiM2ZjMjlhZjNmMWVhODlkMzQ4OGUzYWU1YzNiNDJlMWFmYjgzMDZiN2NlMjMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L636-L696",
+          "version": "repo-lines-v1:sha256:b2821872badb063dff072c69b6ff4b3a506a19851ea5b27a843349133ca99be7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MWRjZjAwNjA3Y2QxMjhjMTVhYWIyOTcyNmRjOTY4NGExZTdjNzgwMjIxYzM5OWZkMDhiOWZlNDViNzQ3MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYjMyNjJlOGFmZTg1OGUxMTIzODRkYzQxMTcxYmEzN2U4YTQ1NzMxM2ViYjQzOThlNGYzNTZkMTVlNTc5NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1ZWIyN2FlMWJiZmM4MmM4YWU0Y2EwMDIyYzAyMTc3OTdjZGZmZDYyZjFmYTRhNWEzOWRiY2I1N2JiMTBiZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzAxZTJjYTMwYzNkM2ZmNGY1ZmFkNDFlYjQ3NmJkY2YxZTVkZDdmMDE1ZGMxNTU5YTQ5MGQ4YTMxNGU5YTUifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T06:04:52.266Z"
+  }
+}

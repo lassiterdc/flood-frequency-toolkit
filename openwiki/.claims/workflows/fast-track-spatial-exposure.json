@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:3e98d5fbc6434f880ec29dd54a2362e6571cc4eebc01dbe50650972e6a499b13",
+  "claims": [
+    {
+      "id": "claim_863289a88d1b491bbb486108f253dcb2",
+      "statement": "Cell-based spatial EDA describes pruned-versus-full model fidelity; feature exposure describes overlap with thresholded modeled peak depth, not damage, impact or risk.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L14-L24",
+          "version": "repo-lines-v1:sha256:2bf118ead3828ff1071f4a9cc9f3a4183d8eff599f1259b5d1b3856b9cdf8f6c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2ZDljYjQ5MzhlNTYyOTg0ODUyOGFmNTZjMzA1ZTIyZmE4ZTJjNzM5YjQ0ZjZhZjE2MGZkZTFhYmMyYTMxMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0MjJjYWJlOWRiMjVkMDRiNmZhNmIyZTgxMTA5YjRjOWYwNzFkODRmMGUyNDgyMTg2M2YyMzBmNWZjOTc1ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1MDJlYjI4OWU4NmEyZjY4ZDE1OGJkZDUzYmE2ZDZjNTVjNjNmNzA4NTRmMmM5MTg1MmUzYzY2YmJlOTBiY2QifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L1-L22",
+          "version": "repo-lines-v1:sha256:6de8c186659d8c8cb0f94999b3f1bf869f3d474f92cc7461a199e44dc622f072:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3MjZiYmM5YTZmMjgzOGRkYTQ5ZmI5ZDZhMjJjN2U1ZWQwY2U1NjRkNTFhYzY0ZWJmMmRmM2E0OTA0NmRiYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMDNlY2RkNGE0ZDEwZjE5YzczZmQ0MmZkMTI0MzdmZDMzNTRhODI2ODE2MDVkYTUyNTVhOTdhMzkwNjhkYmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkNDZkMDgxYzg0ZTIzMjRiNWIxYTcwMTg5YTAxNTk3MjRlMTI0MGE0OWUwYmIyNDVhZDVhODY1MWEzZjRlMzMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7c5188dbaf984afc8c9217a68ca5e060",
+      "statement": "Removed links are full-network IDs absent from a subset member. Duplicate or member-only IDs are refused; distance measures from study cell centers to the nearest removed link, with NaN outside and an error for no removed links.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L110-L125",
+          "version": "repo-lines-v1:sha256:b10117ed94207fdf31003715966b0f490ab1ed65d2a164db599224f60fcd5ca8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNTExODJiYmFmZmIwMDU2MDMxM2NlNDg0MTE0MzNmNDMzZjU1NjIyYmQ5ZGM5YTI5MmM4MmE2OTUyNWMyN2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4ZjVlMWJlOWIyNDM2NTQyNmE0YWFmN2RlZGI2ZjM2MDg0NGYzYzkxZDE4ZThjMjMxYmQyNmU2NjQ5ZDNmY2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzODNhNDEwNDFlMzhhMDAwNWRiOTQzMjZjYjQ5OGJkNGJmYzZhZTdlMmU5MzU4ODQ0MzViODNmNzdkNDBiZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1ODg0NTRjMzQ1YjUxYmM2OTlmZjdmYTBjOTRkYjczMTg1ODE0NDc3OTRlZTQ0ZTEwZTAxOTRkYzNmYWYwZDUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L188-L206",
+          "version": "repo-lines-v1:sha256:11cb83744d24025a846610a27571eef00bd0271112baf070870a70acd53a7bd8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MTJhMGVhMDgwNDQ2MDkyNWZjNTBkNDVkODFmNmJlMjU1MDg4NTE4NmIxMDVjNDdhNzc0NTQxZWM0NjgwMTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhMTFjMDU2N2QwYTVmOWU5YjEzNWY2NWNkMjUzNzJkZmQ2Mjg3NzVmN2MxZWQyNTNmOGJhZDQyZGQyZDY2NjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGZiZjQ1M2Y3ZjFiZWJhYjcyODM2MWIwZjM5M2VlYjRjMWZiNjY4ZjllYTIyYjkxNmRhY2Y1ZGZmODFkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b2eb91d59bd4203aea54ea1f4fc239e",
+      "statement": "Reference point-depth classes and removed-link distance bands define strata; invalid study cells count separately, not as dry, and valid counts are the denominators. Class confusion counts only known classes on both sides.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L281-L305",
+          "version": "repo-lines-v1:sha256:ecda41b5d204a10026b207008699b1b217d10d3863db5b71dd520d2222d441df:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ODkzYzQyODY3MjI0NWEyNDFjZjI0YmNlMDAzYjhlOGY5M2ZkNTYyYTQxNGU0OGQzNzkyMzViNDZjM2NmMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwYjk4YmQ2YTc3YTdmZDM1M2IxMmM1ZmMwZDhlOTUzOGM4NGI0MGY3NTNlYjhhMWY3OTA0MzI5YzJmZTk5MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmYTMwMzNiNzQ1NmI2MjMyOWM4NzU2ZjA5NjI3OGI2YTQzNTJjY2E2NzFiYTI5Zjk4ZDAxMTFmOWE4NTNkOTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L3-L13",
+          "version": "repo-lines-v1:sha256:2a8ea68723a18f9657095148395606f2ca55e3a29b9f43c1ee2f420e37bed71a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwZTgyMDI2OThhZmJkNTY3MDI4MDkyNTNhNDAwYTVhMjFlZGI3MzI1ODA1YzlhNGNkY2UxMGY3NjQ4ZDEzYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMmFkNjJjOTEwYTBhZDIyMzYyM2JhZjY4ZGFkMmY3YmEyOGVjNzFkMDBmMWQ4ZDc5MTJlZWU5MjcyZjkxNjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY5YjY2MjRkODAwNTdhYWQzYWEyNmFmMzUzODY2YTU1ZGIzNGNmZGUzZTAwMTFmZTk1MjgwZmRlZTg4YjBmNjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMzFkNWZkN2NjNDJjZGY3NjcwNGE5ZWVhY2ZiYzMyZDc4ZDQ1MTY3Yzg5Mjg4NGZhZDNlZjhlNWNmNDU1OTQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L468-L515",
+          "version": "repo-lines-v1:sha256:06186abc8ae13eb79a71c5c4b328b101a9f17009277c2741ab4e4e6573d3fd57:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDUwMjI2NDJhYmMyYWI4ODgzZDY5NDA3MzhkMzQ3MDI0Mzg0YTUzZTZmMzE1ZGNhYjRkMGVjMmVhZTEyZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOWIwZGNiZTcxZDQzMTUzODg5YzA5MDcxNzEyZWFlOWNjOTdkNGU0NWYwNjljZjk2YzcyNWZjZGNmZGUyYjQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L521-L540",
+          "version": "repo-lines-v1:sha256:1782bfd457c2324bdebee055624ac385f99420a3fb9e4788a4cc0f5df1ac9fb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3ZTg2ZmJjZTNmMzFiOWNkNjRkZTVhZjQ0ZDU3NzkxOGJmN2YxYWI0NGJjYmI4ZGMyNzQyNDI1MWUzYWI1ZmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1NzQzYjRjZWExOGJjYzBlNTE0MzUyYmZmYTg1NmIyNzdjYWQwNmQyNmZiNTkxZWJkYjcxZTQ3MDAyZWY5NjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzODJkMWM4OGI5MDhjOTBlNWJlMTllZTk0OTM2ZGRlOGYxZDc3ZjYzN2NlNzdiNjYzMzAwZTkyOGEwNTkxNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzNWYzM2M2OGMyZjZmOTA2YjA2MDFmZjEzZmRkMWRlYWJkNGQ5MDQ2ODJkOThlZmIyZGI1NjRiN2Y4M2FhMWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f5ca3c5271284446bcf9359f7b898895",
+      "statement": "Paired year draws recompute materially shallower and deeper shares at CI targets while fixing the point strata and valid denominators; other targets have point summaries only.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L306-L321",
+          "version": "repo-lines-v1:sha256:86cdd63ced5333d9aa83a8a38a72a28bb04bec098b9e13c42d12b7e65e6f6b2e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyZWVmMDFhNDNjZTkyYzI5N2YyMmI3Y2YxZjQ4OTdiZWJkNDQ1ZGYxYjNiNmYyMTQwODQwYjBkYTU3NDkwMzAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMDJkNDk2ZjA4YTUwNDNhZDdmOTMzNTA4YTZmY2Y5NzJkYzNlMjZkMmEyYTM1NTYxZDM0MTI1NDdmZjliYjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNjFmNWE2NTdmOTMxZTVmN2FlMzFmNmExY2YzZDYzMjQ2Y2EzZDM5MTVjODgxYzA1Y2M5YmZlNDc2OTgwY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJhZDZhNWRkMDcwOGQwMGE3NzhmMjI4NDQzZGJiYjI1ZGRkMTgyZTExNDI3MzI1Mjc3YWRhNGZlZjE2YjkyNzIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L342-L352",
+          "version": "repo-lines-v1:sha256:3f0ab9a2a5322b87b4204c728748258849f6555eb20964f70564a7d1b70f6926:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3ZDhlNTVkYmUyYWExNzViZGNiNWVmOTI5YzEyNzY4MmMxNDllZmEwNmVlMGMxYzgyOTM4M2E4MDkxZWU4ZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiOGNlODdmZTBmYzdkZTJkMmRhYWVlMzQyNDQ3YTQ3NWJhNTUwNTE2MWJjYTEwOGU1YzY0ZjM1YTYxNTBkOWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI5Yjg4ZGNhODM3NjQ3OGI1ZmFhMTgzMWFjZGY2NTE5MmVhYjU1ZTRkYjUyNzQ3YjgzMGYzMTVmNjA5YmU3NTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlYzY5YThjMGYyODYyNzJlMTc2NmRjNTExMzIwZGJkZmExOTRmODQ1M2I1NjM0N2Q5ZDAxMzcwNDYyY2I1YWMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L468-L480",
+          "version": "repo-lines-v1:sha256:31ce1769f010f1d63c9d148742dfcd0ce5d028155876f7cda46a4318bfca4483:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDUwMjI2NDJhYmMyYWI4ODgzZDY5NDA3MzhkMzQ3MDI0Mzg0YTUzZTZmMzE1ZGNhYjRkMGVjMmVhZTEyZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1NDMwMWJhYTg5NTM3Yjk0NTc4ZGEyNTVhNmI5NmEwYjk2MzJlNjVhZDkxNmQyYzhiNDJkMzdkZjhjZTgxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxNzRkODVmYzdhM2E0ODU2MjU2Y2RiNmU0NDA0NjBmYjAyMWZmMDRlMGViNzg2ZTU1MmQ5M2E1NDkwY2Y5MjkifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/spatial_eda.py#L503-L515",
+          "version": "repo-lines-v1:sha256:416895d0299cce2f892689531d81bdc3eeba131b4b131c883eb3943cc7f5a29e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMGJmZGVjYjYwYjhhOTBhYTIwZWJiNjU2MTZkMTUzZTA4MjU4OTA5MWYxZWQzNzcwZjU3ZGM3MjFkNjI1ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBjNjQ3OWNjMjMwNDQwZmQ0MWU4MjI0MjE4Njc5Njk4NTU5ZDI4OTNiZDY3YjQzODBhZmFiODExYjM4YTU1YWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUwZjBlZWZiNzgzOGY5ZDI0OGJmMzYxZGQxZWM0OTNjOTUwNjAyYTllYTg5ZTQ4ZDc5ZjVkOGI5NjJlNDVlZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjOWIwZGNiZTcxZDQzMTUzODg5YzA5MDcxNzEyZWFlOWNjOTdkNGU0NWYwNjljZjk2YzcyNWZjZGNmZGUyYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a543ed2b42046d6b948cfbd79181d09",
+      "statement": "Staged layer loading checks file hash and stored CRS, records any applied transformation separately from service references, and clipping retains only features with positive area or length and records original and clipped measures.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L133-L169",
+          "version": "repo-lines-v1:sha256:f0063b087a380ad0ab2886696425df5746e6a85c6016a13e2bca5673d7bedac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYmNkOTgxYTkwZjlhY2YyYWIwY2VmMDZiM2IwZDQ3ZWJkZmJlZjAyOWU4ZTJhOWMwZDY0OWZhNTA5OGNjOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YjNkY2VhYjk5NWFmOTY0MTM5ZTI2Njg3ODU0YzBhMjk0ODJlOWQxNDBhNjRjNGRlZmE5YmI0ZTIyOGY1NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5YTI1OGRmZTBjYWRhNTA5NDc5YTBlODUzMGJkMDRlNTczODE4NTcxZGFmZDczNjY1M2NhYWU0MDNmYzg3YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYTg2YmYzNTA3NjY4ZDA3MTlkZDBhY2QyODg5NDM3ZDc4M2U2ZDZlNzFiYmNhMjljZmZkODU4ODgzZjlkYzIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L201-L249",
+          "version": "repo-lines-v1:sha256:b0fb048d56be6e1708b00e6f7b4ae57c036f99937574393120f3f0efbc832047:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NjFiZGJhZmY0NjhlYWEwZWVlNmQxZGQ0YmQ2MDhhYzgwZDdhODAxZTUyZDM0Y2M3NjRmYWIxNjI3MzE3MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyZDYwNGQzYTdiMWQyNmEwYzRkOWM3YmE5NmFlNWRlNWFmNjgyNjE3ZmEwMTY2MzZiMjAxNjlkZTBkMWQ5ZjAifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L992-L1016",
+          "version": "repo-lines-v1:sha256:7c3d3bf635e8d02ba2acd85cadfded39d0cdb745838e33ade0d8a3edef3507be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZjZkY2EwNjk2N2VkZTQ5NzlkZDJhODk1ZjRhNjI4ZTY2ZTg2ZDhkMmYxZjcyZmZjY2Q3NzMyYWQ2ZDcxMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNGY1YTFmYWY1ODg1N2EwMWZlOTk0YmQwM2I5OTQ4NDAwZWFmNzBlMDBkMzBiNTU2ZDc5OTFlMDU3MzVjN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjNjA5N2JhMmRhZGJkZDc3MTU4MmI3NGYxMjFhOWQxOTc0N2ZhNTM3MjBkNzQ1MDVhZmIwNjYwMWNmZGJjYjYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9e6153259140484c837fa5176f461c1a",
+      "statement": "Unit assignment splits clipped features into pieces retaining original full-feature denominators; it assigns shared boundaries and overlaps by input unit order and records unassigned measure.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L716-L736",
+          "version": "repo-lines-v1:sha256:55ad3e2409cfb95ea1953deea3bf374c6a11a025664b3a1f5568f31f617c9951:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMmQ0OTY2NWZjZjE3Yjc5ZjM3ZTdjNTI4M2UxOWMwNTgwNTliM2IzNzJkOTIwNzgxMjZiM2YzYmQ0NmJlNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZDExZjIwZWY0NzMwNWM0Y2Y2MDQzYzc2NzdiNTI0ZmMyNDI4MDhlNDMyNjUzZGI2YmNjMTA4OTg1YjJhYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNGY1YTFmYWY1ODg1N2EwMWZlOTk0YmQwM2I5OTQ4NDAwZWFmNzBlMDBkMzBiNTU2ZDc5OTFlMDU3MzVjN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MjFmMGRjNDlkMzAxMWRmYTg4YTY4MmFlN2FiYzdiNDNlYzVlNzNjMWNjOTI0MTQ0YWQ1MWJiMGE1NGZjMDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e5a2dd981b144f66a1f6a7224f7b23c0",
+      "statement": "Incidence retains exact many-to-many area or length weights that must sum to clipped measure and pins them to the source hash, clipped content and fixed grid; depth must be from the coupled family on that grid. Touched cells can contribute even if their centers lie outside the study polygon.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L3-L19",
+          "version": "repo-lines-v1:sha256:d9d53a1bf4d2916fc2f9aa7848d1d5de48bef79ce220ad17cd2fb94504f9148c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkODBiNjg3NjllMjhmYTAyMGU0M2JkNjk5MDEyYTQ0YzM1YTk0ZTNiMzFkMDBiZDExYWVkZjZkOWE1ZDEwNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTUxODMzZDQxNDkwOGRiODNkZDU5ZWM5MjU1NTRkOTZkZWM5ZmZlYjk1MDkxMWU0M2M1MjJhMzBlNjg5NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NmU1Nzc4NDc5OTAzMjkxODYzNTY5MTQyMDNkNjQyMWJhYjg2ZGU3NjBmNjE1ZGZmZDcxNTE1M2U1M2QxZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZTBmZDE5MjI4MGY2MmIwM2JmYjNmY2MxY2RmZjFmNmRjNjAxMzg4NzYxYzU1Y2MzZmQyYzE1ODZiYmVjOTIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L408-L415",
+          "version": "repo-lines-v1:sha256:2199c719be5e059b84e1604c76268c6b493cac5b74b2d64143eda7ba8cb5c6c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFjNjFiMTgzNTFhNDc5YTc1YzBmNDBlNGQ0MTY5YjQ5NDFlMzc1ZTQzMDg3NmI5Mjg1ZGU3YTRlN2Q1ZGUxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAxYTE5ZTA3NDY2OTc0NDA1ZDlkMDUzM2UzNTE5NmY5ZWUzNThlMTA5ZDk0OWRkNGIwMWY5YjgxYjA3NmMwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNlNTJiNzFlZjcxNzU3NjdjY2JmYmMwZDhlZTllNWM5ZDk2NTVkYjNlNGE1Mjg5YjYxNTQ3YTM2YThjZTQyMSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L461-L469",
+          "version": "repo-lines-v1:sha256:95907526ae0cc4ba218bffa023885d7f2793060f64b08547f08590b18ea922bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJiMDU5NmM3NmZhZGJkNTJhMWZkNmRjY2EzYmE4YWI5ZTEwMmZmMWEyMGEzZGNmODA1YTAzZmY5MDIzMjczNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg3ODBlZTlhZGI5ZGI4OTY5MmZhNjkwYjVmMDgzZTljYjUzZDYyZDNjOWFhYjI0ZGY3MjI0MDU0YjMwMWRlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNlOWQzNWNlYjZhNTQ1YThlY2QxNDFmYzE5OWI5MjQ4ZWU2YjQ4MDA4Y2ViZjY5MGM1NGUwMzQ2OGJhN2E1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE3OWI4ZDllY2Q4MTlhNzNhYTRiYTU1ZjIzNTdmN2U0NDQwMjU3YmRhNzA0N2I5YWIwOGFkYTY4OTI3ZjFkMyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L522-L539",
+          "version": "repo-lines-v1:sha256:3ef4a73ad7bd5b8311ca1e608daeaee990e37a1dc145a5a174faff0fe197766d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4Mjc4NDYzN2RmNGYzOTU0OGM3OTdlMWQ4ZThkYzg3MGIzOThjNjI0ZGJlNzYzY2Q2ZjliM2NiNDVhMWIwYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMWZhNGRhODhlYzJlZTVlZmFmOTg4YTE0YWJmMjA2YTRmYjU1M2IwMDc2OGNmNDdhZTgyY2M0ZWY2YTYxYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYjYxYzVjMzc3OGM3MmNkMDFkYWEzMGQwOTJlYjkwNDJkMWM0ZGZjZTIyOWQ3NmJhMzA1MzgxYTIzNWNiNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNzZlMTBlMzY4MjI2ZmFhNmZlYjdjNzE5NjViY2NlNzc1NDVmMDY2YTU5MTE4NzdjYzZhZDkwMzljZTMwZDIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L568-L576",
+          "version": "repo-lines-v1:sha256:66474205cb38b84878133ede7a7039ce736be91f00cf425798871707a0166e5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBjOWY1NDA3YzFhOGU4ZDc0MjkyNGUwOThjYzhkMTY5ZDA2MWY5MGE4OGI5ODRlYzljYzMwOWMwZGQwODUwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2YzlhODIxYmJiYzVkOTcyMGI0MzI0MDc3ZmNlYzRkNmY3Y2QwYThmY2FjYmM4YzAwMDg0M2UxZjQzN2JkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODk1NjgzOGNkNzc2N2VhZDYzMWM5ZTU5MDkzYTA5NWIzMTEwNmZhNzczNGQ3MDQ4ZGUwNjE1YzA2ZWVmYzgxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVjNmE1YTBjZmMzNjE2NGVmZTkzMjZiYWRlOGQyNzgwYTY2OGE5MWQzMGU5NThlOWY3NWYzNmU2ZmUyOGY4NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b36a030e36754320892bb032dbc19f37",
+      "statement": "Any-cell exposure depends on the cover rule, with center coverage restricted to polygons and unknown status when eligible cells exist but all lack finite depth; weighted exposed area or length is cover-rule independent and reports valid and missing measure separately.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L438-L458",
+          "version": "repo-lines-v1:sha256:ef668d8c97f197f4c079d7f13c7177699176beed0a176b0f558f4bc43f7b9829:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MmJiNGQ1ZDkyNzc1ZWRkOGRlZTk0OTdmMDRiZWU3YmRkZjJjZTNmZjk4NTQ2NGQ5OTc2ZDk0MGM3YjQ0NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NmUzZTdiZGMyZWRhYThiMmMyY2JjOWQzYjI5YjJiZTEyMTJmM2RlMTlmNDVmMmYxMGYwZmVhZTE0OTVkYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZDNmMTI5MmEzNjljMDAwYzVlZGY0ZTA4OTA4NDg4NzExODM0NDFlMjRhOWU0Y2FkNTIxNGYyZTFhMDRhYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZGEwYjUzYjhhMzRlYWI5MGM0M2I5OWRlNTc5N2JmNTQ5OGU0NTBlNjVhNTA2OTEyMTU4MmYzY2Q2NGUxY2MifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L579-L614",
+          "version": "repo-lines-v1:sha256:b553e257d21c80240878ceedfc72aac489f8bd0ae94fb457e4b2486a73a4019e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYmU2YWE4Y2I5YWFmZTBjODlkODkxMTlmOGY5MDc4Nzk3ODMwMDU0NmE3ZTA4NGRlZjQ2MzMxNjczYWQyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZGM1MjQzNWJlNmQ5YjEyZDk5YjRkYjcxYmJkMWMyMjg1YmZjZTYzZjVmNDc4ZDA5ZTdmZjNjYTVhMzJmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNGYyZjBhYjhjYWY4OGQ0OTFlMTQ3MmViMzUwZDliNGI3MWRmOGM0MjRiMzY5NWRlYWQwZjE3YTQ2NTZiMjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b97f4b407cf47d99a9b83c9fe2dcdbf",
+      "statement": "Unit shares are ratios of sums over clipped measure; the any-cell numerator counts the whole clipped measure of exposed features, while the weighted numerator uses wet intersections.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L807-L848",
+          "version": "repo-lines-v1:sha256:d0b7041b774c81bac3590dce35043ee9cecb4d51c0224783c6dc538340a14259:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNTU5ZjI5NmE5ZmFkMzIzMTYwZWViMmE3NTUwNDFhNjQ3MDBlM2QzOTFjMDlhYThmODNlYzkxNzhlNDI4YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYTAyOTMwMGQ0YmI3MTAxM2YzZTYyOTQ1MzNkN2IxOTdjMTFmZjJhY2NhZmY0NjE0NTlhNWEyMzMwNTJiYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNjFkOThlZTQzOWJlNTI0OTU5MWUzMDYyMTRjMTAyZjkwZDM5N2E5NmM0NTA3MjNjNzNlYmQzOTcwOGJiYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2cc0684c1b6246929093ed67bad4e9f7",
+      "statement": "Member exposure reuses incidence and requires full-member event order; event deltas compare the same keys, while return-period deltas contrast separately ranked member totals using shared-year draws and notebook CI only at 1 and 2 years.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L43-L52",
+          "version": "repo-lines-v1:sha256:62099e30ae34bf7dca02f962c67927f5d8a7b39491462b4bbc4e469e6d53ea24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNmQ4MDQ2ZTFlNjdkNzk3NjQ5OTdiNDNiMzc2NGMzODNiNzBkODczNTRmOGQ4MzdmMDRjOWUxMTY3OTZjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZjA0ODgxNDY3N2M0NmQyN2IwYTY2NWVjOGIyMzczY2EyNjgwYWFmZjVlYzIxYzU5MWZjNmVjMTYxM2YyYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGExMmViNjJhMjIzZTM3NmFiNTVjMjNhOWE3YzQ0OTFlZjkwMjcxYWI0M2YxZGQwYjA1ZTA0ZGY4YzVjOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2Y2I4OTA1ZjgwMWI1YTk0YWE2Yjg1OGRkNDcxYjM0ZTYyNzgxMWVkMDNkY2RlNjgwMmJhMmUyNDRhMTU2ZjEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L873-L912",
+          "version": "repo-lines-v1:sha256:d16905d599e66e367b60d1fd6c595599a248e3c9364929cdaec827b2dca4ffc5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NGFlYjg0YjgzOGVkZjFlNWM5YTdhNjU0NTIyYzQ1ZDdhMjA1MWMzMDhjOGIxNTI2NmVhYjczMzk0OTA0NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NWE1MTk2NGExNWIxNjczZGRkMWRkYmRmMzI1YWY5MGExNDFjMTM2ZjdlNzNmNDZmMDE4MDQ3NTdiZjQ3ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ODczOGFlODA5ODI5YTI1NTFjNmY2N2JhMDJlMTkyNWQ0NTVkNWQ0MmY1YjYwMTAzOWRkODI0MzY2Y2Y4MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1Yzc3ZmNlNWQ1ODVlZmE1NjRiMWI4MjlhOWE0MzZiZDM2OGU2MWRhZWM4NzVlOGU1NmM3ZmQ3MGNjMjkxZDQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L915-L984",
+          "version": "repo-lines-v1:sha256:c8f3a8f8298ef1d70670a7a7446cc1b0829b0a4e50fb016981bbaa1c97b682d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMGU0MjVlYThiZTEwZDVkMWI0NGY0NGEyNzY4Mzk5ZTY0Mzg0ZmY5YjQxOGJlN2NkMWVkNjNmY2U0NjE0YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhY2IwMDQyZDhhOTFmNzQ4ZTRkMTQ2ZGZmZjBmODFjYTgzN2NjOGUxZWNhYmE2ZDE0NjU3YmQzOGU5MzJiN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MWQxYzE4OWFjODBmMDgwMTk2MTgwZDk3MmQwMGNmZDA5MjU1YzI2ODc5NzAwMTYzNGNlODQxNDJlMjg4OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NDMxZTI1N2VhN2ZjMTA4MmI0N2IyOWRhMDZmYjQxNGI3YzI5ZjJjNTYwOTdmM2U0YjM4NTcwMWVjNTNjNDIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L1127-L1130",
+          "version": "repo-lines-v1:sha256:91c88c9bfa4063ee328c618a48339d9add61018fbce962b38a9e89b209328272:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGMzYzcyOGM3MTMzOTJjMDE0ZjEyYmMxZDEwYThhZmU0ZGYzNzJjNmY3YjQ4YjFiZDdmNWE1MTkzMzdiYWI0NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWQyZGE0ZjQ4Y2QwNTRjZGQ2ZmY2YmM2ODRmMTQ4ODVkYThlYWFmNjE0YTJlM2NlMmZlYmFmZDgzMWNlMTFjMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYxZWZhOTA1YWEzNDNjYzMwNThjNDE3ZjAxNzZjOTg5NmI2YTNjOTdkMDBjNTQzY2RiNzg5YTlkNzYyOWJmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODBiYWJkMWNjYjUwZjk1NjhkZTEwMDliZTk1ZWMzNjA2NmRkMGYwMWViMTI1M2FjMmI2ZDA2NDJhMTkxNDdiNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_54bf2ecb5e534fe3bb57ee2cabaa0de9",
+      "statement": "Notebook 06 requires full readiness with the ordered cohort, full reference and eight named exposure layers; acceptance checks independent member, event, grid and watershed pins plus exposure manifest metadata and saved HTML digests without reopening feature geometry or reanalyzing depth, and rejects uncontracted rich output.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L1216-L1285",
+          "version": "repo-lines-v1:sha256:0dd7e63efed9fbcbde21d35d6b357dc6de11a35262ada1c65e1ab3b0fa935f45:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMDY0NzBhOWMyYjhjMjYwM2JjZTEwY2NmNWQ5OTVmYzBhN2E3NDg5NTY5ZTJjZTczNWNjNDg5ZjZlYjMyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzOGRkMTUxNjVkY2E5ZDkxN2RiNDdiYWZlNWZjNjJkOGNhNDJiZDczMWY1ZGE4ZDZkNDM3MWQzM2I2ZWIwN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYWQzOGIzYWZkMzViYjNiOWE5MGU4OTAxZDU4YTllZjcxODAyNzUxN2IxZTExYjk0YjkyYzExZmNlNWUwNDIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L691-L779",
+          "version": "repo-lines-v1:sha256:cce8cfa01697ccd05e565fefe764bddbcaf06550c4cab9f9585476417f3d51dc:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YzY3YTJmYmUzOWRkZDYwYjJiNzY1YzQ0MDM0YmFkNjE4M2M4ZDM3ZDM1NTYxOTkwMTAzMTljYjQ3NGNlN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MGMwNzU2ODRkYjc5ODQwNjVlOWEzZDdhNjNkMWU2NWM3Y2MzYzVhNjlkNWNiZTJiN2FmNWRmZTU2N2M0MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNzU3NWMzYjc3NzZjZjJmOWMyYmZiY2E0NGYyMTQ4MTNhNzgyN2VhYTljMzg0NTRjNzAzYjY4OWE3NDQzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMjQ5N2MwMTQ0ZTM4ZmM0NTM1NGRiOTQ2MTA2ZmVmNzhhMzYxMDRmNzMzNzk0ZjliN2RjYjFkMjdmNjRjMTMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L1113-L1135",
+          "version": "repo-lines-v1:sha256:4a732ce617a17b3ac4314899ce1ad4196dbfc3aba28c2cf3cb34238400e3136f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3N2E3YzM3MDM5MWM4MjI0NDlhMzI4ZDY5NDI1MDM1ZTI2Yzg0MDQzNDZlMDM4MTE2YWE5ZTFjNDMxMTczNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NjNiZTQwYWYwYTkyNTg5ZTNmMDc0YTU1ZDZkMjkxYWNhZjQ0MDVkYTQxY2M1NTViOTgyNTkxOTMzZmQ1ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZDA4ZTE5OGViNGI5ZDI3ZWViMDIwYmFhN2VjNGExMDI4ZGJiYjZhNzVjZWU0ZjljNTE0YzJhY2U2OGFmOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMjY5ZjIyODAyZjM4ZmEwOTZlZGM5YjI3Y2I1ZTZiNTgxNzg3YmM4OWNlZThjNWExYmI4YmNlNWVkMjg0NTgifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-12T06:04:52.266Z"
+  }
+}
