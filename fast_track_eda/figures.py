@@ -80,6 +80,13 @@ FIGURE_STYLE = {
     "legend.fontsize": TEXT_SIZE,
 }
 
+# The least a panel may measure in pixels, (width, height), at the stored size of its PNG. The kit's O-PANEL clause
+# (scripts/deck/kit/clauses.yaml, ``panel_floor_px``) holds the same pair for the 1280x720 slide; the toolkit cannot
+# import the kit, so the estate's tests/test_panel_floor_agreement.py fails when the two differ. A figure is embedded
+# at no more than its stored size, so the stored pixels bound the displayed ones from above.
+PANEL_FLOOR_PX = (150, 150)
+PNG_MARGIN_IN = 0.04  # the margin ``figure_png`` leaves around the content
+
 Rendering = Literal["binned", "continuous"]
 
 
@@ -1634,20 +1641,66 @@ def seat_axis_labels(figure: Figure) -> None:
     figure.set_layout_engine("none")
 
 
+def panel_axes(figure: Figure) -> list[Axes]:
+    """The panels of the figure: its visible axes seated in a gridspec, colourbars excluded."""
+    return [
+        ax
+        for ax in figure.axes
+        if ax.get_visible() and not hasattr(ax, "_colorbar") and ax.get_subplotspec() is not None
+    ]
+
+
+def panel_fractions(figure: Figure, png_size: tuple[int, int]) -> list[list[float]]:
+    """Each panel's box ``[x0, y0, x1, y1]`` as fractions of the PNG ``figure_png`` made, from its top left corner.
+
+    ``png_size`` is that PNG's (width, height) in pixels. The PNG is the figure cropped to its content with the margin
+    ``figure_png`` leaves, so the crop is found again here from the drawn figure, and the layout must already be
+    seated (``figure_png`` seats it).
+    """
+    renderer = FigureCanvasAgg(figure).get_renderer()
+    figure.draw_without_rendering()
+    crop = figure.get_tightbbox(renderer).padded(PNG_MARGIN_IN)  # inches, as savefig computes it
+    dpi = FIGURE_STYLE["savefig.dpi"]
+    width, height = png_size
+    boxes = []
+    for ax in panel_axes(figure):
+        box = ax.get_window_extent(renderer).transformed(figure.dpi_scale_trans.inverted())
+        boxes.append(
+            [
+                (box.x0 - crop.x0) * dpi / width,
+                (crop.y1 - box.y1) * dpi / height,
+                (box.x1 - crop.x0) * dpi / width,
+                (crop.y1 - box.y0) * dpi / height,
+            ]
+        )
+    return boxes
+
+
 def figure_png(figure: Figure) -> bytes:
     """The PNG a notebook cell shows for the figure: names seated, cropped to the content with a 0.04 inch margin."""
     from io import BytesIO
 
     seat_axis_labels(figure)
     with BytesIO() as png:
-        figure.savefig(png, format="png", dpi=FIGURE_STYLE["savefig.dpi"], bbox_inches="tight", pad_inches=0.04)
+        figure.savefig(png, format="png", dpi=FIGURE_STYLE["savefig.dpi"], bbox_inches="tight", pad_inches=PNG_MARGIN_IN)
         return png.getvalue()
 
 
 def display_figure(figure: Figure) -> None:
-    """Emit one PNG and nothing else in a notebook cell: a figure is an image (DR-48)."""
+    """Emit one PNG and nothing else in a notebook cell: a figure is an image (DR-48).
+
+    The output's metadata carries the panel boxes, ``image/png: {panels: [[x0, y0, x1, y1], ...]}``, as fractions of
+    the PNG from its top left corner, so a deck's render stage can check each panel against the panel floor.
+    """
     from base64 import b64encode
+    from struct import unpack
 
     from IPython.display import display
 
-    display({"image/png": b64encode(figure_png(figure)).decode("ascii")}, raw=True)
+    png = figure_png(figure)
+    size = unpack(">II", png[16:24])
+    display(
+        {"image/png": b64encode(png).decode("ascii")},
+        raw=True,
+        metadata={"image/png": {"panels": panel_fractions(figure, size)}},
+    )

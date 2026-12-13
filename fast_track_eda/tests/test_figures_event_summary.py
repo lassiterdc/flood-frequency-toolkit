@@ -423,3 +423,20 @@ def test_the_word_surge_is_refused_as_a_forcing_name_or_inside_other_text(text):
     assert fes.surge_outside_class_label(text)
     with pytest.raises(ValueError, match="surge|storm"):
         fes.check_drawn_text([*_good_scatter_texts(), text], EVENT_SCATTER_KIND)
+
+
+@pytest.mark.parametrize("layout", fes.EVENT_VOLUME_LAYOUTS)
+def test_display_event_figure_carries_one_panel_box_per_panel_as_metadata(layout):
+    from unittest.mock import patch
+
+    from fast_track_eda.figures import panel_axes
+
+    figure = fes.volume_timeseries_figure(_panels(np.random.default_rng(3)), layout)
+    shown = []
+    with patch("IPython.display.display", lambda data, raw=False, metadata=None: shown.append((data, metadata))):
+        fes.display_event_figure(figure)
+    ((data, metadata),) = shown
+    boxes = metadata["image/png"]["panels"]
+    assert len(boxes) == len(panel_axes(figure)) == len(EVENTS)
+    assert all(0 <= v <= 1 for box in boxes for v in box) and all(b[0] < b[2] and b[1] < b[3] for b in boxes)
+    assert list(data) == ["image/png"]

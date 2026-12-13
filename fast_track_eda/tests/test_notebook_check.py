@@ -210,7 +210,8 @@ def all_events_png(kind, *, texts=None, grid=None, size=(504, 591)):
     from fast_track_eda.figures_event_summary import DRAWN_TEXT_KEY, LAYOUT_KEY
 
     info = PngInfo()
-    info.add_text(DRAWN_TEXT_KEY, json.dumps(list(ALL_EVENTS_TEXTS) if texts is None else texts))
+    driver = kind.removeprefix("attribution-all-events-").capitalize()
+    info.add_text(DRAWN_TEXT_KEY, json.dumps([*ALL_EVENTS_TEXTS, driver] if texts is None else texts))
     info.add_text(LAYOUT_KEY, grid or ALL_EVENTS_GRIDS[kind])
     with io.BytesIO() as out:
         Image.new("RGB", size).save(out, format="PNG", pnginfo=info)
@@ -326,8 +327,8 @@ def test_the_raw_event_id_check_reads_no_provenance_json_and_counts_cells():
         check_no_raw_event_ids(cells)
 
 
-@pytest.mark.parametrize("kind", ["attribution-all-events-fraction", "attribution-all-events-fraction-wide"])
-def test_attribution_check_requires_both_all_events_layouts(tmp_path, kind):
+@pytest.mark.parametrize("kind", list(ALL_EVENTS_GRIDS))
+def test_attribution_check_requires_each_driver_all_events_figure(tmp_path, kind):
     notebook = _attribution_notebook(tmp_path)
     cell_id = figure_cell_id(kind, ())
     assert cell_id in {cell["id"] for cell in notebook["cells"]}
@@ -335,25 +336,24 @@ def test_attribution_check_requires_both_all_events_layouts(tmp_path, kind):
         _check_attribution(tmp_path, _without(notebook, {cell_id}))
 
 
-@pytest.mark.parametrize("problem", ["swap", "move-rows", "move-columns", "duplicate", "two-images"])
+@pytest.mark.parametrize("problem", ["swap", "move-first", "move-last", "duplicate", "two-images"])
 def test_attribution_check_refuses_displaced_or_damaged_all_events_figures(tmp_path, problem):
     notebook = _attribution_notebook(tmp_path)
     cells = notebook["cells"]
-    rows_id = figure_cell_id("attribution-all-events-fraction", ())
-    columns_id = figure_cell_id("attribution-all-events-fraction-wide", ())
-    rows_at = next(i for i, cell in enumerate(cells) if cell["id"] == rows_id)
-    columns_at = next(i for i, cell in enumerate(cells) if cell["id"] == columns_id)
+    first_id, *_, last_id = (figure_cell_id(kind, ()) for kind in ALL_EVENTS_GRIDS)
+    first_at = next(i for i, cell in enumerate(cells) if cell["id"] == first_id)
+    last_at = next(i for i, cell in enumerate(cells) if cell["id"] == last_id)
     if problem == "swap":
-        cells[rows_at], cells[columns_at] = cells[columns_at], cells[rows_at]
-        message = "first two required figure products in order"
-    elif problem in ("move-rows", "move-columns"):
-        cells.append(cells.pop(rows_at if problem == "move-rows" else columns_at))
-        message = "first two required figure products in order"
+        cells[first_at], cells[last_at] = cells[last_at], cells[first_at]
+        message = "first 3 required figure products in order"
+    elif problem in ("move-first", "move-last"):
+        cells.append(cells.pop(first_at if problem == "move-first" else last_at))
+        message = "first 3 required figure products in order"
     elif problem == "duplicate":
-        cells.append(cells[columns_at].copy())
+        cells.append(cells[last_at].copy())
         message = "invalid or duplicate cell ID"
     else:
-        cells[rows_at]["outputs"].append(cells[rows_at]["outputs"][0])
+        cells[first_at]["outputs"].append(cells[first_at]["outputs"][0])
         message = "exactly one executed image"
     with pytest.raises(ValueError, match=message):
         _check_attribution(tmp_path, notebook)
@@ -361,13 +361,14 @@ def test_attribution_check_refuses_displaced_or_damaged_all_events_figures(tmp_p
 
 @pytest.mark.parametrize("kind", list(ALL_EVENTS_GRIDS))
 @pytest.mark.parametrize("problem", [
-    "no-depth-heading", "no-depth-bar", "no-fraction-bar", "no-zero-swatch", "compound-depth", "old-grid", "too-wide", "too-tall", "no-record",
+    "no-depth-heading", "no-depth-bar", "no-fraction-bar", "no-zero-swatch", "no-driver", "compound-depth", "old-grid", "too-wide", "too-tall", "no-record",
 ])
 def test_attribution_check_refuses_an_all_events_figure_without_the_combined_depth_maps_and_bar(tmp_path, kind, problem):
     notebook = _attribution_notebook(tmp_path)
     cell = next(c for c in notebook["cells"] if c["id"] == figure_cell_id(kind, ()))
     _check_attribution(tmp_path, notebook)
-    texts, grid, size = list(ALL_EVENTS_TEXTS), ALL_EVENTS_GRIDS[kind], (504, 591)
+    driver = kind.removeprefix("attribution-all-events-").capitalize()
+    texts, grid, size = [*ALL_EVENTS_TEXTS, driver], ALL_EVENTS_GRIDS[kind], (504, 591)
     if problem == "no-depth-heading":
         texts.remove("Combined depth")
     elif problem == "no-depth-bar":
@@ -376,10 +377,12 @@ def test_attribution_check_refuses_an_all_events_figure_without_the_combined_dep
         texts.remove("Fraction of combined depth (unitless)")
     elif problem == "no-zero-swatch":
         texts.remove("0% attribution")
+    elif problem == "no-driver":
+        texts.remove(driver)
     elif problem == "compound-depth":
         texts[0] = "Compound depth"
     elif problem == "old-grid":
-        grid = "6x3" if kind == "attribution-all-events-fraction" else "3x6"  # the figure before the depth maps
+        grid = "6x4"  # the layout that drew all three drivers in one figure
     elif problem == "too-wide":
         size = (1101, 600)
     elif problem == "too-tall":
@@ -403,13 +406,13 @@ def test_attribution_check_refuses_an_all_events_figure_without_the_combined_dep
 def test_attribution_check_ignores_exploration_and_existing_product_order(tmp_path):
     notebook = _attribution_notebook(tmp_path)
     cells = notebook["cells"]
-    rows_id = figure_cell_id("attribution-all-events-fraction", ())
+    rows_id = figure_cell_id("attribution-all-events-pluvial", ())
     rows_at = next(i for i, cell in enumerate(cells) if cell["id"] == rows_id)
     # Exploration before and between the new figure products must not affect required figure order.
     cells.insert(rows_at, _cell("explore-first", _output(**{"image/png": "cG5n"})))
     cells.insert(rows_at + 2, _cell("explore-second", _output(**{"image/png": "cG5n"})))
     # Existing products still have no ordering requirement.
-    cells[rows_at + 4], cells[rows_at + 5] = cells[rows_at + 5], cells[rows_at + 4]
+    cells[rows_at + 5], cells[rows_at + 6] = cells[rows_at + 6], cells[rows_at + 5]
     _check_attribution(tmp_path, notebook)
 
 

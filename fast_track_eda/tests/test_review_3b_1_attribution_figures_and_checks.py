@@ -188,7 +188,7 @@ def test_the_network_point_map_refuses_fractions_that_do_not_cover_the_elements(
 def test_display_emits_the_image_alone_for_a_ten_year_point_map(result):  # noqa: F811
     fig = DEPTH_BUILDERS["point"](result, (PROJECT, FAMILIES[0]), 10, GRID)
     shown = []
-    with patch("IPython.display.display", lambda data, raw=False: shown.append(data)):
+    with patch("IPython.display.display", lambda data, raw=False, metadata=None: shown.append(data)):
         display_figure(fig)
     assert [list(item) for item in shown] == [["image/png"]]
 

@@ -46,18 +46,21 @@ from shapely.geometry import box
 import fast_track_eda
 from fast_track_eda import figures, loose_coupling, runtime
 from fast_track_eda import figures_attribution as fa
+from fast_track_eda import figures_attribution_exposure as fae
 from fast_track_eda import figures_event_summary as fes
 from fast_track_eda import figures_exposure as fx
 from fast_track_eda import figures_resolution as fr
 from fast_track_eda import network_figures as nf
 from fast_track_eda.attribution import NetworkAttribution
-from fast_track_eda.figures import MapScale, seat_axis_labels
+from fast_track_eda.figures import PANEL_FLOOR_PX, PNG_MARGIN_IN, MapScale, panel_axes, seat_axis_labels
 from fast_track_eda.hazard import ProjectGrid
 from fast_track_eda.resolution import HEAD, PROXY, MetricValues, RankAgreement, compare_elements
 
 from . import test_figures as tf
 from . import test_figures_attribution as ta
 from . import test_figures_event_summary as tes
+from . import test_attribution_exposure as tae
+from . import test_exposure_return_period as trp
 from . import test_figures_exposure as te
 from . import test_figures_resolution as tr
 from . import test_figures_scale_bar as tsb
@@ -81,7 +84,6 @@ TOLERANCE_PX = 0.2  # a floor is met to within the pixel rounding of a 100 dpi r
 INK_LEVEL = 32  # a pixel counts as ink when any channel (alpha included) differs from the background by this much
 INK_WINDOW_PX = 24  # how far from a legend frame the ink is read
 INK_SLACK_PX = 6  # how far beyond a text's or legend's box its ink is looked for (the PNG's crop rounds to a pixel)
-PNG_MARGIN_IN = 0.04  # the margin ``figure_png`` leaves around the content
 INK_TOLERANCE_PX = 0.5  # a clearance read off rasterized ink is met to within a half pixel
 
 
@@ -391,6 +393,16 @@ def _equal_panels(figure: Figure, renderer) -> list[tuple[str, set]]:
     return found
 
 
+def _panel_floors(figure: Figure, renderer) -> list[tuple[int, float, float]]:
+    """Per panel of the figure, its index and its (width, height) in pixels of the stored PNG."""
+    scale = figures.FIGURE_STYLE["savefig.dpi"] / figure.dpi
+    sizes = []
+    for index, ax in enumerate(panel_axes(figure)):
+        box_ = ax.get_window_extent(renderer)
+        sizes.append((index, box_.width * scale, box_.height * scale))
+    return sizes
+
+
 MEASURED: Counter = Counter()  # what the audit read, over the session: a check that reads nothing proves nothing
 
 
@@ -416,6 +428,16 @@ def audit(figure: Figure) -> list[Violation]:
                     found.append(Violation("label-collision", f"{count} x {kind}"))
     for what, sizes in _equal_panels(figure, renderer):
         found.append(Violation("equal-panels", f"{what} differ: {sorted(sizes)}"))
+    floor_width, floor_height = PANEL_FLOOR_PX
+    for index, width, height in (panels := _panel_floors(figure, renderer)):
+        if width < floor_width - TOLERANCE_PX or height < floor_height - TOLERANCE_PX:
+            found.append(
+                Violation(
+                    "panel-floor",
+                    f"panel {index} is {width:.0f} x {height:.0f} px (floor {floor_width} x {floor_height})",
+                )
+            )
+    MEASURED["panels"] += len(panels)
     for text in _drawn_texts(figure):
         MEASURED["texts"] += 1
         if text.get_fontsize() < MIN_TEXT_PT:
@@ -593,6 +615,23 @@ def _units():
     )
 
 
+def _driver_shares():
+    return pd.DataFrame(
+        {"exposed_area_m2": [4.0, 2.0], "pluvial": [0.2, 0.6], "coastal": [0.3, 0.3], "compound": [0.5, 0.1]},
+        index=["a", "b"],
+    )
+
+
+def _flood_area():
+    rows = [
+        {"feature_id": u, "target": t, "depth_lower_m": lo, "depth_upper_m": hi, "area_m2": 4.0 * (i + 1) * t}
+        for i, u in enumerate(("a", "b"))
+        for t in trp.TARGETS
+        for lo, hi in zip(trp.EDGES_3, (*trp.EDGES_3[1:], np.inf), strict=True)
+    ]
+    return pd.DataFrame(rows)
+
+
 def _scatter():
     precip, level, volumes = tes._scatter_inputs()
     return fes.event_scatter_figure(precip, level, volumes)
@@ -613,6 +652,21 @@ _CURVES = {
 
 def _a_kw():
     return {"label": "x", "outline": ta.OUTLINE, "study_area": ta.STUDY}
+
+
+# The study area is about square, but the sibling tests' toy grids are 1:2 or 2:1, which under equal-aspect axes puts
+# a panel of several columns or rows below the panel floor by the data's shape alone. The figures the floor binds are
+# registered on a square grid (a cell 10 wide and 20 tall in a 2 x 4 grid), the shape of the real one.
+_SQUARE_Y = np.array([20.0, 0.0])
+_SQUARE_OUTLINE = box(-5, -10, 35, 30)
+
+
+def _square(grid: ProjectGrid) -> ProjectGrid:
+    return replace(grid, y=_SQUARE_Y)
+
+
+def _square_hazard(hazard):
+    return replace(hazard, projects={name: _square(grid) for name, grid in hazard.projects.items()})
 
 
 _FRACTION = np.full((2, 4), 0.5)
@@ -695,7 +749,8 @@ _add(
 _add(
     figures.contrast_pair_figure, "continuous",
     lambda w: figures.contrast_pair_figure(
-        w.hazard, [tf.PAIR, tf.PAIR], (1, 2, 5, 10), rendering="continuous", **tf.KW
+        _square_hazard(w.hazard), [tf.PAIR, tf.PAIR], (1, 2, 5, 10), rendering="continuous",
+        threshold=0.01, outline=_SQUARE_OUTLINE, study_area=tf.STUDY,
     ),
 )  # fmt: skip
 _add(
@@ -707,7 +762,8 @@ _add(
 _add(
     figures.flooded_in_one_only_pair_map, "two rows",
     lambda w: figures.flooded_in_one_only_pair_map(
-        w.hazard, [tf.PAIR, tf.PAIR], 10, thresholds=(0.01, 0.1), outline=tf.OUTLINE, study_area=tf.STUDY
+        _square_hazard(w.hazard), [tf.PAIR, tf.PAIR], 10, thresholds=(0.01, 0.1),
+        outline=_SQUARE_OUTLINE, study_area=tf.STUDY,
     ),
 )  # fmt: skip
 _add(
@@ -780,7 +836,10 @@ _add(
 )  # fmt: skip
 _add(
     fa.negative_count_map, "four cutoffs",
-    lambda w: fa.negative_count_map(ta.GRID, [np.ones((2, 4))] * 4, (0, 0.001, 0.01, 0.03), ta.DOMAIN, **_a_kw()),
+    lambda w: fa.negative_count_map(
+        _square(ta.GRID), [np.ones((2, 4))] * 4, (0, 0.001, 0.01, 0.03), ta.DOMAIN,
+        label="x", outline=_SQUARE_OUTLINE, study_area=ta.STUDY,
+    ),
 )  # fmt: skip
 _add(
     fa.negative_deficit_histogram, "default",
@@ -797,8 +856,8 @@ _add(
         threshold=ta.THRESHOLD, rendering="binned", **_a_kw(),
     ),
 )  # fmt: skip
-_add(fa.all_events_fraction_map, "columns", lambda w: tsb._all_events("columns"))
-_add(fa.all_events_fraction_map, "rows", lambda w: tsb._all_events("rows"))
+for _driver in fa.DRIVERS:
+    _add(fa.all_events_fraction_map, f"driver:{_driver}", lambda w, _driver=_driver: tsb._all_events(_driver))
 _add(
     fa.event_class_map, "dominance",
     lambda w: fa.event_class_map(
@@ -883,6 +942,56 @@ _add(
     lambda w: fx.unit_exposure_map(
         te.GRID, _units(), te._aggregate(), 1.0, layer="Footprints", member="Full", measure="area", threshold=0.01,
         cover="f_min=0", outline=te.OUTLINE, unit_column="id",
+    ),
+)  # fmt: skip
+_add(
+    fx.depth_class_map, "five edges",
+    lambda w: fx.depth_class_map(
+        te.GRID, replace(te._spatial(), reference_class=np.array([[[0, 5, -1], [3, 1, -1]]]),
+                         member_class=np.array([[[1, 4, -1], [2, 1, 0]]])),
+        2.0, outline=te.OUTLINE, study_area=te.STUDY, depth_edges=trp.EDGES_5,
+    ),
+)  # fmt: skip
+_add(
+    fx.feature_class_change_map, "three representations, five edges",
+    lambda w: fx.feature_class_change_map(
+        te.GRID, trp._feature_world(trp.EDGES_5)[0], trp._feature_world(trp.EDGES_5)[1], "tritonswmm", trp.TARGETS,
+        trp.EDGES_5, 1, layer="Roads", outline=te.OUTLINE,
+    ),
+)  # fmt: skip
+_add(
+    fx.feature_first_target_map, "one representation",
+    lambda w: fx.feature_first_target_map(
+        te.GRID, trp._feature_world(trp.EDGES_3)[0], trp._feature_world(trp.EDGES_3)[1]["swmm"], trp.TARGETS,
+        trp.EDGES_3, 0, member="swmm", layer="Roads", outline=te.OUTLINE,
+    ),
+)  # fmt: skip
+_add(
+    fx.unit_flood_area_map, "four targets",
+    lambda w: fx.unit_flood_area_map(
+        te.GRID, _units(), _flood_area(), trp.TARGETS, trp.EDGES_3, 2,
+        layer="Census blocks", member="TRITON-SWMM", unit_column="id", outline=te.OUTLINE,
+    ),
+)  # fmt: skip
+_add(
+    fae.unit_driver_share_map, "three drivers",
+    lambda w: fae.unit_driver_share_map(
+        te.GRID, _units(), _driver_shares(), 2.0, layer="Census blocks", member="TRITON-SWMM", unit_column="id",
+        outline=te.OUTLINE,
+    ),
+)  # fmt: skip
+_add(
+    fae.feature_dominant_driver_map, "four classes and unexposed",
+    lambda w: fae.feature_dominant_driver_map(
+        te.GRID, tae._layer(), tae._result([0, 1, 2, tae.ae.NOT_EXPOSED]), 2.0, layer="Roads", member="TRITON-SWMM",
+        outline=te.OUTLINE,
+    ),
+)  # fmt: skip
+_add(
+    fae.dominant_driver_totals_figure, "two layers",
+    lambda w: fae.dominant_driver_totals_figure(
+        {"Roads": tae._result([0, 1, 2, 3]).totals, "Buildings": tae._result([0, 0, 1, 2]).totals}, 2.0,
+        member="TRITON-SWMM", unit="m",
     ),
 )  # fmt: skip
 _add(
@@ -1142,7 +1251,7 @@ def _built(name: str, world) -> list[tuple[str, Figure]]:
 # Modules that build a Figure and are audited through REGISTRY. A module that makes a Figure and is on neither list fails
 # ``test_every_module_that_makes_a_figure_is_accounted_for``.
 MODULES = (
-    "figures", "figures_attribution", "figures_exposure", "figures_resolution", "figures_event_summary",
+    "figures", "figures_attribution", "figures_attribution_exposure", "figures_exposure", "figures_resolution", "figures_event_summary",
     "network_figures", "loose_coupling", "runtime",
 )  # fmt: skip
 # timelapse draws private frame strips (a head, a graph, a legend, a foot) that are composited into one image; its
@@ -1330,6 +1439,27 @@ def test_panels_of_unequal_size_in_equal_cells_are_an_equal_panels_violation():
     assert "equal-panels" not in _checks(even)
 
 
+def test_a_panel_below_the_floor_is_a_panel_floor_violation_and_one_at_the_floor_is_not():
+    width, height = PANEL_FLOOR_PX
+
+    def measured(w, h):
+        figure = Figure(figsize=(6, 4), dpi=100, layout="none")
+        ax = figure.add_subplot(1, 1, 1)
+        ax.set_position((0.2, 0.2, w / 600, h / 400))
+        return [v for v in audit(figure) if v.check == "panel-floor"]
+
+    assert measured(width, height) == []
+    assert measured(width - 1, height) and measured(width, height - 1)
+
+
+def test_a_colorbar_is_no_panel_and_so_is_not_held_to_the_floor():
+    figure = Figure(figsize=(6, 4), dpi=100, layout="constrained")
+    ax = figure.add_subplot(1, 1, 1)
+    image = ax.imshow(np.arange(4).reshape(2, 2))
+    figure.colorbar(image, ax=ax, shrink=0.2, aspect=40)
+    assert not any(v.check == "panel-floor" for v in audit(figure))
+
+
 def test_a_text_below_the_house_size_is_a_text_size_violation():
     figure, ax = _panel()
     ax.text(0.5, 0.5, "tiny", transform=ax.transAxes, fontsize=7)
@@ -1364,6 +1494,7 @@ def test_the_audit_read_every_kind_of_thing_it_promises_to_measure():
         pytest.skip("the registry was not drawn in this session")
     floors = {
         "headings": 40, "legends": 25, "scale bars": 20, "labels": 100, "texts": 1000, "panels with leaders": 4,
+        "panels": 100,
     }  # fmt: skip
     short = {kind: MEASURED[kind] for kind, least in floors.items() if MEASURED[kind] < least}
     assert not short, short

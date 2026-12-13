@@ -15,6 +15,7 @@ from fast_track_eda.network import (
     DEFAULT_THRESHOLDS,
 )
 from fast_track_eda.products import (
+    DRIVERS,
     EXCHANGE_STATISTICS,
     KINDS,
     LOOSE_KINDS,
@@ -146,8 +147,7 @@ def test_attribution_products_count_table_t5_for_the_observed_families():
     network_keys = 2 * 2  # max_flow and hours_flooded in tritonswmm and swmm_only
     expected = {
         # Group 1 (DR-54, DR-57): the six named events, per family.
-        "attribution-all-events-fraction": 1,
-        "attribution-all-events-fraction-wide": 1,
+        **{f"attribution-all-events-{driver}": 1 for driver in DRIVERS},
         "attribution-event-fraction": families * events * 2,
         "attribution-event-counterfactual": families * events * 2,
         "attribution-event-depth-difference": families * events * 2,
@@ -200,7 +200,7 @@ def test_attribution_products_count_table_t5_for_the_observed_families():
     assert not any("triton_loose" in entry.key for entry in entries)  # only the combined ensemble holds it
     # DR-53's order: the event-based group, the single-event group, then the multi-event group.
     order = [entry.kind for entry in entries]
-    assert order[:2] == ["attribution-all-events-fraction", "attribution-all-events-fraction-wide"]
+    assert order[:3] == [f"attribution-all-events-{driver}" for driver in DRIVERS]
     assert (
         order.index("attribution-event-fraction") < order.index("attribution-point") < order.index("attribution-median")
     )
@@ -220,7 +220,7 @@ def test_attribution_products_carry_no_caption_and_have_no_ten_year_ci_figure():
     # One fraction panel of each rendering per family, with no target of its own (T56).
     panels = [entry for entry in entries if entry.kind.startswith("attribution-fraction-panel")]
     assert [entry.key for entry in panels] == [(PROJECT, family) for family in ("tritonswmm", "triton_only")] * 2
-    for kind in ("attribution-all-events-fraction", "attribution-all-events-fraction-wide"):
+    for kind in (f"attribution-all-events-{driver}" for driver in DRIVERS):
         assert [entry for entry in entries if entry.kind == kind] == [ProductEntry(figure_cell_id(kind, ()), kind, ())]
 
 

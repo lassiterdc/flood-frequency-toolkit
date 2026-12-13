@@ -17,7 +17,7 @@ from shapely.geometry import box
 
 from fast_track_eda import figures, figures_attribution, figures_exposure, figures_resolution, network_figures
 from fast_track_eda.figures import TEXT_SIZE, binned_hazard_map, scale_bar_length
-from fast_track_eda.figures_attribution import all_events_fraction_map
+from fast_track_eda.figures_attribution import DRIVERS, all_events_fraction_map
 from fast_track_eda.hazard import ProjectGrid
 
 from .test_figures import KW, LEFT, result  # noqa: F401  (the fixture)
@@ -25,7 +25,7 @@ from .test_figures import KW, LEFT, result  # noqa: F401  (the fixture)
 FLOOR_PX = 2
 
 
-def _all_events(layout):
+def _all_events(driver):
     grid = ProjectGrid(
         np.array(["event"]), (2001, 2002, 2003), np.arange(5) * 482.125, np.arange(5) * 469.875, "EPSG:32147", "d"
     )
@@ -37,13 +37,12 @@ def _all_events(layout):
     return all_events_fraction_map(
         grid, fractions, domain, combined_peak_depths=depths,
         event_labels=("Isabel", "Nov 2009 nor'easter", "Irene", "Hermine", "Matthew", "Dorian"),
-        threshold=0.01, outline=box(0, 0, 2410, 2350), study_area=study, layout=layout,
+        threshold=0.01, outline=box(0, 0, 2410, 2350), study_area=study, driver=driver,
     )  # fmt: skip
 
 
 BUILDERS = {
-    "all-events-tall": lambda result: _all_events("rows"),
-    "all-events-wide": lambda result: _all_events("columns"),
+    **{f"all-events-{driver}": (lambda result, driver=driver: _all_events(driver)) for driver in DRIVERS},
     "hazard-map": lambda result: binned_hazard_map(result, LEFT, 10, **KW),
 }
 
@@ -96,7 +95,7 @@ def test_mutation_a_bar_drawn_back_inside_the_panel_is_caught(name, result, monk
 HEADING_CLEAR_PX = 8
 
 
-@pytest.mark.parametrize("name", ["all-events-tall", "all-events-wide"])
+@pytest.mark.parametrize("name", [f"all-events-{driver}" for driver in DRIVERS])
 def test_no_two_texts_of_the_all_events_figure_are_closer_than_8_px(name, result):  # noqa: F811
     """Column headings, row headings, colourbar labels and the Easting name keep 8 px between them."""
     figure = BUILDERS[name](result)

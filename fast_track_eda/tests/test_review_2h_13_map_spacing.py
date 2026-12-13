@@ -14,7 +14,7 @@ from fast_track_eda.figures import seat_axis_labels
 from fast_track_eda.figures_exposure import depth_class_map, distance_band_map, unit_exposure_map
 
 from .test_figures_exposure import GRID, OUTLINE, STUDY, _aggregate, _spatial
-from .test_figures_scale_bar import FIGURES, _all_events, result  # noqa: F401  (the fixture)
+from .test_figures_scale_bar import FIGURES, result  # noqa: F401  (the fixture)
 
 LABEL_TO_EASTING_PX = 8.0
 DESCENDER_PX = 3.0
@@ -43,7 +43,7 @@ NOTEBOOK_06 = {
         cover="f_min=0", outline=OUTLINE, unit_column="id",
     ),
 }  # fmt: skip
-ALL = {**NOTEBOOK_06, **FIGURES, "all-events-wide": lambda r: _all_events("columns")}
+ALL = {**NOTEBOOK_06, **FIGURES}
 
 
 def _drawn(figure):

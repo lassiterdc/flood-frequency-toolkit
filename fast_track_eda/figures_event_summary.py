@@ -28,6 +28,7 @@ from re import IGNORECASE, search, sub
 
 import matplotlib as mpl
 import numpy as np
+from matplotlib import patheffects
 from matplotlib.backends.backend_agg import FigureCanvasAgg
 from matplotlib.colors import Normalize
 from matplotlib.figure import Figure
@@ -41,10 +42,12 @@ from .figures import (
     LEGEND_GAP_PT,
     MODEL_LABELS,
     figure_png,
+    panel_fractions,
     panel_heading,
     plain_label,
     shared_colorbar,
 )
+from .figures_attribution import COMPOUND_COLOR
 from .loose_coupling import MODELS, read_surface_volumes
 from .products import ATTRIBUTION_EVENT_LABELS, EVENT_VOLUME_LAYOUTS
 from .raw_tree import read_receipt
@@ -78,7 +81,8 @@ LINE_LABELS = {
     "combined": "Combined",
     "compound": "Compound interaction (signed)",  # the only drawn string that names compound
 }
-LINE_COLORS = {"pluvial": "#2c7fb8", "coastal": "#d95f0e", "combined": "#252525", "compound": "#b2182b"}
+COMPOUND_CASING_PT = 1.6  # the black casing the compound line is drawn in, beyond its own width
+LINE_COLORS = {"pluvial": "#2c7fb8", "coastal": "#d95f0e", "combined": "#252525", "compound": COMPOUND_COLOR}
 LINE_STYLES = {"pluvial": "-", "coastal": "-", "combined": "-", "compound": "--"}
 LINE_WIDTHS = {"pluvial": 2.0, "coastal": 2.0, "combined": 2.6, "compound": 2.2}
 VOLUME_FIGSIZE = {"2x3": (13.0, 6.8), "3x2": (9.5, 10.2)}  # inches at 100 dpi
@@ -169,12 +173,22 @@ def event_figure_png(fig: Figure) -> bytes:
 
 
 def display_event_figure(fig: Figure) -> None:
-    """Emit one PNG and nothing else in a notebook cell: a figure is an image (DR-48)."""
+    """Emit one PNG and nothing else in a notebook cell: a figure is an image (DR-48).
+
+    As ``figures.display_figure`` does, the output's metadata carries the panel boxes, ``image/png: {panels: ...}``,
+    for the deck's panel-floor check (DR-6).
+    """
     from base64 import b64encode
+    from struct import unpack
 
     from IPython.display import display
 
-    display({"image/png": b64encode(event_figure_png(fig)).decode("ascii")}, raw=True)
+    png = event_figure_png(fig)  # seats the layout the boxes are read from
+    display(
+        {"image/png": b64encode(png).decode("ascii")},
+        raw=True,
+        metadata={"image/png": {"panels": panel_fractions(fig, unpack(">II", png[16:24]))}},
+    )
 
 
 # --- A. total surface flood volume per event --------------------------------------------------------
@@ -232,7 +246,7 @@ def volume_timeseries_figure(
             hours = np.asarray(elapsed, dtype=np.float64) / 3600.0
             ax.axhline(0.0, color="#969696", linewidth=0.8, zorder=0)
             for name in VOLUME_LINES:
-                ax.plot(
+                (line,) = ax.plot(
                     hours,
                     lines[name],
                     color=LINE_COLORS[name],
@@ -240,6 +254,10 @@ def volume_timeseries_figure(
                     linewidth=LINE_WIDTHS[name],
                     label=LINE_LABELS[name],
                 )
+                if name == "compound":  # the yellow of the class colour needs a casing to read on white
+                    line.set_path_effects(
+                        [patheffects.withStroke(linewidth=LINE_WIDTHS[name] + COMPOUND_CASING_PT, foreground="black")]
+                    )
             ax.set_xlim(hours.min(), hours.max())
             ax.xaxis.set_major_locator(MaxNLocator(nbins=5))
             ax.yaxis.set_major_locator(MaxNLocator(nbins=5))

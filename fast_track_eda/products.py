@@ -75,6 +75,7 @@ MAP_KINDS = ("any_map", "share_map", "driver_map")
 # (threshold four classes, threshold three classes, dominance) and the targets of every multi-event method (G57 Q3).
 POPULATIONS = ("ci", "abs-band", "rel-band")
 EVENT_RULES = ("threshold-four", "threshold-three", "dominance")
+DRIVERS = ("pluvial", "coastal", "compound")  # the drivers of a cell's attribution, in the order of the fractions
 MULTI_EVENT_TARGETS = (1.0, 2.0, 5.0)
 # DR-57: the columns of the per-event-type counts of negative cell-events: only the pluvial-only run deeper than the
 # combined run, only the coastal-only run deeper, both deeper, and the flooded cell-events they are shares of.
@@ -420,8 +421,7 @@ KINDS = frozenset(
         *(f"attribution-t-{map_kind}" for map_kind in ("eligible", *MAP_KINDS)),
         *(f"attribution-t-exceedance-{name}" for name in EXCEEDANCE_CLASSES),
         *_EVENT_KINDS,
-        "attribution-all-events-fraction",
-        "attribution-all-events-fraction-wide",
+        *(f"attribution-all-events-{driver}" for driver in DRIVERS),
         *(f"attribution-event-class-{rule}" for rule in EVENT_RULES),
         *(f"attribution-population-fraction-{population}" for population in POPULATIONS),
         *(f"attribution-population-class-{rule}-{population}" for rule in EVENT_RULES for population in POPULATIONS),
@@ -698,8 +698,8 @@ def attribution_notebook_products(manifests: Sequence[dict], parameters: Mapping
     families = [(project, family) for family in _common(*(_depth_families(manifest) for manifest in manifests))]
     collector = _Collector()
     # DR-53 group 1: event-based attribution and classification on the six named events (DR-54, DR-57).
-    collector.add("attribution-all-events-fraction", ())
-    collector.add("attribution-all-events-fraction-wide", ())
+    for driver in DRIVERS:
+        collector.add(f"attribution-all-events-{driver}", ())
     for kind in _EVENT_KINDS:
         for family in families:
             for event in named_events:

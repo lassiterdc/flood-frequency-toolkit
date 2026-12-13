@@ -21,7 +21,7 @@ from fast_track_eda.figures import (
     flooded_in_one_only_pair_map,
     seat_axis_labels,
 )
-from fast_track_eda.figures_attribution import all_events_fraction_map
+from fast_track_eda.figures_attribution import DRIVERS, all_events_fraction_map
 from fast_track_eda.figures_exposure import depth_class_map
 from fast_track_eda.figures_resolution import member_depth_small_multiple
 from fast_track_eda.hazard import ProjectGrid
@@ -81,7 +81,7 @@ def measure_scale_bar(figure):
     return least, window, bar.axes.get_window_extent(renderer)
 
 
-def _all_events(layout):
+def _all_events(driver):
     grid = ProjectGrid(np.array(["event"]), YEARS, np.arange(5) * 482.125, np.arange(5) * 469.875, "EPSG:32147", "d")
     study = np.ones((5, 5), dtype=bool)
     domain = study.copy()
@@ -91,7 +91,7 @@ def _all_events(layout):
     depths = [np.full(study.shape, 0.4 * (e + 1)) for e in range(6)]
     return all_events_fraction_map(
         grid, events, domain, combined_peak_depths=depths, event_labels=labels, threshold=THRESHOLD,
-        outline=box(0, 0, 2410, 2350), study_area=study, layout=layout,
+        outline=box(0, 0, 2410, 2350), study_area=study, driver=driver,
     )  # fmt: skip
 
 
@@ -123,8 +123,7 @@ def _network():
 
 
 FIGURES = {
-    "all-events-tall": lambda result: _all_events("rows"),
-    "all-events-wide": lambda result: _all_events("columns"),
+    **{f"all-events-{driver}": (lambda result, driver=driver: _all_events(driver)) for driver in DRIVERS},
     "hazard-map": lambda result: binned_hazard_map(result, LEFT, 10, **KW),
     "flooded-in-one-only-pair": lambda result: flooded_in_one_only_pair_map(
         result, [PAIR, PAIR], 10, thresholds=(0.01, 0.1), outline=KW["outline"], study_area=KW["study_area"]
@@ -204,14 +203,14 @@ def test_neighbouring_texts_and_legends_stand_8_px_clear_in_every_figure_the_bar
     assert not nearest or nearest[0][0] >= NEIGHBOUR_PX - 0.2, nearest
 
 
-@pytest.mark.parametrize("layout", ["rows", "columns"])
-def test_all_events_column_headings_and_the_bar_label_stand_8_px_from_their_neighbours(layout):
-    figure = _all_events(layout)
+@pytest.mark.parametrize("driver", DRIVERS)
+def test_all_events_column_headings_and_the_bar_label_stand_8_px_from_their_neighbours(driver):
+    figure = _all_events(driver)
     canvas = FigureCanvasAgg(figure)
     canvas.draw()
     renderer = canvas.get_renderer()
     panels = [ax for ax in figure.axes if ax.get_aspect() == 1.0]
-    columns = 4 if layout == "rows" else 6
+    columns = 6
     headings = [ax.texts[-1].get_window_extent(renderer) for ax in panels[:columns]]
     assert all(b.x0 - a.x1 >= NEIGHBOUR_PX for a, b in zip(headings, headings[1:])), headings
     easting = next(t for t in figure.findobj(Text) if t.get_text() == "Easting")
@@ -252,7 +251,7 @@ def _seated(figure):
     return canvas.get_renderer()
 
 
-@pytest.mark.parametrize("name", ["exposure-map", "hazard-map", "flooded-in-one-only-pair", "all-events-tall"])
+@pytest.mark.parametrize("name", ["exposure-map", "hazard-map", "flooded-in-one-only-pair", "all-events-pluvial"])
 def test_the_scale_bar_label_stands_8_px_above_the_shared_easting_name(name, result):  # noqa: F811
     figure = FIGURES[name](result)
     renderer = _seated(figure)

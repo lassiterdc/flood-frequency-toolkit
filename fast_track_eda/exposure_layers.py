@@ -52,6 +52,7 @@ N_SAMPLES = 500
 CI_ALPHA = 0.1
 SUM_RTOL = 1e-9
 MIN_UNIT_CELLS = 10
+NOT_REACHED = "not reached"  # the last ordinal class of feature_first_target
 POINT_ONLY = "point only"
 PAIRED_BOOTSTRAP = "paired bootstrap"
 CENTRE = "centre"
@@ -593,6 +594,109 @@ def _measures(incidence: Incidence, values: np.ndarray, thresholds: Sequence[flo
             exposed = (incidence.matrix(cover) @ hit) > 0
             unknown = (n_covered[cover][:, None] > 0) & (valid_covered[cover] == 0)
             yield (threshold, cover), {"exposed": exposed, "unknown": unknown, "exposed_measure": weighted, **common}
+
+
+def _check_edges(depth_edges: Sequence[float]) -> np.ndarray:
+    edges = np.asarray(depth_edges, dtype=np.float64)
+    if edges.ndim != 1 or len(edges) < 1 or not np.isfinite(edges).all() or (np.diff(edges) <= 0).any():
+        raise ValueError(f"depth_edges must be one or more finite, strictly increasing depths, got {depth_edges!r}")
+    return edges
+
+
+def _target_values(incidence: Incidence, xyear_depth: xr.DataArray, targets: Sequence[float]):
+    """The (targets, used cells) depth values of cellwise X-year maps, with the targets in ascending order."""
+    if not isinstance(xyear_depth, xr.DataArray) or tuple(xyear_depth.dims) != ("target", "y", "x"):
+        found = getattr(xyear_depth, "dims", type(xyear_depth))
+        raise ValueError(f"xyear_depth must be a DataArray with dims ('target', 'y', 'x'), got {found}")
+    if grid_of(xyear_depth).digest != incidence.grid.digest:
+        raise ValueError("the depth grid differs from the grid the incidence is pinned to")
+    available = np.asarray(xyear_depth.coords["target"].to_numpy(), dtype=np.float64)
+    wanted = np.asarray(sorted(float(t) for t in targets), dtype=np.float64)
+    if len(wanted) == 0 or len(set(wanted)) != len(wanted):
+        raise ValueError(f"targets must be one or more distinct targets, got {targets!r}")
+    if missing := [t for t in wanted if t not in available]:
+        raise ValueError(f"targets {missing} are not among the depth maps' targets {available.tolist()}")
+    order = [int(np.flatnonzero(available == t)[0]) for t in wanted]
+    values = np.asarray(xyear_depth.values, dtype=np.float64)[order]
+    ny, nx = incidence.grid.shape
+    return wanted, values.reshape(len(wanted), ny * nx)[:, incidence.used_cells]
+
+
+def first_target_labels(targets: Sequence[float]) -> tuple[str, ...]:
+    """The ordinal classes of ``feature_first_target``: one per target, ascending, then ``NOT_REACHED``."""
+    return (*(f"{t:g}-year" for t in sorted(float(t) for t in targets)), NOT_REACHED)
+
+
+def feature_first_target(
+    incidence: Incidence,
+    xyear_depth: xr.DataArray,
+    targets: Sequence[float],
+    depth_edges: Sequence[float],
+    *,
+    cover=0.0,
+) -> pd.DataFrame:
+    """Per feature and depth range, the first computed target whose cellwise X-year depth reaches the range.
+
+    ``depth_edges`` is any number k >= 1 of strictly increasing depths; range i starts at ``depth_edges[i]`` (it
+    runs to the next edge, the last to infinity). A feature reaches range i at target X when any cell it covers
+    (``cover``: every touched cell by default) has a finite X-year depth of at least the range's lower edge. The
+    result is indexed by feature_id with one column per edge (the range's lower edge) of integer ordinal classes:
+    the position of the smallest such target among the ascending targets, or ``len(targets)``, the class
+    ``NOT_REACHED``, when none reaches it. ``first_target_labels`` names the classes.
+    """
+    edges = _check_edges(depth_edges)
+    wanted, values = _target_values(incidence, xyear_depth, targets)
+    covered = incidence.matrix(cover)
+    codes = np.full((len(incidence.features), len(edges)), len(wanted), dtype=np.int64)
+    finite = np.isfinite(values)
+    for position in range(len(wanted) - 1, -1, -1):  # descending, so the smallest reaching target is written last
+        with np.errstate(invalid="ignore"):
+            reached = np.column_stack(
+                [(covered @ (finite[position] & (values[position] >= edge)).astype(np.float64)) > 0 for edge in edges]
+            )
+        codes[reached] = position
+    return pd.DataFrame(codes, index=pd.Index(incidence.features["feature_id"].to_numpy(), name="feature_id"), columns=edges)
+
+
+def unit_flood_area(
+    incidence: Incidence,
+    xyear_depth: xr.DataArray,
+    targets: Sequence[float],
+    depth_edges: Sequence[float],
+) -> pd.DataFrame:
+    """Per census unit, target and depth range, the clipped area of the unit's cells whose X-year depth is in range.
+
+    ``incidence`` is the polygon incidence of the units. Range i is ``[depth_edges[i], depth_edges[i + 1])`` and the
+    last range is ``[depth_edges[-1], inf)``, for any number k >= 1 of strictly increasing edges. A cell without a
+    finite depth lies in no range. Long format, one row per unit, target and range: feature_id, target,
+    depth_lower_m, depth_upper_m (inf for the last range) and area_m2.
+    """
+    if incidence.kind != "polygon":
+        raise ValueError("a flood area needs a polygon incidence")
+    edges = _check_edges(depth_edges)
+    wanted, values = _target_values(incidence, xyear_depth, targets)
+    weight = incidence.matrix()
+    uppers = np.append(edges[1:], np.inf)
+    ids = incidence.features["feature_id"].to_numpy()
+    frames = []
+    for position, target in enumerate(wanted):
+        depth = values[position]
+        finite = np.isfinite(depth)
+        for lower, upper in zip(edges, uppers, strict=True):
+            with np.errstate(invalid="ignore"):
+                inside = (finite & (depth >= lower) & (depth < upper)).astype(np.float64)
+            frames.append(
+                pd.DataFrame(
+                    {
+                        "feature_id": ids,
+                        "target": target,
+                        "depth_lower_m": lower,
+                        "depth_upper_m": upper,
+                        "area_m2": weight @ inside,
+                    }
+                )
+            )
+    return pd.concat(frames, ignore_index=True)
 
 
 def exposure_by_feature(

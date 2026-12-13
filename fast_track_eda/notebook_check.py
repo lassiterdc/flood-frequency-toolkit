@@ -91,6 +91,7 @@ from .network_figures import _network_inventory, _network_maps, _tuples
 from .products import (
     ATTRIBUTION_EVENT_LABELS,
     ATTRIBUTION_TIMELAPSE_KIND,
+    DRIVERS,
     EVENT_SCATTER_KIND,
     EVENT_VOLUME_LAYOUTS,
     EVENT_VOLUME_TIMESERIES_KIND,
@@ -457,7 +458,7 @@ def check_attribution_notebook(
     The products come from the three manifests and the parameters cell, which products.parameters_from_cell
     reads; the notebook's own outputs never decide what is required (DR-13, DR-36, DR-39). Its 10-year section
     heading carries the record statement and each required figure cell holds one image (DR-36, DR-48).
-    The two six-event coupled-model fraction layouts must be the first two required figure products, in order.
+    The three six-event coupled-model driver figures must be the first three required figure products, in order.
     Exploration views do not take a position in that ordering.
     """
     cells = _load_cells(path)
@@ -467,14 +468,11 @@ def check_attribution_notebook(
     parameters = parameters_from_cell(_parameters_source(cells), "02", configs[0])
     _check_sections(cells, "02", parameters)
     _check_products(attribution_notebook_products(manifests, parameters), scan)
-    all_events_ids = (
-        figure_cell_id("attribution-all-events-fraction", ()),
-        figure_cell_id("attribution-all-events-fraction-wide", ()),
-    )
-    first_two = tuple(islice((cell_id for cell_id in scan.figures if not cell_id.startswith("explore-")), 2))
-    if first_two != all_events_ids:
+    all_events_ids = tuple(figure_cell_id(kind, ()) for kind in ALL_EVENTS_GRIDS)
+    first = tuple(islice((cell_id for cell_id in scan.figures if not cell_id.startswith("explore-")), len(DRIVERS)))
+    if first != all_events_ids:
         raise ValueError(
-            "The all-events fraction figures must be the first two required figure products in order: "
+            f"The all-events figures must be the first {len(DRIVERS)} required figure products in order: "
             f"{', '.join(all_events_ids)}"
         )
     for cell_id, kind in zip(all_events_ids, ALL_EVENTS_GRIDS, strict=True):
@@ -482,28 +480,26 @@ def check_attribution_notebook(
     check_no_raw_event_ids(cells)
 
 
-# The all-events figures (notebook 02): the panel grid of each layout (rows x columns), the strings every one draws,
-# and the most a full-panel slide figure may measure. A figure is displayed with ``display_event_figure``, which stores
+# The all-events figures (notebook 02), one per driver: the panel grid (rows x columns), the strings every one draws
+# (beside its driver's name) and the most a full-panel slide figure may measure. A figure is displayed with ``display_event_figure``, which stores
 # the drawn strings and the grid in the PNG, so that the label checks do not read pixels.
-ALL_EVENTS_GRIDS = {"attribution-all-events-fraction": "6x4", "attribution-all-events-fraction-wide": "4x6"}
-ALL_EVENTS_TEXTS = (
-    "Combined depth", "Peak flood depth (m)", "Fraction of combined depth (unitless)", "0% attribution",
-    "Pluvial", "Coastal", "Compound",
-)
+ALL_EVENTS_GRIDS = {f"attribution-all-events-{driver}": "2x6" for driver in DRIVERS}
+ALL_EVENTS_TEXTS = ("Combined depth", "Peak flood depth (m)", "Fraction of combined depth (unitless)", "0% attribution")
 ALL_EVENTS_MAX_PX = (1100, 650)
 
 
 def _check_all_events_figure(cell: dict, kind: str) -> None:
     """Raise ValueError unless the cell's image is an all-events figure of the combined depth and the three fractions.
 
-    The panel grid is that of the kind (a depth map beside the three fractions of each of six events), the drawn
-    strings hold the six labels and name no compound depth (compound is only the interaction), and the image is at
+    The panel grid is that of the kind (the combined depth over one driver's fraction, for each of six events), the
+    drawn strings hold the labels, the driver's name included, and name no compound depth (compound is only the interaction), and the image is at
     most ``ALL_EVENTS_MAX_PX``.
     """
     what = f"{kind} figure {cell['id']}"
     record, size = _event_png(cell, what)
     texts = [" ".join(text.split()) for text in _drawn_texts(record, what)]
-    if missing := [label for label in ALL_EVENTS_TEXTS if label not in texts]:
+    driver = kind.removeprefix("attribution-all-events-").capitalize()
+    if missing := [label for label in (*ALL_EVENTS_TEXTS, driver) if label not in texts]:
         raise ValueError(f"{what}: the figure does not draw the labels {missing}")
     if any("compound depth" in text.casefold() for text in texts):
         raise ValueError(f"{what}: compound names only the interaction, never the combined depth")

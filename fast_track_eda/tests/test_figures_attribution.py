@@ -64,7 +64,7 @@ from fast_track_eda.figures_attribution import (
     unique_event_count_map,
 )
 from fast_track_eda.hazard import FamilyHazard, HazardResult, ProjectGrid
-from fast_track_eda.products import variant_name
+from fast_track_eda.products import DRIVERS, variant_name
 
 from . import captions
 from .test_attribution import CRS, EVENT_IDS, EVENT_YEARS, SENSITIVITY, _run, _three
@@ -375,7 +375,7 @@ def test_attribution_figures_are_images_with_no_caption_or_caveat(result):
     ten = attribution_point_map(result, key, 10, GRID, rendering="binned", **KEYWORDS)
     assert not captions(ten)
     shown = []
-    with patch("IPython.display.display", lambda data, raw=False: shown.append(data)):
+    with patch("IPython.display.display", lambda data, raw=False, metadata=None: shown.append(data)):
         display_figure(ten)
     assert [list(data) for data in shown] == [["image/png"]]
     assert all(a <= b for a, b in zip(unpack(">II", b64decode(shown[0]["image/png"])[16:24]), (1000, 500)))
@@ -1258,8 +1258,8 @@ def _assert_text_at_least(fig, minimum=12):
     assert not small, small
 
 
-@pytest.mark.parametrize("layout", ["rows", "columns"])
-def test_all_events_fraction_maps_preserve_event_driver_order_and_binned_colours(layout):
+@pytest.mark.parametrize("driver", DRIVERS)
+def test_all_events_fraction_maps_preserve_event_driver_order_and_binned_colours(driver):
     grid = ProjectGrid(np.array(["event"]), YEARS, np.arange(5) * 100, np.arange(5) * 100, "EPSG:32147", "d")
     outline = box(-50, -50, 450, 450)
     study = np.ones((5, 5), dtype=bool)
@@ -1276,8 +1276,8 @@ def test_all_events_fraction_maps_preserve_event_driver_order_and_binned_colours
     events, depths = [], []
     for event in range(6):
         planes = []
-        for driver in range(3):
-            plane = np.full(study.shape, (event * 3 + driver - 1) / 12)
+        for which in range(3):
+            plane = np.full(study.shape, (event * 3 + which - 1) / 12)
             plane[0, 1] = np.nan
             planes.append(plane)
         events.append(planes)
@@ -1287,16 +1287,15 @@ def test_all_events_fraction_maps_preserve_event_driver_order_and_binned_colours
         depths.append(depth)
     fig = all_events_fraction_map(
         grid, events, domain, combined_peak_depths=depths, event_labels=labels, threshold=THRESHOLD,
-        outline=outline, study_area=study, layout=layout,
+        outline=outline, study_area=study, driver=driver,
     )
     panels = _panel_axes(fig)
-    assert len(panels) == 24
-    columns = 4 if layout == "rows" else 6
-    drivers = ("Pluvial", "Coastal", "Compound")
+    assert len(panels) == 12  # two rows (combined depth, the driver's fraction) by six events
+    columns = 6
     depth_norms = set()
     for position, panel in enumerate(panels):
         row, column = divmod(position, columns)
-        event, kind = (row, column) if layout == "rows" else (column, row)  # kind 0 is the combined depth
+        event, kind = column, row  # kind 0 is the combined depth, kind 1 the driver's fraction
         mesh = panel.collections[0]
         greys = {
             to_hex(layer.cmap(0.5)): ~np.ma.getmaskarray(layer.get_array()).reshape(study.shape)
@@ -1312,7 +1311,7 @@ def test_all_events_fraction_maps_preserve_event_driver_order_and_binned_colours
             assert mesh.cmap.name == "Blues"
             depth_norms.add(id(mesh.norm))
         else:
-            expected = events[event][kind - 1]
+            expected = events[event][DRIVERS.index(driver)]
             shown = domain & np.isfinite(expected) & (expected != 0)  # a zero fraction is not colored
             assert np.ma.getmaskarray(mesh.get_array()).sum() == study.size - shown.sum()
             np.testing.assert_array_equal(mesh.get_array().compressed(), expected[shown])
@@ -1326,9 +1325,7 @@ def test_all_events_fraction_maps_preserve_event_driver_order_and_binned_colours
     pooled = np.concatenate([d[domain & np.isfinite(d) & (d >= THRESHOLD)] for d in depths])
     assert depth_norm.vmin == THRESHOLD and depth_norm.vmax == pytest.approx(np.percentile(pooled, 99))
     assert len({id(mesh.norm) for mesh in _meshes(fig)}) == 2
-    row_labels, column_labels = (
-        (labels, ("Combined depth", *drivers)) if layout == "rows" else (("Combined depth", *drivers), labels)
-    )
+    row_labels, column_labels = ("Combined depth", driver.capitalize()), labels
 
     def texts(ax):
         return [" ".join(t.get_text().split()) for t in ax.texts]
@@ -1528,3 +1525,116 @@ def test_the_threshold_maps_name_the_compound_fraction_not_a_compound_event(resu
         assert COMPOUND_WORDING[f"{kind}_title"] in figure.get_label()
         assert COMPOUND_WORDING["any_legend" if kind == "any" else "share_label"] in drawn
         assert not [text for text in drawn if "compound event" in text.lower()]
+
+
+# --- the compound class colour holds apart from the other classes under colour-vision deficiencies -------------------
+
+_CVD = {
+    "normal": np.eye(3),
+    "deuteranopia": [[0.367322, 0.860646, -0.227968], [0.280085, 0.672501, 0.047413], [-0.011820, 0.042940, 0.968881]],
+    "protanopia": [[0.152286, 1.052583, -0.204868], [0.114503, 0.786281, 0.099216], [-0.003882, -0.048116, 1.051998]],
+    "tritanopia": [[1.255528, -0.076749, -0.178779], [-0.078411, 0.930809, 0.147602], [0.004733, 0.691367, 0.303900]],
+}  # Machado, Oliveira and Fernandes 2009, severity 1, applied to linear sRGB
+
+
+def _lab(hex_color, deficiency):
+    rgb = np.array([int(hex_color[i : i + 2], 16) / 255 for i in (1, 3, 5)])
+    linear = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    seen = np.clip(np.asarray(_CVD[deficiency]) @ linear, 0, 1)
+    xyz = np.array(
+        [[0.4124564, 0.3575761, 0.1804375], [0.2126729, 0.7151522, 0.0721750], [0.0193339, 0.1191920, 0.9503041]]
+    ) @ seen / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 216 / 24389, np.cbrt(xyz), (24389 / 27 * xyz + 16) / 116)
+    return 116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])
+
+
+def _ciede2000(first, second):
+    import math
+
+    (l1, a1, b1), (l2, a2, b2) = first, second
+    c_bar = (math.hypot(a1, b1) + math.hypot(a2, b2)) / 2
+    g = 0.5 * (1 - math.sqrt(c_bar**7 / (c_bar**7 + 25**7)))
+    ap1, ap2 = (1 + g) * a1, (1 + g) * a2
+    cp1, cp2 = math.hypot(ap1, b1), math.hypot(ap2, b2)
+    h1 = math.degrees(math.atan2(b1, ap1)) % 360 if cp1 else 0.0
+    h2 = math.degrees(math.atan2(b2, ap2)) % 360 if cp2 else 0.0
+    dh = 0.0 if cp1 * cp2 == 0 else (h2 - h1 if abs(h2 - h1) <= 180 else h2 - h1 - 360 * math.copysign(1, h2 - h1))
+    d_h = 2 * math.sqrt(cp1 * cp2) * math.sin(math.radians(dh / 2))
+    l_bar, cp_bar = (l1 + l2) / 2, (cp1 + cp2) / 2
+    if cp1 * cp2 == 0:
+        h_bar = h1 + h2
+    elif abs(h1 - h2) <= 180:
+        h_bar = (h1 + h2) / 2
+    else:
+        h_bar = (h1 + h2 + 360) / 2 if h1 + h2 < 360 else (h1 + h2 - 360) / 2
+    t = (
+        1 - 0.17 * math.cos(math.radians(h_bar - 30)) + 0.24 * math.cos(math.radians(2 * h_bar))
+        + 0.32 * math.cos(math.radians(3 * h_bar + 6)) - 0.20 * math.cos(math.radians(4 * h_bar - 63))
+    )  # fmt: skip
+    r_t = -math.sin(math.radians(60 * math.exp(-(((h_bar - 275) / 25) ** 2)))) * 2 * math.sqrt(
+        cp_bar**7 / (cp_bar**7 + 25**7)
+    )
+    s_l = 1 + 0.015 * (l_bar - 50) ** 2 / math.sqrt(20 + (l_bar - 50) ** 2)
+    s_c, s_h = 1 + 0.045 * cp_bar, 1 + 0.015 * cp_bar * t
+    dl, dc = l2 - l1, cp2 - cp1
+    return math.sqrt((dl / s_l) ** 2 + (dc / s_c) ** 2 + (d_h / s_h) ** 2 + r_t * (dc / s_c) * (d_h / s_h))
+
+
+# The red this class had (#b2182b) against the coastal orange measured 24.4 normal, 17.8 deuteranopia, 21.4 protanopia
+# and 14.3 tritanopia; the class is held clear of coastal and of "both" by more than that in every vision.
+COMPOUND_SEPARATION = {"normal": 30.0, "deuteranopia": 20.0, "protanopia": 25.0, "tritanopia": 25.0}
+
+
+@pytest.mark.parametrize("deficiency", list(_CVD))
+@pytest.mark.parametrize("other", ["coastal", "both"])
+def test_the_compound_color_is_farther_from_coastal_and_both_than_the_old_red_was_from_coastal(deficiency, other):
+    from fast_track_eda.figures_attribution import EVENT_CLASS_COLORS
+
+    gap = _ciede2000(_lab(EVENT_CLASS_COLORS["compound"], deficiency), _lab(EVENT_CLASS_COLORS[other], deficiency))
+    assert gap >= COMPOUND_SEPARATION[deficiency], (deficiency, other, gap)
+    old = _ciede2000(_lab("#b2182b", deficiency), _lab(EVENT_CLASS_COLORS["coastal"], deficiency))
+    assert old < COMPOUND_SEPARATION[deficiency]  # the margin is one the old red against the orange did not meet
+
+
+@pytest.mark.parametrize("deficiency", list(_CVD))
+def test_the_compound_color_is_told_apart_from_every_other_class_color_in_every_vision(deficiency):
+    from fast_track_eda.figures_attribution import EVENT_CLASS_COLORS
+
+    gaps = {
+        other: _ciede2000(_lab(EVENT_CLASS_COLORS["compound"], deficiency), _lab(color, deficiency))
+        for other, color in EVENT_CLASS_COLORS.items()
+        if other != "compound"
+    }
+    assert min(gaps.values()) >= 15.0, gaps
+
+
+def test_the_compound_color_is_one_color_across_the_class_maps_and_legends():
+    from fast_track_eda import figures_attribution as fa
+
+    assert fa.EVENT_CLASS_COLORS["compound"] == fa.COMPOUND_COLOR == fa._DOMINANCE_COLORS[2]
+    assert fa.COMPOUND_COLOR != "#b2182b"
+
+
+def test_the_compound_volume_line_is_the_shared_compound_color_in_a_black_casing_and_no_other_line_is_cased():
+    from matplotlib import patheffects
+
+    from fast_track_eda import figures_event_summary as fes
+    from fast_track_eda.figures_attribution import COMPOUND_COLOR
+
+    from .test_figures_event_summary import _panels
+
+    figure = fes.volume_timeseries_figure(_panels(np.random.default_rng(4)), "2x3")
+    ax = figure.axes[0]
+    lines = {line.get_label(): line for line in ax.get_lines() if line.get_label() in fes.LINE_LABELS.values()}
+    compound = lines[fes.LINE_LABELS["compound"]]
+    assert fes.LINE_COLORS["compound"] == COMPOUND_COLOR and to_hex(compound.get_color()) == COMPOUND_COLOR
+    (effect,) = compound.get_path_effects()
+    assert isinstance(effect, patheffects.withStroke)
+    assert to_hex(effect._gc["foreground"]) == "#000000"
+    # a literal, not the module's constant: a zero casing is a stroke as wide as the line and protects nothing
+    assert effect._gc["linewidth"] - compound.get_linewidth() == pytest.approx(1.6)
+    assert compound.get_linestyle() == "--"  # the dash is the channel besides hue that sets the signed line apart
+    for label, line in lines.items():
+        if label != fes.LINE_LABELS["compound"]:
+            assert not line.get_path_effects()
+            assert line.get_linestyle() == "-"

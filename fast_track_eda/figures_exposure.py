@@ -12,11 +12,13 @@ import matplotlib as mpl
 import numpy as np
 import pandas as pd
 from matplotlib.cm import ScalarMappable
-from matplotlib.colors import Normalize
+from matplotlib.colors import Normalize, to_hex, to_rgba
 from matplotlib.figure import Figure
+from matplotlib.patches import Patch
 from shapely.geometry.base import BaseGeometry
 
 from . import spatial_eda as spatial
+from .exposure_layers import NOT_REACHED, first_target_labels
 from .captions import (
     EXPOSURE_NOTE as EXPOSURE_NOTE,
 )
@@ -41,6 +43,7 @@ from .figures import (
     class_scale,
     draw_outline,
     draw_scale_bar,
+    figure_legend,
     grouped_bars,
     legend_columns,
     map_axes,
@@ -74,6 +77,18 @@ def _classes(edges: Sequence[float], colors: Sequence[str], unit: str) -> tuple[
     return tuple(zip(class_labels(edges, unit), colors, strict=True))
 
 
+def depth_colors(n_classes: int) -> tuple[str, ...]:
+    """The colours of ``n_classes`` depth classes: ``DEPTH_COLORS`` for the default edges, else one sequential ramp."""
+    if n_classes == len(DEPTH_COLORS):
+        return DEPTH_COLORS
+    return tuple(to_hex(mpl.colormaps["Blues"](v)) for v in np.linspace(0.1, 0.95, n_classes))
+
+
+def _depth_classes(edges: Sequence[float]) -> tuple[tuple[str, str], ...]:
+    """The k + 1 depth classes below, between and above k edges, each with its colour."""
+    return _classes(edges, depth_colors(len(edges) + 1), "m")
+
+
 def depth_class_map(
     grid: ProjectGrid,
     result: spatial.BinnedDifference,
@@ -85,7 +100,7 @@ def depth_class_map(
 ) -> Figure:
     """Full and pruned depth classes at the same cellwise X-year target, with one categorical scale."""
     i = result.targets.index(target)
-    classes = _classes(depth_edges, DEPTH_COLORS, "m")
+    classes = _depth_classes(depth_edges)
     planes = [np.where(study_area & (a >= 0), a, np.nan) for a in (result.reference_class[i], result.member_class[i])]
     scale = class_scale(classes)
     return map_panels(
@@ -170,7 +185,7 @@ def class_confusion_figure(
     """Counts of cells with both classes known, grouped by full-member class, not row-normalised."""
     i = result.targets.index(target)
     counts = spatial.class_confusion(result.reference_class[i], result.member_class[i], study_area)
-    classes = _classes(depth_edges, DEPTH_COLORS, "m")
+    classes = _depth_classes(depth_edges)
     names = [c[0] for c in classes]
     invalid = int(np.count_nonzero(study_area) - counts.sum())
     with mpl.rc_context(FIGURE_STYLE):
@@ -225,7 +240,7 @@ def stratum_statistics_figure(
         *(f"{a:g}–\n<{b:g}" for a, b in zip(edges_m[:-1], edges_m[1:], strict=True)),
         f"≥{edges_m[-1]:g}",
     ]
-    depth_names = [a for a, _ in _classes(depth_edges, DEPTH_COLORS, "m")]
+    depth_names = [a for a, _ in _depth_classes(depth_edges)]
     table = result.table.loc[result.table["target"] == target]
     classes = list(range(len(depth_names)))
     if metric == "coverage":
@@ -240,7 +255,8 @@ def stratum_statistics_figure(
     }[metric]
     with mpl.rc_context(FIGURE_STYLE):
         fig = _figure(f"{target:g}-year {metric}: {result.member} against {result.reference}", size=(12, 7))
-        axes = fig.subplots(2, 3 if len(classes) == 5 else 2, sharey=True, squeeze=False).ravel()
+        columns = 3 if len(classes) > 4 else 2
+        axes = fig.subplots(-(-len(classes) // columns), columns, sharey=True, squeeze=False).ravel()
         for ax, code, name in zip(axes[: len(classes)], classes, depth_names, strict=True):
             rows = table.loc[table["ref_class"] == code].set_index("band").reindex(range(len(bands)))
             if metric != "coverage":
@@ -511,4 +527,191 @@ def exposure_frequency_figure(
             title=f"{layer_label(layer)}: per-event totals, depth ≥ {threshold:g} m\n"
             f"{cover_label(cover)}; whiskers at paired-bootstrap targets only",
         )
+        return fig
+
+
+# --- per-feature and per-block maps of the cellwise X-year depth maps (DR-7, DR-8) -------------------------------------
+
+UNFLOODED_ALPHA = 0.25  # a feature that floods under no representation, behind the coloured ones
+
+
+def _range_label(depth_edges: Sequence[float], index: int) -> str:
+    """The name of depth range ``index``, the one that starts at ``depth_edges[index]``."""
+    return class_labels(depth_edges, "m")[index + 1]
+
+
+def _check_range(depth_edges: Sequence[float], index: int) -> None:
+    if not 0 <= index < len(depth_edges):
+        raise ValueError(f"range_index {index} is outside the {len(depth_edges)} depth ranges")
+
+
+def _draw_features(ax, features, colors: np.ndarray) -> None:
+    """Draw ``features`` (a GeoDataFrame) in per-row RGBA ``colors``: lines as lines, polygons filled."""
+    if features.empty:
+        return
+    lines = features.geom_type.isin(["LineString", "MultiLineString"]).to_numpy()
+    for selected, width in ((~lines, 0.3), (lines, 1.6)):
+        if selected.any():
+            part = features.loc[selected]
+            part.plot(ax=ax, color=list(colors[selected]), linewidth=width, aspect=None, autolim=False)
+
+
+def _feature_panels(fig: Figure, grid: ProjectGrid, n: int, outline: BaseGeometry):
+    axes = map_axes(fig, grid, n)
+    for ax in axes:
+        ax.set_facecolor(GREY_OUTSIDE)
+        draw_outline(ax, outline)
+    draw_scale_bar(axes[0])
+    return axes
+
+
+def _faded(color=GREY_NO_VALUE) -> tuple[float, float, float, float]:
+    return to_rgba(color, UNFLOODED_ALPHA)
+
+
+def feature_first_target_map(
+    grid: ProjectGrid,
+    features,
+    first_target: pd.DataFrame,
+    targets: Sequence[float],
+    depth_edges: Sequence[float],
+    range_index: int,
+    *,
+    member: str,
+    layer: str,
+    outline: BaseGeometry,
+) -> Figure:
+    """One representation's first-reached target per feature, for one depth range, features drawn as they lie.
+
+    ``features`` is the clipped layer's GeoDataFrame indexed by feature_id and ``first_target`` is that
+    representation's ``exposure_layers.feature_first_target`` result. The classes are ordinal, one per target
+    from the most frequent (darkest) to the rarest, and a feature that reaches the range at no target is drawn
+    faded, behind the coloured ones.
+    """
+    _check_range(depth_edges, range_index)
+    labels = first_target_labels(targets)
+    codes = first_target[depth_edges[range_index]].reindex(features.index).to_numpy()
+    ramp = mpl.colormaps["Blues_r"](np.linspace(0.05, 0.6, len(labels) - 1))
+    colors = np.vstack([ramp, [_faded()]])[codes]
+    reached = codes < len(labels) - 1
+    with mpl.rc_context(FIGURE_STYLE):
+        fig = _figure(f"{layer}: first-reached target, {member_label(member)}, {_range_label(depth_edges, range_index)}", size=(8, 6))
+        axes = _feature_panels(fig, grid, 1, outline)
+        ax = axes[0]
+        _draw_features(ax, features.loc[~reached], colors[~reached])
+        _draw_features(ax, features.loc[reached], colors[reached])
+        panel_heading(ax, f"{member_label(member)}: {_range_label(depth_edges, range_index)}")
+        handles = [
+            Patch(facecolor=to_rgba(color), edgecolor="black", linewidth=0.5, label=label)
+            for label, color in zip(labels[:-1], ramp, strict=True)
+            if (codes == labels.index(label)).any()
+        ]
+        if (~reached).any():
+            handles.append(Patch(facecolor=_faded(), edgecolor="black", linewidth=0.5, label=NOT_REACHED))
+        figure_legend(fig, handles)
+        seat_legend_gap(fig, axes[0], always=True)
+        return fig
+
+
+def feature_class_change_map(
+    grid: ProjectGrid,
+    features,
+    first_targets: Mapping[str, pd.DataFrame],
+    reference: str,
+    targets: Sequence[float],
+    depth_edges: Sequence[float],
+    range_index: int,
+    *,
+    layer: str,
+    outline: BaseGeometry,
+) -> Figure:
+    """Per feature, the change in return-period class of each representation against ``reference``, one depth range.
+
+    ``first_targets`` maps each representation to its ``feature_first_target`` result. A feature's change is its
+    class in the representation minus its class in the reference, in steps of the ordinal first-reached classes:
+    a negative step reaches the depth range at a smaller target (floods more often). A feature that reaches the
+    range under no representation is drawn faded, behind the coloured ones. One panel per other representation.
+    """
+    _check_range(depth_edges, range_index)
+    if reference not in first_targets or len(first_targets) < 2:
+        raise ValueError("first_targets needs the reference and at least one other representation")
+    edge = depth_edges[range_index]
+    never = len(targets)  # the class NOT_REACHED
+    classes = pd.DataFrame({member: frame[edge] for member, frame in first_targets.items()}).reindex(features.index)
+    unflooded = (classes == never).all(axis=1).to_numpy()
+    others = [member for member in first_targets if member != reference]
+    ramp = mpl.colormaps["RdBu"]
+    span = never  # the largest step a class can change by
+    with mpl.rc_context(FIGURE_STYLE):
+        fig = _figure(
+            f"{layer}: change in return-period class against {member_label(reference)}, {_range_label(depth_edges, range_index)}",
+            size=(12, 6),
+        )
+        axes = _feature_panels(fig, grid, len(others), outline)
+        present: set[int] = set()
+        for ax, member in zip(axes, others, strict=True):
+            step = (classes[member] - classes[reference]).to_numpy()
+            colors = np.array([to_rgba(ramp((d + span) / (2 * span))) for d in step])
+            colors[unflooded] = _faded()
+            _draw_features(ax, features.loc[unflooded], colors[unflooded])
+            _draw_features(ax, features.loc[~unflooded], colors[~unflooded])
+            present.update(int(d) for d in step[~unflooded])
+            panel_heading(ax, member_label(member))
+        handles = [
+            Patch(
+                facecolor=to_rgba(ramp((d + span) / (2 * span))),
+                edgecolor="black",
+                linewidth=0.5,
+                label="No change" if d == 0 else f"{abs(d)} class{'es' if abs(d) > 1 else ''} {'earlier' if d < 0 else 'later'}",
+            )
+            for d in sorted(present)
+        ]
+        if unflooded.any():
+            handles.append(Patch(facecolor=_faded(), edgecolor="black", linewidth=0.5, label="Floods under no representation"))
+        figure_legend(fig, handles)
+        seat_legend_gap(fig, axes[0], always=True)
+        return fig
+
+
+def unit_flood_area_map(
+    grid: ProjectGrid,
+    units,
+    flood_area: pd.DataFrame,
+    targets: Sequence[float],
+    depth_edges: Sequence[float],
+    range_index: int,
+    *,
+    layer: str,
+    member: str,
+    unit_column: str,
+    outline: BaseGeometry,
+) -> Figure:
+    """Flooded area of each census unit in one depth range, one panel per target on one colour scale.
+
+    ``flood_area`` is ``exposure_layers.unit_flood_area`` output and ``units`` the clipped unit GeoDataFrame keyed by
+    ``unit_column`` (the feature_id of that result). A unit absent from the result is light gray, not zero.
+    """
+    _check_range(depth_edges, range_index)
+    rows = flood_area.loc[np.isclose(flood_area["depth_lower_m"], depth_edges[range_index])]
+    by_target = {
+        t: rows.loc[np.isclose(rows["target"], t)].set_index("feature_id")["area_m2"].reindex(units[unit_column])
+        for t in targets
+    }
+    top = max((float(np.nanmax(v.to_numpy())) for v in by_target.values() if v.notna().any()), default=0.0)
+    cmap, norm = mpl.colormaps["viridis"], Normalize(0, top or 1.0)
+    with mpl.rc_context(FIGURE_STYLE):
+        fig = _figure(
+            f"{layer}: {member}, flooded area by unit, {_range_label(depth_edges, range_index)}", size=(12, 6)
+        )
+        axes = map_axes(fig, grid, len(by_target))
+        for ax, (target, values) in zip(axes, by_target.items(), strict=True):
+            data = values.to_numpy(np.float64)
+            colors = cmap(norm(np.ma.masked_invalid(data)))
+            colors[~np.isfinite(data)] = to_rgba(GREY_NO_VALUE)
+            ax.set_facecolor(GREY_OUTSIDE)
+            units.plot(ax=ax, color=colors, edgecolor="white", linewidth=0.3, aspect=None, autolim=False)
+            draw_outline(ax, outline)
+            panel_heading(ax, f"{target:g}-year")
+        draw_scale_bar(axes[0])
+        shared_colorbar(fig, axes, ScalarMappable(norm=norm, cmap=cmap), f"Flooded area, {_range_label(depth_edges, range_index)} (m²)", "neither")
         return fig

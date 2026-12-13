@@ -2,13 +2,13 @@ from copy import deepcopy
 
 import pytest
 
+from fast_track_eda.figures import figure_cell_id
+from fast_track_eda.products import DRIVERS
+
 from .test_notebook_check import _attribution_notebook, _check_attribution
 
 
-ALL_EVENT_IDS = (
-    "attribution-all-events-fraction-1c23a2d53ac3ce1634fe",
-    "attribution-all-events-fraction-wide-4d6b9e3889fd5a401624",
-)
+ALL_EVENT_IDS = tuple(figure_cell_id(f"attribution-all-events-{driver}", ()) for driver in DRIVERS)
 
 
 @pytest.mark.parametrize("cell_id", ALL_EVENT_IDS)
@@ -32,11 +32,11 @@ def test_validator_requires_each_all_events_product_at_the_start(tmp_path, cell_
         _check_attribution(tmp_path, notebook)
 
 
-def test_validator_refuses_swapped_all_events_layouts(tmp_path):
+def test_validator_refuses_swapped_all_events_figures(tmp_path):
     notebook = _attribution_notebook(tmp_path)
     cells = notebook["cells"]
-    first, second = (next(i for i, cell in enumerate(cells) if cell["id"] == id_) for id_ in ALL_EVENT_IDS)
+    first, *_, last = (next(i for i, cell in enumerate(cells) if cell["id"] == id_) for id_ in ALL_EVENT_IDS)
     _check_attribution(tmp_path, notebook)
-    cells[first], cells[second] = cells[second], cells[first]
+    cells[first], cells[last] = cells[last], cells[first]
     with pytest.raises(ValueError):
         _check_attribution(tmp_path, notebook)

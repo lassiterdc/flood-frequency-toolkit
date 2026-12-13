@@ -282,7 +282,7 @@ def test_t59_row_4_negative_control():
 def assert_image_only(figure):
     """display_figure emits one image/png and no output of text, and the figure draws no caption beyond its axis names (T59 row 5)."""
     shown = []
-    with patch("IPython.display.display", lambda data, raw=False: shown.append(data)):
+    with patch("IPython.display.display", lambda data, raw=False, metadata=None: shown.append(data)):
         display_figure(figure)
     assert [list(data) for data in shown] == [["image/png"]]
     assert all(a <= b for a, b in zip(unpack(">II", b64decode(shown[0]["image/png"])[16:24]), (1000, 520)))
@@ -924,7 +924,7 @@ def test_display_figure_emits_a_1000_by_520_image_and_no_text(result):
     figure = binned_hazard_map(result, LEFT, 10, **KW)
     assert not figure.get_suptitle()
     shown = []
-    with patch("IPython.display.display", lambda data, raw=False: shown.append((data, raw))):
+    with patch("IPython.display.display", lambda data, raw=False, metadata=None: shown.append((data, raw))):
         display_figure(figure)
     assert [raw for _, raw in shown] == [True]
     assert all(a <= b for a, b in zip(unpack(">II", b64decode(shown[0][0]["image/png"])[16:24]), (1000, 520)))

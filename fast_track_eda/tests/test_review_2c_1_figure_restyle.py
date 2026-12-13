@@ -52,7 +52,7 @@ def _network_figures():
 
 def _emitted(figure):
     shown = []
-    with patch("IPython.display.display", lambda data, raw=False: shown.append(data)):
+    with patch("IPython.display.display", lambda data, raw=False, metadata=None: shown.append(data)):
         display_figure(figure)
     return shown
 

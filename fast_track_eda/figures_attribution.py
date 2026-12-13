@@ -58,7 +58,7 @@ from .figures import (
 from .hazard import ProjectGrid
 from .network import NetworkResult, Statistic
 from .network_figures import _draw, _Geometry, plain_label
-from .products import EVENT_RULES, variant_name
+from .products import DRIVERS, EVENT_RULES, variant_name
 
 __all__ = [
     "EVENT_CLASS_COLORS",
@@ -67,6 +67,7 @@ __all__ = [
     "NEGATIVE_DEFICIT_RANGE",
     "NEGATIVE_JOINT_RANGE",
     "NON_VALUE_COLORS",
+    "DRIVERS",
     "all_events_fraction_map",
     "attribution_any_map",
     "attribution_driver_map",
@@ -166,7 +167,13 @@ _EXCEEDANCE_NAMES = (
 )
 _EXCEEDANCE_COLORS = ("#f7f7f7", "#d95f0e", "#2c7fb8", "#7b3294", NON_VALUE_COLORS["ineligible"])
 _DOMINANCE_NAMES = ("pluvial", "coastal", "compound", "tie", "X-year combined depth below {t} m")
-_DOMINANCE_COLORS = ("#2c7fb8", "#d95f0e", "#b2182b", "#f7f7f7", NON_VALUE_COLORS["ineligible"])
+# The compound class is the Okabe-Ito yellow: against the coastal orange and the "both" purple it stays apart under
+# normal vision and simulated deuteranopia, protanopia and tritanopia, where the red it replaced (#b2182b) merged
+# with the orange for readers with red-green colour blindness. One colour for the class across the toolkit.
+# The yellow is also the top of the viridis ramp the fraction maps use: a class map and a fraction map never share a
+# legend, and the deck text must label each. A compound line drawn on white carries a black casing (figures_event_summary).
+COMPOUND_COLOR = "#f0e442"
+_DOMINANCE_COLORS = ("#2c7fb8", "#d95f0e", COMPOUND_COLOR, "#f7f7f7", NON_VALUE_COLORS["ineligible"])
 
 
 def _mark_classes(t: float) -> tuple[tuple[str, str], ...]:
@@ -915,7 +922,7 @@ ZERO_LABEL = "0% attribution"  # the swatch at the head of the fraction colourba
 EVENT_CLASS_COLORS = {
     "pluvial": "#2c7fb8",
     "coastal": "#d95f0e",
-    "compound": "#b2182b",
+    "compound": COMPOUND_COLOR,
     "both": "#7b3294",
     "tie": "#f7f7f7",
 }
@@ -1026,15 +1033,16 @@ def all_events_fraction_map(
     threshold: float,
     outline: BaseGeometry,
     study_area: np.ndarray,
-    layout: Literal["rows", "columns"] = "rows",
+    driver: Literal["pluvial", "coastal", "compound"],
 ) -> Figure:
-    """The six named events of the coupled model: the combined peak depth and the three fractions of each.
+    """The six named events of the coupled model: the combined peak depth and one driver's fraction of each.
 
-    In the default layout each event is a row; ``columns`` transposes the same maps for a wide slide. Event labels
-    are in notebook comparison order, the three fractions are in pluvial, coastal, compound order, as in
-    :func:`event_fraction_map`, and the combined peak depth (``combined_peak_depths``, one plane per event: the
-    combined run's per-cell peak depth, the plane the fractions divide by) comes first, as a "Combined depth"
-    column (rows) or row (columns). All six depth maps share one colour range, the pooled 99th percentile of the
+    The one layout is two rows by six event columns, the widest panels a 16:9 slide allows (DR-10): the first row is
+    the combined peak depth (``combined_peak_depths``, one plane per event: the combined run's per-cell peak depth,
+    the plane the fractions divide by) and the second is the fraction of ``driver``, one of ``DRIVERS``. Each driver
+    has its own figure. Event labels are in notebook comparison order; ``fractions_by_event`` holds the three
+    fractions of each event in pluvial, coastal, compound order, as in :func:`event_fraction_map`. All six depth
+    maps share one colour range, the pooled 99th percentile of the
     events' flooded cells (``scale_range``, the rule of the depth players), so the colours compare between events;
     a deeper cell takes the top colour. Its colourbar, "Peak flood depth (m)", lies above the fraction colourbar.
 
@@ -1049,7 +1057,8 @@ def all_events_fraction_map(
         raise ValueError(
             "The all-events figure needs six named events with a combined peak depth and three fractions each"
         )
-    drivers = ("Pluvial", "Coastal", "Compound")
+    if driver not in DRIVERS:
+        raise ValueError(f"Unknown all-events driver: {driver!r}: one of {', '.join(DRIVERS)}")
     inside = np.asarray(domain, dtype=bool) & study_mask(grid, study_area)
     with np.errstate(invalid="ignore"):
         depths = [
@@ -1064,16 +1073,10 @@ def all_events_fraction_map(
     fraction = fraction._replace(label=None)
     # A fraction of exactly zero is not colored: it is the in-domain no-value gray (a NaN fraction already is).
     nonzero = [[np.ma.masked_where(np.asarray(plane) == 0, plane) for plane in row] for row in fractions_by_event]
-    if layout == "rows":
-        planes = [plane for event, row in zip(depths, nonzero, strict=True) for plane in (event, *row)]
-        scales = [depth_scale, fraction, fraction, fraction] * 6
-        row_labels, column_labels = event_labels, (DEPTH_COLUMN, *drivers)
-    elif layout == "columns":
-        planes = [*depths, *(plane for driver in zip(*nonzero, strict=True) for plane in driver)]
-        scales = [depth_scale] * 6 + [fraction] * 18
-        row_labels, column_labels = (DEPTH_COLUMN, *drivers), event_labels
-    else:
-        raise ValueError(f"Unknown all-events layout: {layout!r}")
+    chosen = DRIVERS.index(driver)
+    planes = [*depths, *(row[chosen] for row in nonzero)]
+    scales = [depth_scale] * 6 + [fraction] * 6
+    row_labels, column_labels = (DEPTH_COLUMN, driver.capitalize()), event_labels
     fig = map_panels(
         _label("Coupled model — combined depth and fractions of the six named events", grid),
         grid,
@@ -1084,10 +1087,10 @@ def all_events_fraction_map(
         study_area=inside,
         rows=len(row_labels),
     )
-    fig.set_size_inches(11, 6)
+    fig.set_size_inches(10.9, 6.4)
     # Narrow gutters leave more of the full-panel slide height to the maps, without distorting their aspect.
     # A colourbar label drawn after the layout pass does not push the Easting name down, so the bottom keeps a margin.
-    fig.get_layout_engine().set(h_pad=0.015, hspace=0.005, w_pad=0.025, wspace=0.005, rect=(0, 0.0105, 1, 0.9895))
+    fig.get_layout_engine().set(h_pad=0.015, hspace=0.005, w_pad=0.045, wspace=0.005, rect=(0, 0.0105, 1, 0.9895))
     columns = len(column_labels)
     axes = fig.axes[: len(planes)]
     # The two colourbars, each as wide as the maps allow, one under the other below every map: a bar serving only a
@@ -1103,11 +1106,11 @@ def all_events_fraction_map(
     _zero_swatch(fig, fraction_colorbar)
     for row, label in enumerate(row_labels):
         ax = axes[row * columns]
-        ax.text(-0.08, 0.5, fill(label, 20), transform=ax.transAxes, ha="right", va="center", fontsize=TEXT_SIZE)
+        # Turned up the page, a row's name takes 20 px of the width its six panels need, not 70.
+        ax.text(-0.04, 0.5, label, transform=ax.transAxes, ha="right", va="center", rotation=90, fontsize=TEXT_SIZE)
     headings = []
     for ax, label in zip(axes[:columns], column_labels, strict=True):
-        heading = fill(label, 10) if layout == "columns" else label
-        headings.append(panel_heading(ax, heading))
+        headings.append(panel_heading(ax, fill(label, 10)))
     # The scale-bar strip leaves a panel narrower than its heading ('Compound'); the columns spread until no two touch.
     space_column_headings(fig, headings)
     return fig
