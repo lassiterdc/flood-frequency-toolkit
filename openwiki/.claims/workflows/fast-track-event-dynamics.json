@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d9766299a12f789822e5734edc81baca2cefa7a1afceaff0d28229411cf3e6c4",
+  "pageVersion": "sha256:b0f7f615c75d4ee8591a6c8de97e9a170edd4312f6f50d5dc159881a3160ab93",
   "claims": [
     {
       "id": "claim_d4a11b5ced4d4e98b819560bf3ce3fd6",
@@ -183,10 +183,58 @@
           "version": "repo-lines-v1:sha256:5f2e59db3e9fc7ef5d00bc6c328436b02372fd66c150c5d759ce1ca3fcb10d53:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MDNiYjY1YTlhZTdiOWNkMDkxMmI3YzdhNTNmOGMzNzM5ZWJmZjRhNmM5MzdjOTA3NGQyNzcyMmNmYzRjYWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExNDNiNDM5YmYwYTQ5MTFkYjVlYWFjNzcwNTBjMDYwMGIyMDgwNDAwNGM0OGNjNzJmZDIwNDZhMzJiZTgyMTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjYmMwZjVmNTU3ZjRiZjM3Zjk1ZTU0MDBhMTlhZjYyNjZhNzYwMGZjYmZhNTQzM2U5ZmM1MWIxNjI0ZjAzNWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_fa5305366ee4434790cb86cb7ab7cb2d",
+      "statement": "The static volume figure consumes event volume histories in mapping order and plots four series in a requested 2×3 or 3×2 layout. Its black-cased dashed yellow line is the signed compound interaction, not the combined simulation volume.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures_attribution.py#L170-L176",
+          "version": "repo-lines-v1:sha256:f60bd31cabd0a739571b83a0859b1f605c94c1f853f24e7ac7d61d4c6862810f:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI2NWUyNzYwYzAwZWVmYTdkZGI5MWVmZmFkZDA0ZDliZGIzOWQ1NzM4NzFlMGFiZDhiNzcyZDkzMGVjNzQwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjUwNjhhZDgyNWQ4MDY4MGFjNjVjZjVjYmIzNmI3ZmMyY2Q3NGJkZjk4ZWU1YmVhNzY2NDEwNGVlM2FmNzFlMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTVjMzhjMmM5MmE2OWM2OTg2M2JhNjYwOGZhNTAyNDVlZTg1ZTFkM2JjYjRjYWExYWM3ZmM3YTUyOTAxZjEzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYyMjk3ODU1NzNmNzUzNGMzZjgyMzdmZmIxZmM2ZjMwOTliOWYwMGEwNTk1MWM4NDNlNDM3ZDJlM2U2YzNhMSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L197-L208",
+          "version": "repo-lines-v1:sha256:afb8245eb2247de675fbbfb0b302835c24e2774f5317d687953d0d44a17b586a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlYjNjYmI4ZGJkY2JmYzgxOGI4ZDhiMTQyMzI4ODllZDZlNDU1ZDQ3NzUxZWUwYjA1MDhlOTQ3YjdhMzdlMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2ZmIxNzhmNzg0MzY5ZTU4Zjg3YzE3ODY2ZDNhOTVlZWU0ZTJhMDJkMzAxZWYyYzI0OGVjZjE5OTFmYmZlYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkwYTk0NzgxNTEzMDhmOWQyZDhlZGI4ZWFhZDZmZjdkMWIzNWNlZmE5YzU1YjMwYzczOTNhZGJmMTlkYzAwOTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMzE3Yzc2ZTFlYmJkZWVlZDg0OGMzYzMzYTQ5Y2U1YjcyODBkMDMwOWYyMDhhNjJjOWRmNTRlZjIwMTUxNmEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L217-L275",
+          "version": "repo-lines-v1:sha256:c2bdd5780508e527e48399bf671b8793aa7e02337dec3eb2c52e982d4ff0e5c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiZmIwMzVmN2E1YmEzM2M5MzYwODEzMjkxZjY5ZTdlMGYyNDJjYzM1YWE0ZjJhZmZlMTBlNGQxMGUyMzZkZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjczYWM1NDAzNWRiZjRkMGZjODk3ZjRkNjU1MTU1MzE2ZGYxYjdiZGZhNjU0MTM0ZDcyYzhmMzM0MGY1MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlNDMyY2M5NTkzYjA3YWU4ZjhkZTc1YmQxYTNhNWU1MWJlNzljZjRmZWM1YTgwNmY5YmMyMTRmODE5ZjVkZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1MjA3ZDZhMWMyNDhhMjViZTMzYzY0NzY2YjdkNmY4MmVmZTdkY2IyNWMxNjhlN2EzZDA4YzA4NDE2YTllMDEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L75-L88",
+          "version": "repo-lines-v1:sha256:6682a4466d5c528d9bd5b8ebc54476a40fd11e80f2a2bc257a1964b1cd030f8f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWM1NjVmOTRmZWRkYzhlZWU5YmM2MzMxMjE2NzFlYTFlNzdkMDViMjE3YThjYWVkNjZlOGFkNjUxZTUyNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NmIyNjQ0ZTFkYzNkNDE5NGIwZWNhZjEwYzI4Y2Y4MWVmYWNjYzgzOGM1YjFmNDY3ZmEzY2U2NWZhMWIwNzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1Nzc5M2ZmNWQwODUzNDI2NzQ4ZDVlNzM2ZWUyMDQxMjMyZTIwZjk3Nzk3NDkxODRjYTU2OGUzN2U1ODVkMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhOTc3NzhmM2NmMTdmODkyYzIxYmVhNzVlY2YxOTU3ZTk1Y2QwMWY0NjdhMjJjYjgyNmIzM2ExYzY3NmMzZDEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/timelapse.py#L382-L402",
+          "version": "repo-lines-v1:sha256:260d1f8d3645cc1250043a4d96eb7ae7e9c0afd5c73a8a033738fe17ca5f40e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhYzlkOTlhYjZiNmNiMTI0MWU5OGQ4NDQzYjhkMTMxOTRiMjZmYTMyY2MxNmE1MTBlNDY2ZTZiNmE5YzFmMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMzI0YjU1MzNiOTQzZjgwOTJiYjI5NjQxNWEwZDNlYTFkMTY1NWEyNTcxYmZjZTllOTkxNDJkZDQwMjNmMTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiNDcwZDg1ZDdkMjEzMmQ1YjkyODQ1ODUzMjJiOTQzZmJlNDZkNzQ1YTBlOGJiNmZjMmRlNDNkODc2OTY0N2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkYWZkOWM1ODk1MDk2ZjA5NWFlNGY5OWI3ZjhlNGY4YWQwODhmZmE3ZjdmY2RjOTZjMTE2ZTM0ZjM5MjJjOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e07ccbe455e54b8fbedcaae3bbae830e",
+      "statement": "Static event-summary products save a single PNG rather than a player; the event-summary checker derives the requested IDs and validates the saved PNG's labels and, for volume figures, its recorded grid and aspect.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L163-L191",
+          "version": "repo-lines-v1:sha256:10d9f602e92923583fb3eae161c24d93e78670e03731c250699bce5c0fa53e75:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNmE4ZWJlNzlkZjAwYzI0MzQyY2JiNmFlYjM3NmYwMTI0MGVkYTQxYThmYjIzNWU5ZWFkNTJiZjZlMTc4M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMjU2ZTIxYTQyNWYxMDI4MjA4YWE0N2IzNDFkNWRjZTc2YjI4M2MwYzU5MjVmZjUxOTA1OTJjZDk0NDc5YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNzA0ZTAzMGIyZGZjNzQ0NTIyOTA2NjE4Yzg2NGQ3MzllNjc5ZTU2ZDRlNGE3YzE1MzQxMmIyMjYwMmM1MjQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L1610-L1627",
+          "version": "repo-lines-v1:sha256:296fdaad9365264557e6c60227623bc9acb36c9f31c6179ba86bb936910ad25d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZThiNDFiMDE1YzZjZWEwOThkMzgyZmZlMDkxNzcyOWRlOTAyOWE2MDgwODFmNGQzZTBmNDZiZmFmNzQ3MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYzQzNWRkM2Q3OTA4MjRmMzlmMjVhZDliNzgwZjgyMTVlNjQ0YzU0NGI1ODJhNTc0N2Y3MjA3YjI4MTU4MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJiY2ZhMDdmNDJiMDdlYTZjMjkxMWM5M2ZiMjE3YjQzMmI2YjQ4ZWIyNGViNjUzYWViNDBhNGY1ZDRmNDc1NTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRjMTIzMTBhYTg4ZWIzM2Q0MmJjMGQ0ZjgyNTczZWIwNDVkMjExMTkzNGVhYTM3NjlkYzY1YTdmOGE2ZTJhZTgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L1630-L1661",
+          "version": "repo-lines-v1:sha256:efa0668437264fc745d6daff546e83011370d48a7ecc161770c6cce4772a4a1f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyMWFlYzFhOGZiMDBlNjEwNWVmN2E0ZTlhNTdlNzRjMWEzZTc3NWVmYjhjYmRlMDM4OTUyN2E3MzZmYjAwNGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ4MzE5YjVlNjBkZDk0NzE3NzdhODZjYTdmOWE2ZDMyMGM2ZWUwY2MyNDAyMTQ0NzFhODhkYzc5YzE1MDk1NmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4MTdiYjVhZmJiODYxZWQ4MzkxNzU0NWJhMzNmYmYyNTI5MTYzNjQzZTc2NmM5MGExMGIzOTlkZTBhZDNmMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYzZGEyMTlmN2M5MzdhZThlNWRiYTNkODYxM2EyMTMxYWM3MWRlNmVmOWJhMmRmMDUxODBiZmE3M2IzYjgzNDgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L1808-L1810",
+          "version": "repo-lines-v1:sha256:37415f373d50e6df54e663201159034d7e5aca151f19061302692de0f564419b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVmZmEyOTM4NDAxM2I2OTM3YjU4MWJhNGVkMmQxZTc5OWU0ZGFjN2UyM2YyNmJhNmRjYWJjOGFhMjI5ZjJlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE1NTYyNmRiM2IwMjQyYmMwODBkYzBiMzM1NzFiODQ4ZWFiMDhmODdhYjQ2N2EyOTUwMjhiYjY4ZmI4YTI2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzUyZWRlZjkxMGZiNjgzMTVlZjBkNzFiNzlmMjdlMDhiMzE5MTAzMmRmZmNmNWJhMDgzZDQ3Mjg1ZDEwNzIwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjZmYjg3ZjNiNjkxNjVjYmRhMzJmMmIyNTY5ZTVlZjA3MDk5MjZlZWZiYmQ1ZGQzYzYxNGE1MjhiMGQzZjEyNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T06:04:52.266Z"
+    "at": "2026-12-14T05:42:14.012Z"
   }
 }

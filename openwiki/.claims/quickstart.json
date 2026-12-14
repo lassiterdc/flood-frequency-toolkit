@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:bed7024a956d06ca5ec68d2ceb16a569a2ed30b318175a3755e58a16bf1e3e13",
+  "pageVersion": "sha256:f476b37628b1405ede6e465096393e8b2fd8d2388d6ae7920e62741d9cf7253c",
   "claims": [
     {
       "id": "claim_8f08e0cc6d3641018066f282b7467f93",
@@ -163,11 +163,11 @@
       "statement": "The fast-track notebook checker inspects the already executed saved artifact rather than rerunning the notebook.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L1848-L1912",
+          "resource": "repo://fast_track_eda/notebook_check.py#L1844-L1908",
           "version": "repo-lines-v1:sha256:1493a76e9fdadadd86225d46a821f61a13a7ddc776385fd24ff5bd6fa5865448:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzOGRjODczNzQ5OGYwMWUxOTkzNjJmMjQyMDlkOWFmYWEwMzc1MTc3YzI4NjYwZWNkODcyOTQyNzQ1NWQ1NWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZGEzNWJkNDJlNmIxY2M5ODZkNTRjYjBhYWJlYTY2ZjBiOGM2ODFhNTQzZmRhMTc0ZTVkYzI1MDk3ZWU4YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjNDg3ZmRhYWRjNTU0OGMxZGU4Yzk4ZjdiZDNmNzRlZGE1OGIxNTdmYWIwN2E1OWIzOTBkNDYyODZmOGJhYzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
         },
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L350-L366",
+          "resource": "repo://fast_track_eda/notebook_check.py#L351-L367",
           "version": "repo-lines-v1:sha256:41d51b6bdc0bb994976b2d07f9763e4cd81465257f377f629e8a154f5f1a3ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjk1MjA4YzQ0MzBmZmQwZTgyOGY2NGIzY2EwNTRkMzZkNjFiOWEzYTE2Yjk3NDM4ZjcxODNjMDQyY2M3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMjA4MGFmYmE1NzRmYTA2ODUzMTAxNWYyZDNkMWFmZWZlM2IyMTY1YjAwYWRkZWYwNDkxMDg2NmRlZTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2OWFmNGEwMGVkYjE5MDE5MDlkMjJkZDc0OTNmODM3Y2M2MjQyYzI4MTU4YjFlNTljODE0YTBiMTljM2NlNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMDhlMjQwZjdmZDBjYzk3Mjg3OWI2N2M5NGM2ZTkyYWJiYzRjMWViOGYzOTkwOGM2ZmJjMTU3NjQyNWQzOGEifQ"
         }
       ]
@@ -187,7 +187,7 @@
       "statement": "The notebook checker requires exactly one mode per call, and selected modes require additional project inputs such as an estate root, readiness record, or exposure manifest.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L1816-L1847",
+          "resource": "repo://fast_track_eda/notebook_check.py#L1812-L1843",
           "version": "repo-lines-v1:sha256:6845665353183dd2cf7dd0ab9e35fdb0fd1e14e142732ab74e7e9f5b93d37767:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzYjIxNGJjZTk3NzI1OTQzZjZmOTdlNWRmZmJkNWE4NjY4MzdkZmUzNTdkNGQ1NmM2ZWU2OWFlNzAwYjViMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5ZTA1Njg4YjRiN2JhZjNkOTA3YzMyNTVkMDk4ZjAwZThkOTJmNDI5MjdhMzQyN2Q4ZTEwNGE0MGM5OGQ4NTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFiN2FlMWUyZTJkMGU3ZDBiZjFjZThiNjJhNzg3N2ZlNzJlNjM1ZTRiMWU1YTQwMjhjZDljNjE3MTc0ZDhiZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE3OGIxYjgyM2FhYTc0NGY1YWUyM2UwMjVkYmIzYzFkNDQwYTk1ZDA2MmY3NDRhYzhiMjg5ZTRmZTcyYjE4MTAifQ"
         }
       ]
@@ -207,7 +207,7 @@
       "statement": "The saved-output checker has separate modes for the depth time-lapse, attribution time-lapse, and event-summary figures.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L1883-L1900",
+          "resource": "repo://fast_track_eda/notebook_check.py#L1879-L1896",
           "version": "repo-lines-v1:sha256:22b843e2ccdef42102831909a4d2e667bf34e839b720f9db7dd1c0e39d5c4f5a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzMjVkNDMyNGQzYTY3NDI4ZmUwNmRhYTc2NTRmYzVlZTY0NWQ0MzI1MDYzZGI0Y2ZjODc1ZTk5Y2MyMTM2NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM4N2E2Y2IwMTkwZGI0ZDMwMzZjMTY2NjE0ZjkxYjAxMDk2ZTI3MDQ4NzUwMDBmYjAwMDc5ZDI3Njk1ZDIwODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVlOWZlNTRjZjYzMzRmOWM3NTliZTk4ZDJmMzJmYWE4M2IyNmQ2ZmFhOTdkYzEwMWEyYTczYzQ2MGI3NTdiYjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYzczNDkzOGY3NDliNTkzMGU1MjZhMTQ1NmQ1NzViNDc0MzAxNzBmYjRlOWVhMzY4ZTY2ZDQxMjU1NmJmM2UifQ"
         }
       ]
@@ -231,11 +231,11 @@
       "statement": "The resolution notebook CLI rejects an interim result as full delivery even if the interim notebook passes structural checks.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L1867-L1874",
+          "resource": "repo://fast_track_eda/notebook_check.py#L1863-L1870",
           "version": "repo-lines-v1:sha256:2cde9bd81d7276f194caf8da43def9ea41f7c5c5a7c637caa1638638c5704095:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWFjOWIwMjc0OWUyOWZmYzEzOTVhMDhjYWM5NWM4ZjkwNGE4MjA4YTgxN2ZkYTI2NGMyZDQ0MWE0MDkyODc0NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWEzNGY5OTNlOGUzNTMwYTliZDEyMDY5OTgwYWIxYTFhNTI5OWM3MmU1NjUyNzY4YzVhNDA4MDc2ZWE1YWJmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDJhOTE0OTgwMTlmMmQ4YjQxNzVhYzk0YzFhZjYzZTFlZWFmNTM4ODIyMDgxMjhiYjBhNDQ3NjFjNzc3MmMyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTBjZDY3MjQzMDM0ZjcwZDI1ODY4ZjYzZWY4NDUwMmUyOTg1ODY1NTk3ZjMwZTczMGUzNDBmZjJhNWRkY2Y0YSJ9"
         },
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L535-L544",
+          "resource": "repo://fast_track_eda/notebook_check.py#L531-L540",
           "version": "repo-lines-v1:sha256:5dfa1ef3230f163e9b2f54373c059199803c8d4a8306814d5542bfdbe6171254:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MjI2ODQzOTk5OTc2ODBiMDBhNGM1ZTdiMDcyOThmYTgzYzA1Yjg3ZTFmMTA4NTNkMDQ5ZjcxZmU4NzIwN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExNWRmZmUzY2I2NTI4NmE1MmYzMDI1ZGYzYjJkMmY5ZDc5NWJmMzJmNGY2MmI2NGU4ZWY0MmUwOTBlMmZmMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZmE2Yjk0OGMzZmFlMGU5NDQ4OGMzYjg0MGIwODQ0YjYyYzFkNWQ1M2Y4MmI3ZTVkNjFkZTg5MzY5ZThiMzMifQ"
         }
       ]
@@ -245,7 +245,7 @@
       "statement": "Notebook 06's spatial-exposure product inventory requires full readiness and uses the staged exposure manifest to determine layer applicability.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L1216-L1225",
+          "resource": "repo://fast_track_eda/notebook_check.py#L1212-L1221",
           "version": "repo-lines-v1:sha256:3df1bcbe51d6291e1af543787194424c873d793868d13ef8dbe152d2bad57183:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMDY0NzBhOWMyYjhjMjYwM2JjZTEwY2NmNWQ5OTVmYzBhN2E3NDg5NTY5ZTJjZTczNWNjNDg5ZjZlYjMyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YjRhOTUxMmQ4ZjM3NTQ3YmIwYThjZjU4ZGViNGRkMjg3N2ZkMjEyZTFjNjE4OWFmN2FkNGQxZDUwYzNjM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5YjYwNmFkMjI4MmQxYTY4N2UwY2NmYTllNTlmMmU3NjEzNjNhNGIzNjM1YTRjMjI5ZGU1ZmEyNTEyZjNmZmMifQ"
         },
         {
@@ -263,10 +263,64 @@
           "version": "repo-lines-v1:sha256:87838783f4c3728610284533a970dd52a56c3ed1610776a911c6869b6fa143ed:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwNDNjYjhkMWE4Nzk1MGY2YTM0ZjQ1MmFmY2RmYTQ3ZTJmY2E5YmYzZDZhNjMwMzZmOTQyMzIxZDQ3OTg1NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4YTI5NDE2OWY4ZTA4YzZhYzRkZTkwMjY1ZWEyZTgwMmZhYzdlNDIxMzY5MjVjNjc1MGI2NDRhM2M1MWU0NjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZGZiZjQ1M2Y3ZjFiZWJhYjcyODM2MWIwZjM5M2VlYjRjMWZiNjY4ZjllYTIyYjkxNmRhY2Y1ZGZmODFkODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMzFkYjJlOWNmM2QzODdjMGVmM2QxMWM4MTUzMTI2YmYzNzVmYzMyNDQzZTcyNWJmMTY5MjU1M2QyYjMxMDAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_c65f952ed3db40faafe6a49ad226ef55",
+      "statement": "For each feature and depth edge, feature_first_target finds the smallest requested target at which an eligible cell reaches that edge on the cellwise depth map.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L630-L658",
+          "version": "repo-lines-v1:sha256:d59ddd0aa99dc7a4459e9bef7492c09c5ccccc9600b416801d3c3b787c119956:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5MzIxOGQ4MmY2ODRmMDZiNTdlZDAyZjdhODQ2MWY0NDA2YzdjZGY5OGMzNzI1YzU2YWEwYjQ4MGQ3NDZhMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YTYwOWIyZWZkN2IyZTYzZmMzMTIyYTNhYmU1YzZlMTE0MzQ4YmM2YjRiYTMwNGZkN2RmZTI0NzA4ZGZlYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRiNGQ1YWI4ZjhkNmUwZTgwNmZjMThlNDA5ODJmMjA1ZTdlZGJlOWFiOTRhOTM4NDJhMWM2MWZhYTZkYjY5MGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMWI4MTUxMTRiMGM2ZTJiZmQ3MmFjZjJmZmM4Zjg5Y2FiMjg4YzBmMjg5MTBmMWQ2ZmU5OWQ3Yzk0NjkzOWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66efdb81ba13448788c1e874dc7dbe81",
+      "statement": "For each polygon unit, target, and depth band, unit_flood_area sums the cell–unit intersection areas of cells in that band on the cellwise depth map.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L661-L699",
+          "version": "repo-lines-v1:sha256:9040210546e253f1f6ddeafbc67d57a534fb966fcd0f7647aa1a71f3f43a4b5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2N2M5MzYzMDYxMGI4Yjg2YWMxZjYyZDliNDg3MWIwOWVmODAzYTc0ZDI4NDAxNDc1MWFkMDE1MGZkYmI4YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzRkNjI2MDFjM2QzOGI2NzQzMDQ1ZDQyOWI2MGViZDliOGIwN2M5YWM0Zjg5ZDViMGYyODNkNWM2ODgwNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0N2UxMmEzMTcwMDEyNzdhODRjNDdmY2IxOWQ0M2I2OTRiMmVkZTExZjg2Njg3OGNmNjI2NGExZDBhODJjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNWZiZThhOTg5N2JiMmQyODkyZWZhNjZmODE3YTA2MmJmZGNmMmQ1NjBlM2M5MGUzZWNkYzgwZTFjYWNkNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_746d372dad684c13812b39ef180c9044",
+      "statement": "At a single target, unit_driver_shares splits each polygon unit's exposed area among drivers using cellwise attribution fractions rather than depth bands.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution_exposure.py#L42-L65",
+          "version": "repo-lines-v1:sha256:11dfa481f80ed86b3b58b37908e669f70510ec6e9a1c85f431024746a93fc367:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOGNkOWY5MmE4Mzc5YmE1MzY1YTRmZGIzNzQ0ZmIzMjMyM2I1NWRkZTFmOGFlNDU3YjcyZjAyYTA3OWJmODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0OWVmMmU5ZDc3ZGUzNzFkNjdmNWZlMTcxNmZhNDg0M2E2YzVjMTMwOWE4ZTJlNGE2NTMzNWEyNmVjZWIzN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNzlkMjgzODdiODIwY2NhMTVjNzMxNjc1MTRiZDA0ZTk2NTNmZGY2YjA1ZGU3ZGVhOTkyMzJlZTBhODNhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e622ca411324fcd83b0d4eb14a9eba7",
+      "statement": "At a single target, feature_dominant_driver classifies exposed features by intersection-weighted attribution fractions.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution_exposure.py#L78-L100",
+          "version": "repo-lines-v1:sha256:77926c3205baf41e4c73ab854706ae7e6e0d09f112f053555438ab90bf285275:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYjE2ZDY3Yjc5NzdmZjhlYmQ5MzBiMmRlZTMzODQ2MDFmMjc4ZmE4ZmZmODNlYzBlMDJjMWY4ZDcyMTU1YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNDRkYjUzZGIxOGUwNDdiZTlhYmVjNDBkNjg0ZWNiZWEyM2IwZWU3NmJhMTRkOGIzODQ4ODcwZTBhZjUxOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0NDcxYjQ5NTIyMDg4ZDRiOWQxZWM5ODY0OGY4MTFhNmQzNGEyYWVjZDJlMWUzMmYyNzBiZTMzNjY0MzQyN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9b700744b37f483c82b7e2f8a204549d",
+      "statement": "Both static figure display helpers emit one PNG and store normalized panel boxes relative to that PNG in the notebook output metadata.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures.py#L1653-L1706",
+          "version": "repo-lines-v1:sha256:01a3a700428a5361a59115a37664371f3da7e9089173e185f7135a7c5b1f0c83:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMmM3ZWFmNDAyMzE3Mzg3NmQ0NWQ5NzJiMTBkOTgwMjVlMzUwN2ZhMTg2NmFmYjFiOTk0Zjc1ZDc0ZmExOTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhODJlYmU5ZWQ0MDdjM2E2YmE0YjAwMzQyOTJiYWE1MmMxMWNlNWFlMjg2MTA3NDAyZGU0NzkyZWVlY2FjZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L175-L191",
+          "version": "repo-lines-v1:sha256:73cd496f8867a78ca31c79b5f22f11f224ce8790b436ee7608e36623a5e27ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzhiZDQwZWVkYjk4YjAxNjczMWM5YjY5MmI1NjliODI1OTA4ZjI5YzVjYTI3Njk0MWNiYjgzOTU2OTVlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ODliMDQ0OTkyZTE3NzAzNjM1OTRmODMwZTBkYzdlMGM5NGViNmNhNTg0ZTc5YjExNGU3MDlkNWIyNTkxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNzA0ZTAzMGIyZGZjNzQ0NTIyOTA2NjE4Yzg2NGQ3MzllNjc5ZTU2ZDRlNGE3YzE1MzQxMmIyMjYwMmM1MjQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T06:04:52.266Z"
+    "at": "2026-12-14T05:42:14.012Z"
   }
 }

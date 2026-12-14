@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3e98d5fbc6434f880ec29dd54a2362e6571cc4eebc01dbe50650972e6a499b13",
+  "pageVersion": "sha256:8d98c56e58059cc46e4a24803c5968811dd0963de9185449be6c24b6d3f79ad9",
   "claims": [
     {
       "id": "claim_863289a88d1b491bbb486108f253dcb2",
@@ -79,15 +79,15 @@
       "statement": "Staged layer loading checks file hash and stored CRS, records any applied transformation separately from service references, and clipping retains only features with positive area or length and records original and clipped measures.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L133-L169",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L134-L170",
           "version": "repo-lines-v1:sha256:f0063b087a380ad0ab2886696425df5746e6a85c6016a13e2bca5673d7bedac4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyYmNkOTgxYTkwZjlhY2YyYWIwY2VmMDZiM2IwZDQ3ZWJkZmJlZjAyOWU4ZTJhOWMwZDY0OWZhNTA5OGNjOTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2YjNkY2VhYjk5NWFmOTY0MTM5ZTI2Njg3ODU0YzBhMjk0ODJlOWQxNDBhNjRjNGRlZmE5YmI0ZTIyOGY1NzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5YTI1OGRmZTBjYWRhNTA5NDc5YTBlODUzMGJkMDRlNTczODE4NTcxZGFmZDczNjY1M2NhYWU0MDNmYzg3YTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjliYTg2YmYzNTA3NjY4ZDA3MTlkZDBhY2QyODg5NDM3ZDc4M2U2ZDZlNzFiYmNhMjljZmZkODU4ODgzZjlkYzIifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L201-L249",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L202-L250",
           "version": "repo-lines-v1:sha256:b0fb048d56be6e1708b00e6f7b4ae57c036f99937574393120f3f0efbc832047:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NjFiZGJhZmY0NjhlYWEwZWVlNmQxZGQ0YmQ2MDhhYzgwZDdhODAxZTUyZDM0Y2M3NjRmYWIxNjI3MzE3MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBiNDY4YWQwYWJkNWRmODYyMGJiOTRiZGZmZTg1ZjQyMTEwZWNkYThhZjc2NGE0ZDVjM2JhMDZiYWE1Zjc3M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyZDYwNGQzYTdiMWQyNmEwYzRkOWM3YmE5NmFlNWRlNWFmNjgyNjE3ZmEwMTY2MzZiMjAxNjlkZTBkMWQ5ZjAifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L992-L1016",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L1096-L1120",
           "version": "repo-lines-v1:sha256:7c3d3bf635e8d02ba2acd85cadfded39d0cdb745838e33ade0d8a3edef3507be:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiZjZkY2EwNjk2N2VkZTQ5NzlkZDJhODk1ZjRhNjI4ZTY2ZTg2ZDhkMmYxZjcyZmZjY2Q3NzMyYWQ2ZDcxMzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNGY1YTFmYWY1ODg1N2EwMWZlOTk0YmQwM2I5OTQ4NDAwZWFmNzBlMDBkMzBiNTU2ZDc5OTFlMDU3MzVjN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjNjA5N2JhMmRhZGJkZDc3MTU4MmI3NGYxMjFhOWQxOTc0N2ZhNTM3MjBkNzQ1MDVhZmIwNjYwMWNmZGJjYjYifQ"
         }
       ]
@@ -97,7 +97,7 @@
       "statement": "Unit assignment splits clipped features into pieces retaining original full-feature denominators; it assigns shared boundaries and overlaps by input unit order and records unassigned measure.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L716-L736",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L820-L840",
           "version": "repo-lines-v1:sha256:55ad3e2409cfb95ea1953deea3bf374c6a11a025664b3a1f5568f31f617c9951:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhMmQ0OTY2NWZjZjE3Yjc5ZjM3ZTdjNTI4M2UxOWMwNTgwNTliM2IzNzJkOTIwNzgxMjZiM2YzYmQ0NmJlNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZDExZjIwZWY0NzMwNWM0Y2Y2MDQzYzc2NzdiNTI0ZmMyNDI4MDhlNDMyNjUzZGI2YmNjMTA4OTg1YjJhYWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNGY1YTFmYWY1ODg1N2EwMWZlOTk0YmQwM2I5OTQ4NDAwZWFmNzBlMDBkMzBiNTU2ZDc5OTFlMDU3MzVjN2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4MjFmMGRjNDlkMzAxMWRmYTg4YTY4MmFlN2FiYzdiNDNlYzVlNzNjMWNjOTI0MTQ0YWQ1MWJiMGE1NGZjMDUifQ"
         }
       ]
@@ -111,19 +111,19 @@
           "version": "repo-lines-v1:sha256:d9d53a1bf4d2916fc2f9aa7848d1d5de48bef79ce220ad17cd2fb94504f9148c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRkODBiNjg3NjllMjhmYTAyMGU0M2JkNjk5MDEyYTQ0YzM1YTk0ZTNiMzFkMDBiZDExYWVkZjZkOWE1ZDEwNTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkMTUxODMzZDQxNDkwOGRiODNkZDU5ZWM5MjU1NTRkOTZkZWM5ZmZlYjk1MDkxMWU0M2M1MjJhMzBlNjg5NWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2NmU1Nzc4NDc5OTAzMjkxODYzNTY5MTQyMDNkNjQyMWJhYjg2ZGU3NjBmNjE1ZGZmZDcxNTE1M2U1M2QxZDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg0ZTBmZDE5MjI4MGY2MmIwM2JmYjNmY2MxY2RmZjFmNmRjNjAxMzg4NzYxYzU1Y2MzZmQyYzE1ODZiYmVjOTIifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L408-L415",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L409-L416",
           "version": "repo-lines-v1:sha256:2199c719be5e059b84e1604c76268c6b493cac5b74b2d64143eda7ba8cb5c6c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFjNjFiMTgzNTFhNDc5YTc1YzBmNDBlNGQ0MTY5YjQ5NDFlMzc1ZTQzMDg3NmI5Mjg1ZGU3YTRlN2Q1ZGUxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAxYTE5ZTA3NDY2OTc0NDA1ZDlkMDUzM2UzNTE5NmY5ZWUzNThlMTA5ZDk0OWRkNGIwMWY5YjgxYjA3NmMwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNlNTJiNzFlZjcxNzU3NjdjY2JmYmMwZDhlZTllNWM5ZDk2NTVkYjNlNGE1Mjg5YjYxNTQ3YTM2YThjZTQyMSJ9"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L461-L469",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L462-L470",
           "version": "repo-lines-v1:sha256:95907526ae0cc4ba218bffa023885d7f2793060f64b08547f08590b18ea922bb:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJiMDU5NmM3NmZhZGJkNTJhMWZkNmRjY2EzYmE4YWI5ZTEwMmZmMWEyMGEzZGNmODA1YTAzZmY5MDIzMjczNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg3ODBlZTlhZGI5ZGI4OTY5MmZhNjkwYjVmMDgzZTljYjUzZDYyZDNjOWFhYjI0ZGY3MjI0MDU0YjMwMWRlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmNlOWQzNWNlYjZhNTQ1YThlY2QxNDFmYzE5OWI5MjQ4ZWU2YjQ4MDA4Y2ViZjY5MGM1NGUwMzQ2OGJhN2E1ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjE3OWI4ZDllY2Q4MTlhNzNhYTRiYTU1ZjIzNTdmN2U0NDQwMjU3YmRhNzA0N2I5YWIwOGFkYTY4OTI3ZjFkMyJ9"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L522-L539",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L523-L540",
           "version": "repo-lines-v1:sha256:3ef4a73ad7bd5b8311ca1e608daeaee990e37a1dc145a5a174faff0fe197766d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4Mjc4NDYzN2RmNGYzOTU0OGM3OTdlMWQ4ZThkYzg3MGIzOThjNjI0ZGJlNzYzY2Q2ZjliM2NiNDVhMWIwYjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzMWZhNGRhODhlYzJlZTVlZmFmOTg4YTE0YWJmMjA2YTRmYjU1M2IwMDc2OGNmNDdhZTgyY2M0ZWY2YTYxYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYjYxYzVjMzc3OGM3MmNkMDFkYWEzMGQwOTJlYjkwNDJkMWM0ZGZjZTIyOWQ3NmJhMzA1MzgxYTIzNWNiNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyNzZlMTBlMzY4MjI2ZmFhNmZlYjdjNzE5NjViY2NlNzc1NDVmMDY2YTU5MTE4NzdjYzZhZDkwMzljZTMwZDIifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L568-L576",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L569-L577",
           "version": "repo-lines-v1:sha256:66474205cb38b84878133ede7a7039ce736be91f00cf425798871707a0166e5a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzBjOWY1NDA3YzFhOGU4ZDc0MjkyNGUwOThjYzhkMTY5ZDA2MWY5MGE4OGI5ODRlYzljYzMwOWMwZGQwODUwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2E2YzlhODIxYmJiYzVkOTcyMGI0MzI0MDc3ZmNlYzRkNmY3Y2QwYThmY2FjYmM4YzAwMDg0M2UxZjQzN2JkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODk1NjgzOGNkNzc2N2VhZDYzMWM5ZTU5MDkzYTA5NWIzMTEwNmZhNzczNGQ3MDQ4ZGUwNjE1YzA2ZWVmYzgxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjVjNmE1YTBjZmMzNjE2NGVmZTkzMjZiYWRlOGQyNzgwYTY2OGE5MWQzMGU5NThlOWY3NWYzNmU2ZmUyOGY4NSJ9"
         }
       ]
@@ -133,12 +133,16 @@
       "statement": "Any-cell exposure depends on the cover rule, with center coverage restricted to polygons and unknown status when eligible cells exist but all lack finite depth; weighted exposed area or length is cover-rule independent and reports valid and missing measure separately.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L438-L458",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L439-L459",
           "version": "repo-lines-v1:sha256:ef668d8c97f197f4c079d7f13c7177699176beed0a176b0f558f4bc43f7b9829:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2MmJiNGQ1ZDkyNzc1ZWRkOGRlZTk0OTdmMDRiZWU3YmRkZjJjZTNmZjk4NTQ2NGQ5OTc2ZDk0MGM3YjQ0NTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NmUzZTdiZGMyZWRhYThiMmMyY2JjOWQzYjI5YjJiZTEyMTJmM2RlMTlmNDVmMmYxMGYwZmVhZTE0OTVkYjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZDNmMTI5MmEzNjljMDAwYzVlZGY0ZTA4OTA4NDg4NzExODM0NDFlMjRhOWU0Y2FkNTIxNGYyZTFhMDRhYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZGEwYjUzYjhhMzRlYWI5MGM0M2I5OWRlNTc5N2JmNTQ5OGU0NTBlNjVhNTA2OTEyMTU4MmYzY2Q2NGUxY2MifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L579-L614",
-          "version": "repo-lines-v1:sha256:b553e257d21c80240878ceedfc72aac489f8bd0ae94fb457e4b2486a73a4019e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYmU2YWE4Y2I5YWFmZTBjODlkODkxMTlmOGY5MDc4Nzk3ODMwMDU0NmE3ZTA4NGRlZjQ2MzMxNjczYWQyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2YTcxNTI1NzJlZTg0ZjEwOTA2Yzc0YjlmMmE5MjQzNGRkYWIwZTNjNDI4MTNiMDRlNTk3ZWZjZWM5NTFiMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZGM1MjQzNWJlNmQ5YjEyZDk5YjRkYjcxYmJkMWMyMjg1YmZjZTYzZjVmNDc4ZDA5ZTdmZjNjYTVhMzJmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjNGYyZjBhYjhjYWY4OGQ0OTFlMTQ3MmViMzUwZDliNGI3MWRmOGM0MjRiMzY5NWRlYWQwZjE3YTQ2NTZiMjIifQ"
+          "resource": "repo://fast_track_eda/exposure_layers.py#L580-L596",
+          "version": "repo-lines-v1:sha256:0168cf5f0b4e64479533355f20119030307027cf518f7c4abad01c94c112ff72:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYmU2YWE4Y2I5YWFmZTBjODlkODkxMTlmOGY5MDc4Nzk3ODMwMDU0NmE3ZTA4NGRlZjQ2MzMxNjczYWQyYTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDVjMTJkMzI5OThlZDk0MDVhNGIwOTU0Mjk3YmY0ZjVkNDE1ZTVlZjg1ODc4ZWQzNjRkMmI1MDhiZTc3ZTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxZGM1MjQzNWJlNmQ5YjEyZDk5YjRkYjcxYmJkMWMyMjg1YmZjZTYzZjVmNDc4ZDA5ZTdmZjNjYTVhMzJmNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NDkzZWU1N2ExMWUyOWE5NjhiYWE3YTRiM2ExN2U4ZTU0ZDVjZGZmZDlkNWZjNDY1Mjk0MmU0MjQ1ZGFhMWYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L702-L717",
+          "version": "repo-lines-v1:sha256:5af70431ec07ab104342c57b5ef66e2b953020d88e146081a6daedb4ccdf0315:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxNzRkYWUzNWVjYmJiODYxMGQxYjliOTcxYWM0ODFjZmZmNTljMTM2NzM5ODcwYjU1ZTFmYWQ5NmRiMjY0YTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NzljNjM1ZGE3MjI3NjQ3NjY0YjA2OTMzMWEyOWE0YzNmZjhiNWViNzM5MmExM2I2MjI4NDE2YTIwNWZjMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkOTQ0N2Y0ZmQ1MzA2NTFhZTA2ZWNkYzliNDI5Njg3NzI2ZWQ4ZDZkNzZjMDA1Yjc5NmNkNmI1N2U5ZTRlNWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwYjMzY2M4ZWYwNGU0NTQ4MTk2ZGI2MjJhY2FhYWZiMzYzMDc4YjBkMTlkYTI5MzRjMmU5ZTAzYzhhOWNmNjIifQ"
         }
       ]
     },
@@ -147,7 +151,7 @@
       "statement": "Unit shares are ratios of sums over clipped measure; the any-cell numerator counts the whole clipped measure of exposed features, while the weighted numerator uses wet intersections.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L807-L848",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L911-L952",
           "version": "repo-lines-v1:sha256:d0b7041b774c81bac3590dce35043ee9cecb4d51c0224783c6dc538340a14259:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwNTU5ZjI5NmE5ZmFkMzIzMTYwZWViMmE3NTUwNDFhNjQ3MDBlM2QzOTFjMDlhYThmODNlYzkxNzhlNDI4YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzYTAyOTMwMGQ0YmI3MTAxM2YzZTYyOTQ1MzNkN2IxOTdjMTFmZjJhY2NhZmY0NjE0NTlhNWEyMzMwNTJiYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhiNjFkOThlZTQzOWJlNTI0OTU5MWUzMDYyMTRjMTAyZjkwZDM5N2E5NmM0NTA3MjNjNzNlYmQzOTcwOGJiYTcifQ"
         }
       ]
@@ -161,11 +165,11 @@
           "version": "repo-lines-v1:sha256:62099e30ae34bf7dca02f962c67927f5d8a7b39491462b4bbc4e469e6d53ea24:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNmQ4MDQ2ZTFlNjdkNzk3NjQ5OTdiNDNiMzc2NGMzODNiNzBkODczNTRmOGQ4MzdmMDRjOWUxMTY3OTZjOGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZjA0ODgxNDY3N2M0NmQyN2IwYTY2NWVjOGIyMzczY2EyNjgwYWFmZjVlYzIxYzU5MWZjNmVjMTYxM2YyYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkZGExMmViNjJhMjIzZTM3NmFiNTVjMjNhOWE3YzQ0OTFlZjkwMjcxYWI0M2YxZGQwYjA1ZTA0ZGY4YzVjOTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2Y2I4OTA1ZjgwMWI1YTk0YWE2Yjg1OGRkNDcxYjM0ZTYyNzgxMWVkMDNkY2RlNjgwMmJhMmUyNDRhMTU2ZjEifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L873-L912",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L977-L1016",
           "version": "repo-lines-v1:sha256:d16905d599e66e367b60d1fd6c595599a248e3c9364929cdaec827b2dca4ffc5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0NGFlYjg0YjgzOGVkZjFlNWM5YTdhNjU0NTIyYzQ1ZDdhMjA1MWMzMDhjOGIxNTI2NmVhYjczMzk0OTA0NzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NWE1MTk2NGExNWIxNjczZGRkMWRkYmRmMzI1YWY5MGExNDFjMTM2ZjdlNzNmNDZmMDE4MDQ3NTdiZjQ3ODIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk2ODczOGFlODA5ODI5YTI1NTFjNmY2N2JhMDJlMTkyNWQ0NTVkNWQ0MmY1YjYwMTAzOWRkODI0MzY2Y2Y4MzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1Yzc3ZmNlNWQ1ODVlZmE1NjRiMWI4MjlhOWE0MzZiZDM2OGU2MWRhZWM4NzVlOGU1NmM3ZmQ3MGNjMjkxZDQifQ"
         },
         {
-          "resource": "repo://fast_track_eda/exposure_layers.py#L915-L984",
+          "resource": "repo://fast_track_eda/exposure_layers.py#L1019-L1088",
           "version": "repo-lines-v1:sha256:c8f3a8f8298ef1d70670a7a7446cc1b0829b0a4e50fb016981bbaa1c97b682d5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmMGU0MjVlYThiZTEwZDVkMWI0NGY0NGEyNzY4Mzk5ZTY0Mzg0ZmY5YjQxOGJlN2NkMWVkNjNmY2U0NjE0YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhY2IwMDQyZDhhOTFmNzQ4ZTRkMTQ2ZGZmZjBmODFjYTgzN2NjOGUxZWNhYmE2ZDE0NjU3YmQzOGU5MzJiN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc5MWQxYzE4OWFjODBmMDgwMTk2MTgwZDk3MmQwMGNmZDA5MjU1YzI2ODc5NzAwMTYzNGNlODQxNDJlMjg4OGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3NDMxZTI1N2VhN2ZjMTA4MmI0N2IyOWRhMDZmYjQxNGI3YzI5ZjJjNTYwOTdmM2U0YjM4NTcwMWVjNTNjNDIifQ"
         },
         {
@@ -179,11 +183,11 @@
       "statement": "Notebook 06 requires full readiness with the ordered cohort, full reference and eight named exposure layers; acceptance checks independent member, event, grid and watershed pins plus exposure manifest metadata and saved HTML digests without reopening feature geometry or reanalyzing depth, and rejects uncontracted rich output.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L1216-L1285",
+          "resource": "repo://fast_track_eda/notebook_check.py#L1212-L1281",
           "version": "repo-lines-v1:sha256:0dd7e63efed9fbcbde21d35d6b357dc6de11a35262ada1c65e1ab3b0fa935f45:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjMDY0NzBhOWMyYjhjMjYwM2JjZTEwY2NmNWQ5OTVmYzBhN2E3NDg5NTY5ZTJjZTczNWNjNDg5ZjZlYjMyYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzOGRkMTUxNjVkY2E5ZDkxN2RiNDdiYWZlNWZjNjJkOGNhNDJiZDczMWY1ZGE4ZDZkNDM3MWQzM2I2ZWIwN2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzZGYyYWNmMDZlOGMzZjAzYzcxMzVjNmU4YWM1YTljYTU0MzJhYmUwNmE3NGFjYTBmZGQ5YTUzYTAwOGY5ODciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYWQzOGIzYWZkMzViYjNiOWE5MGU4OTAxZDU4YTllZjcxODAyNzUxN2IxZTExYjk0YjkyYzExZmNlNWUwNDIifQ"
         },
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L691-L779",
+          "resource": "repo://fast_track_eda/notebook_check.py#L687-L775",
           "version": "repo-lines-v1:sha256:cce8cfa01697ccd05e565fefe764bddbcaf06550c4cab9f9585476417f3d51dc:eyJzZWxlY3RlZExpbmVDb3VudCI6ODksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4YzY3YTJmYmUzOWRkZDYwYjJiNzY1YzQ0MDM0YmFkNjE4M2M4ZDM3ZDM1NTYxOTkwMTAzMTljYjQ3NGNlN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5MGMwNzU2ODRkYjc5ODQwNjVlOWEzZDdhNjNkMWU2NWM3Y2MzYzVhNjlkNWNiZTJiN2FmNWRmZTU2N2M0MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlNzU3NWMzYjc3NzZjZjJmOWMyYmZiY2E0NGYyMTQ4MTNhNzgyN2VhYTljMzg0NTRjNzAzYjY4OWE3NDQzODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiMjQ5N2MwMTQ0ZTM4ZmM0NTM1NGRiOTQ2MTA2ZmVmNzhhMzYxMDRmNzMzNzk0ZjliN2RjYjFkMjdmNjRjMTMifQ"
         },
         {
@@ -191,10 +195,82 @@
           "version": "repo-lines-v1:sha256:4a732ce617a17b3ac4314899ce1ad4196dbfc3aba28c2cf3cb34238400e3136f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3N2E3YzM3MDM5MWM4MjI0NDlhMzI4ZDY5NDI1MDM1ZTI2Yzg0MDQzNDZlMDM4MTE2YWE5ZTFjNDMxMTczNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NjNiZTQwYWYwYTkyNTg5ZTNmMDc0YTU1ZDZkMjkxYWNhZjQ0MDVkYTQxY2M1NTViOTgyNTkxOTMzZmQ1ZDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViZDA4ZTE5OGViNGI5ZDI3ZWViMDIwYmFhN2VjNGExMDI4ZGJiYjZhNzVjZWU0ZjljNTE0YzJhY2U2OGFmOTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViMjY5ZjIyODAyZjM4ZmEwOTZlZGM5YjI3Y2I1ZTZiNTgxNzg3YmM4OWNlZThjNWExYmI4YmNlNWVkMjg0NTgifQ"
         }
       ]
+    },
+    {
+      "id": "claim_cef64c1484ec47669bcd2030858c17c7",
+      "statement": "The first-reached and area-band helpers use cellwise target-depth maps on the pinned grid with nonempty distinct requested targets and any nonempty sequence of finite strictly increasing depth edges; neither ranks event aggregates.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L599-L622",
+          "version": "repo-lines-v1:sha256:c532f34f9bde8908793830eb1ad0de0ed70427e5ff95a692c91d2dd913a84bf5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NTRhY2I1ZjIxYjlhNGNlNWVlMTc4NGRhNDIzNzQ2MTY5YjA3MWFjNzAwNDRhOTI1MzZiNjNkNmUzZmUzNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MWI3OWM0ZWZjM2UwNDAxYzFkZWY1ZjM1NzMyM2IwOWJiNWE3YWU2OTFhYmZjOTJjNmZjOGU0NDA2NzVlNTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlZWVlMDI3YTIzYTIwN2UxNDRkYTQ4NDk0NTMwNTgwZTQ2NDRmNzJkOTFmYTA0OTQ2NDdjMjRmMmQ0Y2E4MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzYWZlMTMzNDJjYjU0M2E3NWNmNzhjNWNkZTEwMWM2Y2EyMjMyNTBhZjEyMmQ0OWM3ODAxYWExYjQ1ODdmYjkifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L647-L658",
+          "version": "repo-lines-v1:sha256:7592c40cbefb31d6ab6145d0c54117b438ff660894312e5925e703e5fa5f002e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZTE1NzY3NDMyZjg2MDBlYTc1Yjg4NTdjYzVkMWRlMmViZjgwZmI3Mjg5MDNjY2U5MzBmYjFiOTdlYjNkYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YTYwOWIyZWZkN2IyZTYzZmMzMTIyYTNhYmU1YzZlMTE0MzQ4YmM2YjRiYTMwNGZkN2RmZTI0NzA4ZGZlYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5NTFjZTI5MTI0ZTNmOTJhNTI3MDQ3NDE0ZTcwNzA4M2QyMzBlNzQ2NDI3MGNiNmI0MzZjY2U4NjM2Zjg1MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMWI4MTUxMTRiMGM2ZTJiZmQ3MmFjZjJmZmM4Zjg5Y2FiMjg4YzBmMjg5MTBmMWQ2ZmU5OWQ3Yzk0NjkzOWUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L674-L699",
+          "version": "repo-lines-v1:sha256:a9c5c51db7cad103b1e4753e0252d0bc3f58cb99c16fa11f21320b0f9333ff73:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmZDkxNjI0NTkyNTc4MmViOGVjMjQxN2RlZWMzOWZiZWQ5NGI0MDkzNzAyMzAyNTU3YzI1NGYxM2U0NTdlZGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzRkNjI2MDFjM2QzOGI2NzQzMDQ1ZDQyOWI2MGViZDliOGIwN2M5YWM0Zjg5ZDViMGYyODNkNWM2ODgwNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhODU3YWE4M2JmOGI0MDBjNGMzYjdiMDBlYmQ4OTViNWJiMTU5ZTY2N2UxN2MzZTNlMWVhOGQ3Y2MzN2YwMzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNWZiZThhOTg5N2JiMmQyODkyZWZhNjZmODE3YTA2MmJmZGNmMmQ1NjBlM2M5MGUzZWNkYzgwZTFjYWNkNzkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f239b08b724e42a18ddc0fd618424152",
+      "statement": "First reached reports the smallest target with any cover-eligible finite cell at or above a lower edge, or not reached. The class-change map subtracts the reference ordinal class, so a negative step means a smaller target.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L625-L658",
+          "version": "repo-lines-v1:sha256:a22e65aa1ccb40aa82491038991d054ff7a58bb00773946c46ef61eeaf94f9ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkNDZmMzkzYWVmNjcwMmM3ZTQ4NzIxMWFjMmJkMTc5NmJlMzczMjQ5MGMwMTU1OTBlNDFmM2RmN2NiMzQ2ODkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5YTYwOWIyZWZkN2IyZTYzZmMzMTIyYTNhYmU1YzZlMTE0MzQ4YmM2YjRiYTMwNGZkN2RmZTI0NzA4ZGZlYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NTMzMDQzY2ViNjE5NWRjZjI3YWI0ODBjMzM4NmQ4NTIxM2MzNjNlMzUzNTAzZDUxMTU5MGI3NDY0ZDQyMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwMWI4MTUxMTRiMGM2ZTJiZmQ3MmFjZjJmZmM4Zjg5Y2FiMjg4YzBmMjg5MTBmMWQ2ZmU5OWQ3Yzk0NjkzOWUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_exposure.py#L572-L613",
+          "version": "repo-lines-v1:sha256:d2aff115bbd3ba42b93d0e129b4827a523794053f82caa2102d433d037244df4:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzMmUwNjFjY2E2MTgyNzVjMjRiYmE5ZWJlMzBlMTBlMTZiZDQ5ZTVjNmU2NmY4MjI1MTAyMDBkNzgwMWM4ODMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjczYWM1NDAzNWRiZjRkMGZjODk3ZjRkNjU1MTU1MzE2ZGYxYjdiZGZhNjU0MTM0ZDcyYzhmMzM0MGY1MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4NWYyNjkxNDYxNzQwMTg3MWM4M2Q4MmM3Y2RhMjg5N2Q0ODRjYmY2MjZkMzU5YmVkYmJhYWE5YjMyYmQyNGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFlM2UxM2UxY2UxZGU0NDViYmY4YWRiZTIwMWZjY2E0MGQzYjk3MTBhMTYyYzY0ZDdhNjY5YzlhYTFhYjg2OGMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_exposure.py#L616-L655",
+          "version": "repo-lines-v1:sha256:717ad7ca25fe8dcda3ad5ee7796caeb0bc1aed1d1eb0d6ba1b385d65bf19fa27:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhODFhZGZlOWJlZWNlNjQ2Yzk0MjY3ZDEwNDk0YWU0MzdkNDdkYjllMWU3NDFkZDYzYzAxNjA3OTU3ODE5NmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NjU4MmJmYWQwNmYzMmZkN2YwOWU2ZGI3OTk1MDEzMDhlOGM3MzZkNjZlOWIyNzQ4OWM2MDI4MTM4N2NhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzY2RhOTNiMDRkNDc0MzY2ZTkxZGZlM2I3YjBhZTUyYmE0ODA3NzUxZWJkYzQ3MTE1MmI5YWM1Zjg5NGNjNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE4NThmNTBjZGU0NWY3MjEyN2FhOTI5NjczZWQyNDY2ODU3ODgzM2Q3OWJhMzQ0MjQzZDQ2ZDdiYjQ3NDAzNzUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_129b259d384f45619617fab884d5bfec",
+      "statement": "Polygon unit flood area sums exact intersection weights of finite cells in disjoint half-open depth bands at each target. Its map shares a scale across targets and does not color a missing unit as zero.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L409-L416",
+          "version": "repo-lines-v1:sha256:2199c719be5e059b84e1604c76268c6b493cac5b74b2d64143eda7ba8cb5c6c2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFjNjFiMTgzNTFhNDc5YTc1YzBmNDBlNGQ0MTY5YjQ5NDFlMzc1ZTQzMDg3NmI5Mjg1ZGU3YTRlN2Q1ZGUxYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDAxYTE5ZTA3NDY2OTc0NDA1ZDlkMDUzM2UzNTE5NmY5ZWUzNThlMTA5ZDk0OWRkNGIwMWY5YjgxYjA3NmMwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzBjZTNmMjRhYjQ3YzJmNWE5ZDMzN2YzNzdlZDg1NzNmYTU2NTg0MDc2NDAyZjFhZjA1NGEzZGVkNjE5NDYyZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTNlNTJiNzFlZjcxNzU3NjdjY2JmYmMwZDhlZTllNWM5ZDk2NTVkYjNlNGE1Mjg5YjYxNTQ3YTM2YThjZTQyMSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L661-L699",
+          "version": "repo-lines-v1:sha256:9040210546e253f1f6ddeafbc67d57a534fb966fcd0f7647aa1a71f3f43a4b5e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2N2M5MzYzMDYxMGI4Yjg2YWMxZjYyZDliNDg3MWIwOWVmODAzYTc0ZDI4NDAxNDc1MWFkMDE1MGZkYmI4YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmMzRkNjI2MDFjM2QzOGI2NzQzMDQ1ZDQyOWI2MGViZDliOGIwN2M5YWM0Zjg5ZDViMGYyODNkNWM2ODgwNDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE0N2UxMmEzMTcwMDEyNzdhODRjNDdmY2IxOWQ0M2I2OTRiMmVkZTExZjg2Njg3OGNmNjI2NGExZDBhODJjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNmNWZiZThhOTg5N2JiMmQyODkyZWZhNjZmODE3YTA2MmJmZGNmMmQ1NjBlM2M5MGUzZWNkYzgwZTFjYWNkNzkifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_exposure.py#L676-L717",
+          "version": "repo-lines-v1:sha256:ce20546bbf834974308092a6d05f2ccf7b198ef0d554d9ebc5a64993a2c78436:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3ZmQ1Y2UwZTM1Y2E3MzVlYWY3M2VlMDZkNzM5MGYwY2YzMGYyMTA5OWJjMjgzZTAxMTVhNTg0NDQzZWUyNjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjczYWM1NDAzNWRiZjRkMGZjODk3ZjRkNjU1MTU1MzE2ZGYxYjdiZGZhNjU0MTM0ZDcyYzhmMzM0MGY1MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzY2RhOTNiMDRkNDc0MzY2ZTkxZGZlM2I3YjBhZTUyYmE0ODA3NzUxZWJkYzQ3MTE1MmI5YWM1Zjg5NGNjNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_834756207f8c4a36a42a6f314d3b5e3f",
+      "statement": "Notebook 06 requires exactly three depth edges and does not list the first-reached or area-band helper figures in its required product inventory.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L708-L708",
+          "version": "repo-lines-v1:sha256:8e8f7784bfab05aadb519689d221548a244e751343383c933d40cf761ac2a5e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU4Zjc3ODRiZmFiMDVhYWRiNTE5Njg5ZDIyMTU0OGEyNDRlNzUxMzQzMzgzYzkzM2Q0MGNmNzYxYWMyYTVlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU4Zjc3ODRiZmFiMDVhYWRiNTE5Njg5ZDIyMTU0OGEyNDRlNzUxMzQzMzgzYzkzM2Q0MGNmNzYxYWMyYTVlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGE5ZGVhMzlkMzYxZjI5MDEwMTFjYTRjNDQ0MjI2YmU3ZThkNTA3ZjFlOTE3NzM2N2NkZDMzMTMxODhhZDc4ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjY2MDAxYjM3NzcwYjE2YjMxNzA1NGEyZTUzZjM2YWRlYTczZjM0OWZjNzQ4MzQ0MzE2MGQwYzgzZmQ4MjY3MyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L1142-L1157",
+          "version": "repo-lines-v1:sha256:a6cded3f86212bc1731fd416f7216196253ccf79290b80235deff11b1b429619:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ2NmRjNDBmZDNlMDllYjU3MWViYWM4YTgyMmFmYjc5ZjFmZWJhZGZhMTVjZDMyYTNkZWYyMjZhZGUwMTQ0ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzODhjOTYxZGI3YjZkNjU3OTI0ZTVjMzliOTU5NGI3OGM2ZmNlOThiNzk2MDg0ZWI3MGJmYmFlNTMxMmMyM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyZGFiOGU0MDY0MWM0NjBiZGU3OWVjZmM5YTk4Zjc2OWQzOGEwMGRlYmNmMDQ4YzEzZjhkZmMxNGZjNDg2ODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmZjg1Y2I0MjNhMGE0MWEyM2YxOWY3MDVkMzE5MTI4NTMzODJjNWFmN2YwNTgwNjY1NjNjMmY2MDM4ZDY2YjUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/products.py#L1172-L1213",
+          "version": "repo-lines-v1:sha256:0030efcc7b32a2ec0c8f62e383748dc21fa0c1f78054ee4f745a9aca710d0e92:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZGRhMjUzYTE2MjFkYTBkNDJmYzI4OWZhYzMwNjA0Mzg0NTFlZWU1NmJjMjBlMmYxNGY1MDJmZjhmMWEzNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkMjBmYzAxMGFlYjAzZTgyZjE0MWJlZjZjNGE4OTU5M2FhY2ExZTJhYTVhMmJlMmVjZDkwZGU0ZTlhOTkzNWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE3ZDUyYzY1YmFkMmJmYzNiZTRlMGRhYjE5OWIwZDk1NTlmNTEwY2M1NGRiOGQ0MmRlMDM1OWYwNmQ4YjZjZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T06:04:52.266Z"
+    "at": "2026-12-14T05:42:14.012Z"
   }
 }

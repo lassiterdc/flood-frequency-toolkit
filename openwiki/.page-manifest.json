@@ -44,32 +44,39 @@
       "completedRunId": "2ee62e21-4247-409c-b893-d0648564db04"
     },
     "/openwiki/operations/development-and-verification.md": {
+      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
+      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8",
       "pageVersion": "sha256:cdcddec5e6fd53f10eb886b56bb15e7061bd94e6a53ab1ec7fb6b924c6fa079b",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383"
+    },
+    "/openwiki/operations/fast-track-figure-rendering.md": {
+      "pageVersion": "sha256:7245229a28cb31f0dded3cbedb8a2d94f2fb9221f641abc64c1b4f109f006e23",
+      "completedBy": "omp",
+      "completedRunId": "bda5d206-b2d1-4a70-aea5-a6ba52989207",
+      "gitHead": "f45ab0f6365fae125f3fe4dcca26dce38270d441",
+      "sourceFingerprint": "sha256:9e70f1b3671af4d53f2150b492dcd6edb9a30b5082fd095a3bc1d1c73384fa97"
     },
     "/openwiki/operations/fast-track-notebook-acceptance.md": {
-      "pageVersion": "sha256:12407294401080a7381e7b68b68a2c2d58a0f7b02898ffa0c7dc2ea4d1f3714a",
+      "pageVersion": "sha256:e83ca01387f21fc48207bd9659ab75805f4176142fbcb3a15008248378deb533",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "bda5d206-b2d1-4a70-aea5-a6ba52989207",
+      "gitHead": "f45ab0f6365fae125f3fe4dcca26dce38270d441",
+      "sourceFingerprint": "sha256:9e70f1b3671af4d53f2150b492dcd6edb9a30b5082fd095a3bc1d1c73384fa97"
     },
     "/openwiki/operations/fast-track-runtime-cost.md": {
+      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
+      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8",
       "pageVersion": "sha256:9cdf36eef5651d5559231be1d7f75f82cca9233ab1775469f39667a6d00cf04e",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383"
     },
     "/openwiki/quickstart.md": {
-      "pageVersion": "sha256:bed7024a956d06ca5ec68d2ceb16a569a2ed30b318175a3755e58a16bf1e3e13",
+      "pageVersion": "sha256:f476b37628b1405ede6e465096393e8b2fd8d2388d6ae7920e62741d9cf7253c",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "bda5d206-b2d1-4a70-aea5-a6ba52989207",
+      "gitHead": "f45ab0f6365fae125f3fe4dcca26dce38270d441",
+      "sourceFingerprint": "sha256:9e70f1b3671af4d53f2150b492dcd6edb9a30b5082fd095a3bc1d1c73384fa97"
     },
     "/openwiki/workflows/bootstrap-uncertainty.md": {
       "gitHead": "e351d04d1d0538c2e6dd34b9cb315f95f750e4da",
@@ -86,53 +93,53 @@
       "completedRunId": "2ee62e21-4247-409c-b893-d0648564db04"
     },
     "/openwiki/workflows/fast-track-attribution.md": {
-      "pageVersion": "sha256:b4c7d557d273828ed6081f4dd36d036919813827e3263bb72cffac513fdc57c9",
+      "pageVersion": "sha256:62d710ae894b24fb974954544c3d19e0f0a9d9cbd9c9c2b31be9c6026d7671ad",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "bda5d206-b2d1-4a70-aea5-a6ba52989207",
+      "gitHead": "f45ab0f6365fae125f3fe4dcca26dce38270d441",
+      "sourceFingerprint": "sha256:9e70f1b3671af4d53f2150b492dcd6edb9a30b5082fd095a3bc1d1c73384fa97"
     },
     "/openwiki/workflows/fast-track-bundle-preparation.md": {
+      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
+      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8",
       "pageVersion": "sha256:5c4ab45ad16f9a51477d84009d18e0ffa41da08cec71c60df838eb4ff7295d62",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383"
     },
     "/openwiki/workflows/fast-track-depth-hazard.md": {
+      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
+      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8",
       "pageVersion": "sha256:2c7ace2166193fbeff89dd36e3fe573a2e57a38856521f4f8a465701a7487505",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383"
     },
     "/openwiki/workflows/fast-track-event-dynamics.md": {
-      "pageVersion": "sha256:d9766299a12f789822e5734edc81baca2cefa7a1afceaff0d28229411cf3e6c4",
+      "pageVersion": "sha256:b0f7f615c75d4ee8591a6c8de97e9a170edd4312f6f50d5dc159881a3160ab93",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "bda5d206-b2d1-4a70-aea5-a6ba52989207",
+      "gitHead": "f45ab0f6365fae125f3fe4dcca26dce38270d441",
+      "sourceFingerprint": "sha256:9e70f1b3671af4d53f2150b492dcd6edb9a30b5082fd095a3bc1d1c73384fa97"
     },
     "/openwiki/workflows/fast-track-network-hazard.md": {
+      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
+      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8",
       "pageVersion": "sha256:774c20a5311b3f4e59b9e15557c9bf86f519918b355543ef8acbd9ef1fa259ae",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383"
     },
     "/openwiki/workflows/fast-track-resolution.md": {
+      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
+      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8",
       "pageVersion": "sha256:b78b3190cb8186d95eb4ae50b4abe6fd4c0ec1dfd79213b837a44cf04afe03b1",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383"
     },
     "/openwiki/workflows/fast-track-spatial-exposure.md": {
-      "pageVersion": "sha256:3e98d5fbc6434f880ec29dd54a2362e6571cc4eebc01dbe50650972e6a499b13",
+      "pageVersion": "sha256:8d98c56e58059cc46e4a24803c5968811dd0963de9185449be6c24b6d3f79ad9",
       "completedBy": "omp",
-      "completedRunId": "2d7e7f15-98d6-4155-825a-880e7cd55383",
-      "gitHead": "fbc3fcad40c9528e709479cc3dbf38e49900798a",
-      "sourceFingerprint": "sha256:625acfdd479b05ec43f71caac16cffdeb288531c190f6e72ffb83686f3600cc8"
+      "completedRunId": "bda5d206-b2d1-4a70-aea5-a6ba52989207",
+      "gitHead": "f45ab0f6365fae125f3fe4dcca26dce38270d441",
+      "sourceFingerprint": "sha256:9e70f1b3671af4d53f2150b492dcd6edb9a30b5082fd095a3bc1d1c73384fa97"
     },
     "/openwiki/workflows/flood-hazard.md": {
       "gitHead": "e351d04d1d0538c2e6dd34b9cb315f95f750e4da",

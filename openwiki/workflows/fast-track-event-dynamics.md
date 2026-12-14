@@ -1,25 +1,31 @@
 ---
 type: workflow
 title: Fast-track raw-tree diagnostics and event time-lapse
-description: Verify copied simulation trees, distinguish hydraulic-head and volume diagnostics, and align raw depth and forcing data for saved event players.
+description: Verify copied simulation trees, distinguish hydraulic-head and volume diagnostics, and turn aligned event histories into players or static volume figures.
 tags: [fast-track, raw-tree, hydraulic-head, flood-volume, time-lapse, provenance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T06:04:52.266Z
+    at: 2026-12-14T05:42:14.012Z
 sources:
   - id: openwiki-source-97ed54940a91e6866d36363c
     resource: repo://fast_track_eda/bottleneck.py
   - id: openwiki-source-89266bfcd2550593103af64f
     resource: repo://fast_track_eda/exchange.py
+  - id: openwiki-source-5b6ea90365ebeb9e49ff6ba4
+    resource: repo://fast_track_eda/figures_attribution.py
+  - id: openwiki-source-d0759736224a231faa4f1b8a
+    resource: repo://fast_track_eda/figures_event_summary.py
   - id: openwiki-source-478c7ae4ace72403f213f204
     resource: repo://fast_track_eda/loose_coupling.py
+  - id: openwiki-source-2bf9176878acb85a94a5fda4
+    resource: repo://fast_track_eda/notebook_check.py
   - id: openwiki-source-5d007d8129cf05985e709818
     resource: repo://fast_track_eda/raw_tree.py
   - id: openwiki-source-6a55cf970eb6a07b45aa74fd
     resource: repo://fast_track_eda/resolution_store.py
   - id: openwiki-source-07e3cb901ace26e0381efcf2
     resource: repo://fast_track_eda/timelapse.py
-generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
+generated: { by: "omp", at: "2026-12-14T05:42:14.012Z" }
 ---
 
 # Fast-track raw-tree diagnostics and event time-lapse
@@ -47,6 +53,12 @@ Resolution members do not use the role receipt for head. `resolution_store.membe
 `AttributionReader` compares the combined, pluvial and coastal role trees for TRITON-SWMM, not different model families from one tree. It checks the receipt and bundle manifest for each role, matches axes and chunk layout, and records array digests once per reader. For an event it requires matching stored chunk inventories and the same contiguous valid steps across roles; the player window must match the prescribed forcing window. It streams depth and driver fractions for the four-map player, which opens at the combined peak-volume step. For volume histories alone, `read_volumes` retains no frames: the signed compound history integrates combined depth minus the larger single-driver depth on eligible cells in the attribution domain, keeping negative contributions.
 
 Both player display helpers save HTML and a matching opening-frame PNG in one notebook output. The PNG is the static view for consumers that do not run the player; it is not a substitute for the time series or a return-period attribution map.
+
+## Save a static event-volume summary
+
+For each named event, pass the `VolumeSeries` from `AttributionReader.read_volumes` to `figures_event_summary.volume_panels` as a mapping in display order. `volume_timeseries_figure` plots the four histories in `2x3` or `3x2`, with hours since event start and volume in thousand cubic metres. The combined line shows the both-drivers simulation; the dashed yellow line with black casing shows the signed compound interaction, which can fall below zero.
+
+Use `display_event_figure` for one saved PNG per product, not the HTML-plus-PNG player output. Check the saved notebook with `python -m fast_track_eda.notebook_check --event-summary NB --volume-layout 2x3` (request `3x2` as well only if it is present). The checker derives the requested figure IDs and checks the PNG's drawn labels, recorded volume grid and image shape. See [figure rendering and panel geometry](../operations/fast-track-figure-rendering.md) for metadata and panel-size rules.
 
 ## Related pages
 

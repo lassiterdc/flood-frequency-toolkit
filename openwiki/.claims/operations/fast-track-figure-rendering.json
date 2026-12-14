@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7245229a28cb31f0dded3cbedb8a2d94f2fb9221f641abc64c1b4f109f006e23",
+  "claims": [
+    {
+      "id": "claim_38b55da5cc68433e8b4a3ed450b3f81a",
+      "statement": "The shared map renderer lays out maps row-major and shares colorbars by MapScale object identity; PNG export seats outer axis labels and uses a tight crop with a 0.04-inch margin.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures.py#L1679-L1686",
+          "version": "repo-lines-v1:sha256:8e796230ad582bdf26ccde3d120e7744ce9585d1837ec18f2808914f439bfc6a:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTExN2U3N2RmOTkzOGE0ZjAxNWQ4YjE1OWYwMjMyZjZhMGQ2NjI4ZmU4MjkyNzFlZmNlMmNmZWJmOTFlZjViMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWZkZTcxNTc4ZTA4NjNhYzMzNTZhY2RiZmZmZDQwZDQyMWJlZDE0ZmFhMTc1MzI2MTM0MzA2MGI4ZGRhMDY4MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdlZmNmZGVjMjBhNWM2NDYwMDNkMjJkZGY2MTY5NDQ1NDk2Yjc5ZWM3OTk4ZWRmY2ZhNjNlZGUxYzI4M2Y1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDQ1YjBjMGI3YTI0OTYxODgzZGE3NjI3NTAyMWE1ZjllOTNhY2I0NGY1M2E2NTQ3MjhjMTcxYzc0YTA3MDQyMyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures.py#L881-L945",
+          "version": "repo-lines-v1:sha256:952964eb38da5a417f7f7a716691c071cd659a2138707e7c420a21025c440d4f:eyJzZWxlY3RlZExpbmVDb3VudCI6NjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZDliZWRmYzRjYTQzZjE2NGM2NDIyNDg4NmJlYzM4MzFiZmZmMjUyYTMzNTY4NzIxYjA5NmU0ZWI5ODVhMTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYjEwOTAzMjM0ZDJkNzVmMDU4Yzg2ZmZjNTQ3NGQxMjZkNmU4ODZmZGEwNTNlOGQ3OTlhMDk5ZDk2NTZmMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImYzMjE0ODZlNmQxZTBkMTI1ZTRiOTBlMTcwMWZiMTY3Y2FiMGRhYTAyMGQ5NDM0NWE5OWQxNjk1NmVlMDEzMmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzY2RhOTNiMDRkNDc0MzY2ZTkxZGZlM2I3YjBhZTUyYmE0ODA3NzUxZWJkYzQ3MTE1MmI5YWM1Zjg5NGNjNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b5af848bd6e48968f4f9415190c4e8c",
+      "statement": "Both notebook display helpers emit a single PNG and record top-left-origin panel boxes as fractions of that cropped PNG in the notebook output metadata. Visible axes with subplot specs qualify, except colorbars.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures.py#L1644-L1676",
+          "version": "repo-lines-v1:sha256:25f39736bba4ec97e8e4f6c7e948c1bc4392f5a2545b2653c3637b13eeb77a0a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNGNmZWIwMjYyMGFjNWE2ZTFiYjIyYmMwNGVlMjZjYjQwMDI3NjYzYjJhNzVhODI4OGY4OTFjNmY0MmE4MDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmZDBkOWI3YWMxMjM5MTAwMDhmN2FkMWQxNDUwZTg5ZTJiMDdjNDllNTcyOWNmODFlZjgyYzBlNzM0ODA2YmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4YjJmZTcyNWI4NWI3M2Y4OWI4NTUzNDI4NjIyZjI4ODY1NTM1OTZmNThiOGMyNGU5OTUyMmU4NzNlOTZhMmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNkMjhkY2E4YzI3NDdlODE1NzE0YzVkMDY0NjQ4YTM2MjdiNjcyMTk3NTgzODMwODIyNWJiZjhlNzljMGJkYjgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures.py#L1689-L1706",
+          "version": "repo-lines-v1:sha256:7a2a02697efafa4789437f6be6d63ed17109bf625040ae883b7e2b5e15f9973d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYzc2YmFkMjgxMWQ2ODk0ZDZlNzA1NzE2NzQwZjkxYWJiZjkyZWFjZjQxNzM5ZTg3YmU1ZTY5M2ZjNWI3YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ZjA4M2FlNWFkNTliMWEyMDkwZjVkYmQ2ZDAzZDE3NGVmNDdjZGIwMGU0ZDMyNDNmZWNhMTBkNjI0YzcxY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L175-L191",
+          "version": "repo-lines-v1:sha256:73cd496f8867a78ca31c79b5f22f11f224ce8790b436ee7608e36623a5e27ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzhiZDQwZWVkYjk4YjAxNjczMWM5YjY5MmI1NjliODI1OTA4ZjI5YzVjYTI3Njk0MWNiYjgzOTU2OTVlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ODliMDQ0OTkyZTE3NzAzNjM1OTRmODMwZTBkYzdlMGM5NGViNmNhNTg0ZTc5YjExNGU3MDlkNWIyNTkxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNzA0ZTAzMGIyZGZjNzQ0NTIyOTA2NjE4Yzg2NGQ3MzllNjc5ZTU2ZDRlNGE3YzE1MzQxMmIyMjYwMmM1MjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f42469b52f545a2a2bfd0c4b077df12",
+      "statement": "Event PNGs separately embed a deduplicated drawn-text list and the grid dimensions in PNG text chunks, which notebook checks can read without reading the rendered labels from pixels.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L124-L132",
+          "version": "repo-lines-v1:sha256:c589b5699f53b1d2545e4991ec6b3e96b0a96d622722a3f703c3a42d13365d67:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWU5MWEyNjJjZjE2NTBhODE1YzI4MTU5ZTFiYzc0ZjlkZDY5ZTUwY2Y4MmJiMzA4Yzc2ZmNkNTc4YzIwZGUyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmE1NDk2YjM5NmQyMzE5MjczZmYzMjBkY2YxNmIyZGFjNjgxM2UwODc5NDlkYmZmMmJlNmY4OGZkM2I2MDY3NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWRiMGY3Mjk4ZGJjYzlkOWI0MDY3MzdlZmUyNTkzNzE5ZDk1ZTc1ZDQwYjA0Yjk3MjliMTkwOGFiNWU2MzZmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWY5ZDU0ZjFlNGY2YTVhYmI1MTk3MjE1MTEyY2VlODY1NTgxM2JjM2Y2Yjg5ZjZiZDI5YWFjYjc2ZDIwYzg0MCJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L163-L172",
+          "version": "repo-lines-v1:sha256:d2874c80af3db3ed3a02444f317e57adbe7dffdac2f6321608ed90b90bf1e736:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNmE4ZWJlNzlkZjAwYzI0MzQyY2JiNmFlYjM3NmYwMTI0MGVkYTQxYThmYjIzNWU5ZWFkNTJiZjZlMTc4M2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiODA1ZDIyZWNmNWZmNjg1ZGY2OWY2NmRlZjYzMjc5Yzc1OGMzNjM0NDlkNzkwYjJjNzhiNjg0MzZjMTQ5MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMjU2ZTIxYTQyNWYxMDI4MjA4YWE0N2IzNDFkNWRjZTc2YjI4M2MwYzU5MjVmZjUxOTA1OTJjZDk0NDc5YmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM3MjcxMGZmN2Q3YjM4OTdhZDViYzVlYmMxZDY2M2EwYTNkNGY3YTA1ZjFjNTdiMTcwZDdkODA3NDMyNzBjZjgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L1590-L1607",
+          "version": "repo-lines-v1:sha256:fecffa1196456f80c7e80e27fa120148bfa00a39de8f340b3fff30cb5a910e25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE0ODg5NTQwNTZjM2FiNjRkZDI5MzlhMTFlNDI5YjAwMzc0NzlmOWVmMGFhZTg3MjgwMGZlOTVhNzRhMTFlMWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZhNTQ5NmIzOTZkMjMxOTI3M2ZmMzIwZGNmMTZiMmRhYzY4MTNlMDg3OTQ5ZGJmZjJiZTZmODhmZDNiNjA2NzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIzY2I2ZDUwZDRmYjUzODBjNDA1ZmQ1OWRjNjg1YTE0MDEwYmRjOGM0ZmFlM2QzMWUwNmY3OTFjM2M2M2I4ZDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1OTIzY2NiYzAxZTA1ZDU5NjgzYmQwMmQ1ZTBlNWJmMjY2ZTE3YTQ1OGFjYzZjZGVmNWJlZWVjMGU1ODc2YjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_02c2b01bc4ab47dd959c7b1de2d12ff4",
+      "statement": "The toolkit defines a 150 × 150 px floor per panel at stored PNG size, distinct from a check on the downstream placed panel.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures.py#L1689-L1706",
+          "version": "repo-lines-v1:sha256:7a2a02697efafa4789437f6be6d63ed17109bf625040ae883b7e2b5e15f9973d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYzc2YmFkMjgxMWQ2ODk0ZDZlNzA1NzE2NzQwZjkxYWJiZjkyZWFjZjQxNzM5ZTg3YmU1ZTY5M2ZjNWI3YTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2ZjA4M2FlNWFkNTliMWEyMDkwZjVkYmQ2ZDAzZDE3NGVmNDdjZGIwMGU0ZDMyNDNmZWNhMTBkNjI0YzcxY2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures.py#L83-L88",
+          "version": "repo-lines-v1:sha256:a024c2b58f09da8c563e495e4a3e4ef71c566b14461d63f176eb8749e96182af:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjIwMzg0ZTM2ZDEzNTM5YWM5MjBlYzAzYjQ3ZDNlZTAzMzNkYmU2Y2Q1OGNiMWU0OGVkNjE5YjM5YmM1NjFmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FlZDBlNGFlYjAxYTlmYmE4ZGVhMjRhZTA0NjI0ZTEzODJjY2QyMjgyNDU2MTMyM2M5ZTAyY2M0YzM4OGUzNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWMyM2UyNWFmMGVhMzM0ZmUwMzc2Zjg5ZDAxMzRiNjQ1NzlhMWIwZGUzYTRmZWYxMzFmYzY1ZWE2ZmUxMWNmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmUxZDViNTEyZjhiYjU3MjFjY2QwY2FkNmZlMWExODYzOTczMThlMGRkODQ3MjkwMzE4N2M5YWI5Y2QwZGU3NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_793cf710e20b49d08434639e1de7baad",
+      "statement": "Notebook 02 checks each all-events PNG for a 2×6 grid, driver-specific labels and at most 1100×650 total pixels; each image places six combined peak depths above the corresponding fractions for one driver.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures_attribution.py#L1038-L1058",
+          "version": "repo-lines-v1:sha256:e41375235fb628a5315be054d2a28e03c999063d55411ee851b27c5cfc1e2eb3:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzQ2NWJmMmRkZDg0ZmYwMWRhYWNhM2I4NTJkODcxMDg1ZWY3ZTZkOTlkMmMwNWY0MDNjYjAxZjNlNmQ0MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYjY3YzExMDJiOTM4MmE2ZjMzNzUwM2JhZGU0MmRiZjBmNzhhYjE3Mzc5NGFiZGE3MmZiOGY0NjEzOTJmYzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmN2QwMzcwMTA4MzNlYzBjM2NhYjg1NWNmZTk1NDBhNzNhYjkwNDk5ODUyYjkzYjE1NWM5NTE5YWJmNzBlODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ2NzE5Y2E2N2JiMjRiNjQzZjMwMmFiZGZlOGYyODNlMWY5ZjZhMmFkZDVjOWM1ZDAwMjViMDBjY2M4NTYxMWUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L478-L509",
+          "version": "repo-lines-v1:sha256:20b89603db53e0c0f412fe678c52eb7dbcedd182014a966879a3a531722349e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNTE0YjNiOTgzNzZkNWMzMGU4ZjQwYTBjZmM4ZDFiNzMzMDA0YzE5MDg5YjdiNjQ4Mzk3ODg4MzM2MzE3MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYTFmZTQ3ZTUzZjcxMjhkNzM1ZmJhMTI0NWViNWIyZDhiMGIxYjViNjNmY2FhZmM5YzZlZjY3Mjg4ZjRiMmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM4ZDI5YjlkYzM3MWEwOGVjMjE0NjcxZDdjZmFiNGQ2ODM4NjQzOWI3MzNkYzEwY2NkZTAwZjA1NDM4YjAyM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVmOTNjMmY2NzY5ZmZiOWY4ZTBhNDA4NDMzMmQzNmE2YjcyYWRiOGIxMDc1OGI2ZWU2NWYxMzVlYzJiYjcxZTAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2385610971b14902a7fead6879b8e5aa",
+      "statement": "The compound category uses Okabe–Ito yellow, reused with a black casing for the signed compound interaction volume line, not as a palette rule for numerical driver fractions or as a name for the combined run.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/figures_attribution.py#L151-L176",
+          "version": "repo-lines-v1:sha256:1f0ac27ae05b8c878da4994c42516ca98ff5c9c99d5d8e9d5c4889a3d6653fd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyOWQ4ZDYwZTNmYTU2NWNjOWM2YWM3NjllZjM1ZDg5MjNkMTRmYzk2NDE3YTMxZWNkOTVjNmY1ZGRiMThiNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MDY4YWQ4MjVkODA2ODBhYzY1Y2Y1Y2JiMzZiN2ZjMmNkNzRiZGY5OGVlNWJlYTc2NjQxMDRlZTNhZjcxZTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiMzBjYzk5ZDg5NjcwMjg3NTIwMDI5YjMyN2U0YTY4MWRlNTE0NWM2MTg2ZmQxNzcyNTczNTk3NWQxNTQzZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2MjI5Nzg1NTczZjc1MzRjM2Y4MjM3ZmZiMWZjNmYzMDk5YjlmMDBhMDU5NTFjODQzZTQzN2QyZTNlNmMzYTEifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_attribution.py#L201-L204",
+          "version": "repo-lines-v1:sha256:851ff4b90df1caa8f0d8040bbdce72a7583052b2358deddc1ab35361e387bd63:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjU4MTRiMWRlMTgyMTM5YTQ1MGQ2N2Q0MGFkN2E1NDFlNzJiOWZlMzZhOTljNzIwZjZhMWY1NTUwYmMwODA5OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTU5Mzc5MWYyYmJiMTE1YTEyNWNkZDgxNWI2Nzg3ZDQzZTE4N2M4YjVkNzFkMTFiNDE3MDdkODgwMzgyNTE2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGNjNGE3ZDFjYzc5NmFiYTNlNDY3MjMzMjdmNTE3ZTlmODExOTgyZDI1MGYwNzAyOTg2ZTRiNTc2NGFkOTU4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjY4MTMyOGY5YjZmMmMxN2YyMjU3ZGQ3MWQyMjJiZDQxMzFjYWZhMThlNzlmOGU1YTc0OGU5NGYxMzIzYWIzZSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_attribution_exposure.py#L48-L70",
+          "version": "repo-lines-v1:sha256:ac328fb4fd7d9a0804e19262d472b0f9b8908f6bdfed611634b81e06410217c9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYzQ2YWVjODYzM2M5ZTM2YTAzY2NiODhlMzI0MzJmZjY5ZWM4MTI3MGM2OTg4NzQyNTdhZjdjOGM5YmZiZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0ZDMzOGU2NDZiOWY1ZjQyM2EwNTBlZDMxNWQ2Y2MzZThjZDU0MTYyNzU0MGViMWUyNjE5YjExZjFkNGY1ZTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyY2MzZGRmNzlmNmZhMTRjZDM0OTdhMDdmNTg4MjY0NTgzMmM1NjJlMzM5NjRhNzZmZjYwNGUwZmU0OTNlMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0NTY0YmNjNmYwM2UxMWE3MmQzMTgwYThkZGJjZTI4YzQyNzk2NzYyM2UwMjhlYTg5OWUzYjlhNjQwZjY0ODYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L223-L260",
+          "version": "repo-lines-v1:sha256:49164504e698e41d812bfd50b9f681cfcf8d64712c0e01ed19e2e356218f158a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyYTI5NzdlZmQzMzQwOWYzNGIyNTM2Zjk1MDNkMzhmYmNkOWViNGEzNGM0YTNkYzg2YWFmZTYxZWIxMTJjZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwMDEwNWUwYTY4NTIxYzNkMzMyNjE1MzkwZTg1OWUzOWNmMjQxMjc0YTdkNzgxZDE5NmEzYWRhMDdiMTBmZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2ZDgzNThlMzliMmQxZjk2MzY4YWQ3N2M3MGU1ZmIwNjViNmMyZDFkYzhiMDY4YWI3MmEzZGEzN2I4YmJjMDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiNmU0Nzc4ZmJlYjU5OTc5YWM5MTcyMmIxODA3MmRlNTU2ZWZhYjIxYWRmODlhZGU0ZTQ2MzExMWFmYTNjZjQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_event_summary.py#L75-L87",
+          "version": "repo-lines-v1:sha256:1385685115121879956a16b7b472f9aeccf9363cde9006e9e444e3e1475db53f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5YWM1NjVmOTRmZWRkYzhlZWU5YmM2MzMxMjE2NzFlYTFlNzdkMDViMjE3YThjYWVkNjZlOGFkNjUxZTUyNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyNWE1YmE0MDY1MzBhMTVmODJmYzFlMzkwMTk4OGFlOGZjNTNmYzEyNTZmMzFmMDUwMDNjNmFmZDhjZjgzZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1Nzc5M2ZmNWQwODUzNDI2NzQ4ZDVlNzM2ZWUyMDQxMjMyZTIwZjk3Nzk3NDkxODRjYTU2OGUzN2U1ODVkMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExOTEyNTNlMmIzZDQ4MGMxNzE3ZDM2NTg2YmIxODRhOWFmYzRmNWQzNDgyZDU5ZDA1MTE4Mzg2MGVhZTM4YjQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T05:42:14.012Z"
+  }
+}

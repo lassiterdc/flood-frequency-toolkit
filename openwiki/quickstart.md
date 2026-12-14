@@ -5,7 +5,7 @@ description: Set up the scientific environment, run the toolkit flood-hazard ent
 tags: [quickstart, configuration, flood-hazard, workflows]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T06:04:52.266Z
+    at: 2026-12-14T05:42:14.012Z
 sources:
   - id: openwiki-source-20453dfb428084efb0756546
     resource: repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml
@@ -13,10 +13,18 @@ sources:
     resource: repo://cases/norfolk_ssfha_comparison/system.yaml
   - id: openwiki-source-790678b0228405d401f13444
     resource: repo://environment.yaml
+  - id: openwiki-source-eedca398bb194794794197dc
+    resource: repo://fast_track_eda/attribution_exposure.py
   - id: openwiki-source-a43fa26ba46203ebe5a2356c
     resource: repo://fast_track_eda/attribution.py
   - id: openwiki-source-937fa3f1277ce9e10bb889f6
     resource: repo://fast_track_eda/config.py
+  - id: openwiki-source-fc0bb3a268e478de3b138435
+    resource: repo://fast_track_eda/exposure_layers.py
+  - id: openwiki-source-d0759736224a231faa4f1b8a
+    resource: repo://fast_track_eda/figures_event_summary.py
+  - id: openwiki-source-f614f234ca7cfe1b02431e41
+    resource: repo://fast_track_eda/figures.py
   - id: openwiki-source-2bf9176878acb85a94a5fda4
     resource: repo://fast_track_eda/notebook_check.py
   - id: openwiki-source-4397ade5870c1d80088e2788
@@ -43,7 +51,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/runners/event_stats_runner.py
   - id: openwiki-source-b18234f2f800e2a8550ab942
     resource: repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py
-generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
+generated: { by: "omp", at: "2026-12-14T05:42:14.012Z" }
 ---
 
 # Quickstart and task routing
@@ -136,6 +144,9 @@ Keep the three steps separate:
 | Inspect event evolution or summarize events for comparison | [Fast-track event dynamics](workflows/fast-track-event-dynamics.md) | Saved-output checks: `--timelapse`, `--attribution-timelapse`, or `--event-summary`. |
 | Compare SWMM resolution members | [Fast-track resolution](workflows/fast-track-resolution.md) | `resolution_store --readiness` writes a record; `--verify-record` verifies a committed full-delivery record. `notebook_check --resolution-products` does not accept an interim notebook as delivery. |
 | Compare spatial differences and aggregate feature exposure | [Fast-track spatial differences and feature exposure](workflows/fast-track-spatial-exposure.md) | Notebook 06 requires full readiness and a staged exposure manifest; inspect the saved outputs with `--spatial-exposure-products`. |
+| Find the first target that reaches a depth edge, or measure flooded area by depth band | [Cellwise exposure by feature or block](workflows/fast-track-spatial-exposure.md#summarize-cellwise-return-period-depths-by-feature-or-block) | `feature_first_target` finds the earliest reaching target per feature and edge; `unit_flood_area` sums cell–unit intersection area per target and band. Both take cellwise depth maps. |
+| Split exposed area by driver, or classify exposed roads and buildings | [Driver-resolved exposure](workflows/fast-track-attribution.md#turn-one-x-year-fraction-map-into-driver-resolved-exposure) | At one target, `unit_driver_shares` splits exposed area among drivers; `feature_dominant_driver` uses intersection-weighted fractions to assign a class per feature. Both take attribution fraction maps, not depth bands. |
+| Deliver static notebook figures or check panel geometry for a deck | [Fast-track figure rendering and panel geometry](operations/fast-track-figure-rendering.md) | `display_figure` and `display_event_figure` emit one PNG with panel boxes in notebook output metadata, measured relative to the stored image. |
 | Interpret campaign runtime and computing cost | [Fast-track runtime and computing-cost accounting](operations/fast-track-runtime-cost.md) | `fast_track_eda.runtime.check_cost_notebook` checks saved notebook 05 images and provenance, not the raw scheduler logs. |
 
 ## Verification boundary

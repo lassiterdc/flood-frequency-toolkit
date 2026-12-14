@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:b4c7d557d273828ed6081f4dd36d036919813827e3263bb72cffac513fdc57c9",
+  "pageVersion": "sha256:62d710ae894b24fb974954544c3d19e0f0a9d9cbd9c9c2b31be9c6026d7671ad",
   "claims": [
     {
       "id": "claim_ecf43b29aa26438796597e7e0b0718ad",
@@ -60,7 +60,7 @@
     },
     {
       "id": "claim_10ab8db590be4b57bac8c78f07918dba",
-      "statement": "Matched-event attribution uses one event identity and the six-event overview shares a depth scale across events, whereas a hazard point uses the combined hazard event index separately at each cell and excludes invalid or below-threshold points.",
+      "statement": "Matched-event attribution fixes the event identity across the map, whereas a hazard point uses the combined hazard event index separately at each cell and excludes invalid or below-threshold points. The six-event overview is one 2×6 figure per driver, repeating the combined depth row on a shared scale across events above the chosen driver's fraction row, with exact zero fractions displayed gray.",
       "evidence": [
         {
           "resource": "repo://fast_track_eda/attribution.py#L1410-L1459",
@@ -71,8 +71,12 @@
           "version": "repo-lines-v1:sha256:cc9bfc7cbeb4e2ee7c0a49694a787ebe4c7e3335d803417c1ff5c287736d32ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlMDUzM2Y2ZjI5YWQ2YWU2MTljY2M1OTIyYzU2MTM4YTgxM2UxZjM4NTI4Y2Y2NzA2NWU4OTVmODViNDE5ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwM2NkNjM0N2RlMzRmYzA2MmM2YTg5OGRjZjRkNWFiMzk3MzNjYmY2NzdjNjhjY2FiYzNkYjA4NzBmOTY5NzciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YjUwYWQzM2E3MWE1ZTA5ZjU3MTMzYTc1NzBmNWRhNWY0NDZkMWNhNDlmNGUwZWQ0NjYxMzg0ODc1ZjkxOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YWQ4Y2ZiNzcwNmY5NTIwNTM5Yzg0OTcyMDMyMDkyN2I1YTg0MDlhM2IwM2ViNGJjYmIxYWRiYzc0MmM5ZmMifQ"
         },
         {
-          "resource": "repo://fast_track_eda/figures_attribution.py#L1019-L1059",
-          "version": "repo-lines-v1:sha256:dc4b97cce8bd73adcb5f680e111400ababa65f44b4f6e9133179a8e5af8a5ef2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY1MWRlNmY0MzViNWI4MDY2N2Y1MGVjYzM5MTU1ZDA4OGRjNjkwN2JmNTg0MTI0M2ZkMzE1MjM5MTc0NGU0NjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2Mzc0MDlmZDQ3Mzk1M2Y3YzJjNmY4NWQ0Nzc5MDNlNWRiYjU0MTBhMmM2ZDNiNzljYmU1NjZkNjhmYWRhNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MzhhOTY5ZTExZjE3M2VhZjkzYmYwMDk3NWY1YWUzN2I4YTkyM2E4MGFhYjllNmJjYjQwMDBhMDA5YjNjY2EifQ"
+          "resource": "repo://fast_track_eda/figures_attribution.py#L1038-L1089",
+          "version": "repo-lines-v1:sha256:f015bf4e918222804b85f09d2501c7864f9bea78869b0472555799343a3b14c6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA1YzQ2NWJmMmRkZDg0ZmYwMWRhYWNhM2I4NTJkODcxMDg1ZWY3ZTZkOTlkMmMwNWY0MDNjYjAxZjNlNmQ0MDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmN2QwMzcwMTA4MzNlYzBjM2NhYjg1NWNmZTk1NDBhNzNhYjkwNDk5ODUyYjkzYjE1NWM5NTE5YWJmNzBlODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjYjhhZjVkNmJhOTQ0MjdjYzExODljOGYyYWRiZTZjZmFiZjBhNzQ0NjZmYjc0ZjgxMmU1NjgzYjcyOTNkMjAifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_attribution.py#L1096-L1106",
+          "version": "repo-lines-v1:sha256:d6da1440f3dab31b97f800d0e26dbeae21330d412418dd5cb38837ff60a9ddab:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwZDhkMDBmZjU3YjVmOTYzMjU0OGRjYmE0ZTVmZDhlMmZkZjk5ZmUwMjI4YmRmZDZiNTQxNTM1MjdlOGRmZjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MWM1YTEwNGFjMThmOGE0MDhmOTYxZjQ3N2M3M2RmMjAwMTVjNTE5YTI0ODg1M2Y5MDkzZGRjOGVlZTU2ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAyMjM3NDU5MmEyMWE1NTcyMWYzMDUxOTNhNTk5Y2FhODk4ZGMwOWExNmMwMmEzNTIwMjJjNTg3YWUwMGU2YzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkZWQwZTRmNmYwYzg3ZjJkZWMzMTc0NDRhOWVkNDQ4ZjJmMDYxOGNlOWJjNjVlNmRiN2M3ZDgxM2FmOTA1OWEifQ"
         }
       ]
     },
@@ -121,20 +125,20 @@
       "statement": "Notebook 02's product contract is derived from the three manifests and parsed parameters; it requires point products for all selected targets and limits multi-event targets to 1, 2, and 5 years.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L452-L469",
-          "version": "repo-lines-v1:sha256:83e70c37555784877c4fe568a05801c95139148c0213482aa1cc921732679c9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTRmZjJhZTEyNmE5OWY4ODlkZWY2MDUxODUyYjRkMWM5NzVmOTNhMjc5ZjZkOTIyZjZiZWZhOTA0ZjI5MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjAwOTA0NzNjYTVmMjRjMmQ5NzYzYmExZWU1ZDRiM2RmNzk1NzUzNDAyN2YzMDJmNTBjOGEzMDk5ZDNiYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4OTMxZjdlYWFjMDE3MmFlNGY4MTBhNTgyZDYxZjU0MDhkZTAwN2M1ODFjMzQzZWVmNzY0NTVmNjZhMzM3NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZlMWVhNTE3ZjdhMGVhZDg1ZDhkZTJjMjZkYjk3M2FkMzZjNmViNzZhZmE0NTk4OTM5NTgyNzAwODY4MDY5MTcifQ"
+          "resource": "repo://fast_track_eda/notebook_check.py#L453-L470",
+          "version": "repo-lines-v1:sha256:0b4dd078e765a2564092174f5facaa0b69a30477b4de61944c9fd68a9e614fb5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMTRmZjJhZTEyNmE5OWY4ODlkZWY2MDUxODUyYjRkMWM5NzVmOTNhMjc5ZjZkOTIyZjZiZWZhOTA0ZjI5MDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MjAwOTA0NzNjYTVmMjRjMmQ5NzYzYmExZWU1ZDRiM2RmNzk1NzUzNDAyN2YzMDJmNTBjOGEzMDk5ZDNiYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4OTMxZjdlYWFjMDE3MmFlNGY4MTBhNTgyZDYxZjU0MDhkZTAwN2M1ODFjMzQzZWVmNzY0NTVmNjZhMzM3NmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNhMGM1YmEyOWFiOWI2YTFmYWVhZjJiNWJkYTdjOGU2MDQ4NjAwYjhhZDBmZDdlZjZiNTI0MGI3MTI2ZGExOGYifQ"
         },
         {
           "resource": "repo://fast_track_eda/products.py#L674-L698",
-          "version": "repo-lines-v1:sha256:d57f909b3115adeb8bcdf8577d8916a5aa551ac3649fa8684b4da9b849b65fc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZjcyNmU4ZjM3ZTEyNmE3ZmU1N2JhMzhlZGFlMDZjYjMwNTI4MjZhMmI4Zjc3NTY1NGRlNjkzNjIwMmNhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZmZhNTE5NmUzODAzMWEyMWI1ZjM0NzJhYmE3ZGNiZGM0ZjJjZGI1ZTdlNDlmYzU5ZjRjODI1N2IzOGZmYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZDQ1YjJiMmI3ZTg3NWVlMTdjYjg0YzgzNzk2OGQ0ZDk5ODRhNzQ0Mzg3MjY3MDk5YTI3ZTJmNWFlMTNjYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZjZmNzU4YWFiYWNjMmMwNjViOThkOGM0MjA4MDMxMTU2NzBkMzFlOTU4NzAxZTIyOTQ1ZmYyZGE4NzYxMTEifQ"
+          "version": "repo-lines-v1:sha256:d57f909b3115adeb8bcdf8577d8916a5aa551ac3649fa8684b4da9b849b65fc0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlZjcyNmU4ZjM3ZTEyNmE3ZmU1N2JhMzhlZGFlMDZjYjMwNTI4MjZhMmI4Zjc3NTY1NGRlNjkzNjIwMmNhMzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczZmZhNTE5NmUzODAzMWEyMWI1ZjM0NzJhYmE3ZGNiZGM0ZjJjZGI1ZTdlNDlmYzU5ZjRjODI1N2IzOGZmYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZDQ1YjJiMmI3ZTg3NWVlMTdjYjg0YzgzNzk2OGQ0ZDk5ODRhNzQ0Mzg3MjY3MDk5YTI3ZTJmNWFlMTNjYTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhMjBiMTlhNGE0NjVkNjA3MTZhZmExZDAyNDhlNGYwMTMwZmRhMTBiOGU4ZGIzMjk2MjI5ZDYzMzk5Yjg0NzMifQ"
         },
         {
           "resource": "repo://fast_track_eda/products.py#L715-L741",
           "version": "repo-lines-v1:sha256:0403335d22dab793730974c1b930d4019b577fa7f2d1510bbb5cf35a7ad23ac9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYTgwM2I1ZDllMDY2ZjQ2N2VhYzZjNzc3MTJiMzVkYzFmMTZiNTE1ZmIxNmE0MmFjNmExZGRiNWNiNmFkMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZWNhOGYyZTNlOTNjYjdiZTI1M2U3OGY0YjJlZjM4Y2M4MDkyNTViNDBiZjkwYjcyYTIzOWJhNmE1MzMyMDEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxYmJmMjNjNWVhY2I0NzNlOTA1MTY1ZjM0MDU1NWRkOGU4OWRjNGFjZjZlMmY3NWY2YTdkMjRlZjBkZWZjYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5ODVkMDIzY2Y5NzI0NzZlZTE2MDM5YTAzNzQzZDgxM2YxY2I3MTk2YTMyMWExMjkyNjhiZGU2NzA0N2Y1YjUifQ"
         },
         {
-          "resource": "repo://fast_track_eda/products.py#L76-L78",
-          "version": "repo-lines-v1:sha256:e2f07d8a7dcc4b75fae1e1b9e6c9572847be8d560a8688899fed751d8d95bb24:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI5NmUyMmU3YWI0NTE0ZGE4YTE2ODU0ZGY5NDhhZGQzYjAzODJhMWFhMzk5NjM2YWQzYzhiYTRiZWVmZjY2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkM2I3YmY5NzVmN2Y4Mjc1MjFkZWZkYzA3Y2ExOWRiZjQ1ODEwNTkxMWM4ZjcwY2VjZmY0ODZjZGFjMTRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTk2OGQwNWYzOTE0OTkzMDk0NzI2MjZmMTY3NTVjZGY1Y2EzN2JmZTZjYWU3OTExNTQ5YTYyMDQ5Nzk0OGUwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY3MzczZjE2ZDNmNmNiMTliNjhiYzBmZDY3MzQ2ZGY5NTlmMjU0NDkxZDE3YTVmODAwZDc3ZmY3NmYyNjMxNSJ9"
+          "resource": "repo://fast_track_eda/products.py#L79-L79",
+          "version": "repo-lines-v1:sha256:79d3b7bf975f7f827521defdc07ca19dbf458105911c8f70cecff486cdac14f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkM2I3YmY5NzVmN2Y4Mjc1MjFkZWZkYzA3Y2ExOWRiZjQ1ODEwNTkxMWM4ZjcwY2VjZmY0ODZjZGFjMTRmNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzlkM2I3YmY5NzVmN2Y4Mjc1MjFkZWZkYzA3Y2ExOWRiZjQ1ODEwNTkxMWM4ZjcwY2VjZmY0ODZjZGFjMTRmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWNkYWRiZTNmY2NiZjEyM2ZlZmEzZTU0YTVmZDQzYzM3NGEyNDJlN2EwNDQxMDM5YjkzYTE0MDE1YTliNGMxNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjY3MzczZjE2ZDNmNmNiMTliNjhiYzBmZDY3MzQ2ZGY5NTlmMjU0NDkxZDE3YTVmODAwZDc3ZmY3NmYyNjMxNSJ9"
         }
       ]
     },
@@ -155,10 +159,60 @@
           "version": "repo-lines-v1:sha256:b2821872badb063dff072c69b6ff4b3a506a19851ea5b27a843349133ca99be7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3MWRjZjAwNjA3Y2QxMjhjMTVhYWIyOTcyNmRjOTY4NGExZTdjNzgwMjIxYzM5OWZkMDhiOWZlNDViNzQ3MTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYjMyNjJlOGFmZTg1OGUxMTIzODRkYzQxMTcxYmEzN2U4YTQ1NzMxM2ViYjQzOThlNGYzNTZkMTVlNTc5NWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1ZWIyN2FlMWJiZmM4MmM4YWU0Y2EwMDIyYzAyMTc3OTdjZGZmZDYyZjFmYTRhNWEzOWRiY2I1N2JiMTBiZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzAxZTJjYTMwYzNkM2ZmNGY1ZmFkNDFlYjQ3NmJkY2YxZTVkZDdmMDE1ZGMxNTU5YTQ5MGQ4YTMxNGU5YTUifQ"
         }
       ]
+    },
+    {
+      "id": "claim_a91f3acefae847c5921519e58ccdd66d",
+      "statement": "Driver-resolved exposure uses one X-year point-attribution map and same-grid feature incidence, taking only touched cells whose three fractions are finite.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution_exposure.py#L1-L7",
+          "version": "repo-lines-v1:sha256:df36f638711938a12da205be73ffef9469f681546a53e68b88a9ec936e0eb445:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2U0ZTJkMzU3Y2Y4OTQzODRjYjE3ZWM0MjQ5YTIxNTNkMzhmOGM0NGQ2MWUwYzQxNmQ3ZjcwNTc0MjhlODNiZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDdlOTVjYjE4OGU4MGFkOTA4M2M1M2RjZDkwYTM3YjQ5NWY0Yjc5NDhhZmQyMGE2OWI1MzFhYjZmNjE2OWJjOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTgzZGZhZTM3ZjM4MWY4MGY3OGIzNWYxYTQzNTAwYTQ5NTBhMTdmMTA2OTgyNzIwNGJlNmE5MDc2NzBmYjAxMyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution_exposure.py#L27-L39",
+          "version": "repo-lines-v1:sha256:58cbddd96ce174ea2b94f46f89f7fec27225cab69fe87d8ffe0cd162267c4b75:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2ZjIwNjU2YTE0NTU5MjE4ZmE3Y2EyYTdjOTk2NmEyMzVmNDUyNjdiYTBkYTZlMDM1OTY5NDUwMzg1YTZhZDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVlNDE1NzFjNzc1MTMzODlkMGU5MmQzM2Y1N2FmODgzNGU1MmFlMzFlNWI4NmRjNjUyNjk3NzdiZTMxNDhkMTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlMWUwNWU3NjM3OWI2MzY4NmY5NDZhNjQwNjU4MjgwMjI5ODAzZDJmOThmYzJhM2EzMWMwY2EwMjM2NmFkOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwOTRmNDBiOTM0OTljOGZjNjY5YTc0OTI1ZTJlOWZlZTE3Y2FmMjYzZmFlNWI1NzFkNmMyZTQyODUyODEwNWQifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/exposure_layers.py#L409-L440",
+          "version": "repo-lines-v1:sha256:651e21dff9235bae8342b13fd525f95e988f9e2aebc4b54e2687cba9cb650ce9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxYzYxYjE4MzUxYTQ3OWE3NWMwZjQwZTRkNDE2OWI0OTQxZTM3NWU0MzA4NzZiOTI4NWRlN2E0ZTdkNWRlMWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1MGYyYTIyNmVlYTY1MmVhOTUzMGI1ZTVkNmM1ZGY1NGZjZjM3OTVhZDc2ODE2NGM5MTkwNTU5OWVlODk5OGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3M2E2YTg1NjgxMjA4YjIxOWI0N2NiYzIyMzBkZjhhZjhkNzgzYTBmNmIzMDU3Yjc2ZDg3NTZlM2Y2NzFjNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6cf7f477a7244e3fa024c8023575a0e4",
+      "statement": "Polygon driver shares clip negative fractions and normalize each cell's positive split before distributing its area to drivers; cells with zero clipped sum are excluded and units with zero exposed area have undefined shares, shown in gray on the shared 0–1 maps.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution_exposure.py#L42-L65",
+          "version": "repo-lines-v1:sha256:11dfa481f80ed86b3b58b37908e669f70510ec6e9a1c85f431024746a93fc367:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkOGNkOWY5MmE4Mzc5YmE1MzY1YTRmZGIzNzQ0ZmIzMjMyM2I1NWRkZTFmOGFlNDU3YjcyZjAyYTA3OWJmODgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0OWVmMmU5ZDc3ZGUzNzFkNjdmNWZlMTcxNmZhNDg0M2E2YzVjMTMwOWE4ZTJlNGE2NTMzNWEyNmVjZWIzN2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUyNzlkMjgzODdiODIwY2NhMTVjNzMxNjc1MTRiZDA0ZTk2NTNmZGY2YjA1ZGU3ZGVhOTkyMzJlZTBhODNhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_attribution_exposure.py#L48-L71",
+          "version": "repo-lines-v1:sha256:fef1ae9efdd825fa17b962406e93a977d6008954720bc0b8b8632b54fb6351e7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlYzQ2YWVjODYzM2M5ZTM2YTAzY2NiODhlMzI0MzJmZjY5ZWM4MTI3MGM2OTg4NzQyNTdhZjdjOGM5YmZiZmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkZGRiZDIyZmFlZGFhNTA2MjQzMzI3YzQ5NDZjYTE1NzFiZTUwMDVkNjMyNzdmNGUxOTVjNjBhNjdmZGExN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyY2MzZGRmNzlmNmZhMTRjZDM0OTdhMDdmNTg4MjY0NTgzMmM1NjJlMzM5NjRhNzZmZjYwNGUwZmU0OTNlMTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUzY2RhOTNiMDRkNDc0MzY2ZTkxZGZlM2I3YjBhZTUyYmE0ODA3NzUxZWJkYzQ3MTE1MmI5YWM1Zjg5NGNjNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_becc4486fba943e58ace0e48532d8645",
+      "statement": "Feature dominance ranks the signed area- or length-weighted mean fractions over finite cells, preserving exact winning ties and preventing a negative compound mean from winning. Unexposed features are faded on the map and contribute no measure to the class totals plotted by layer.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/attribution.py#L289-L295",
+          "version": "repo-lines-v1:sha256:23768a5b45af75a1e5a64ca44eb3afe3d43e08cf89cba1c375e2299b2428c2b0:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTlmMTMwNTM4OGRiZWVjNmJlNDBjZmZmYTEyZTNjM2IyM2Y1NmVmNWI4OTgzZDI4MzUxYjgzN2IzN2Y0YWJjNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmMzZmM4ODFiY2QwYjkwNTYyMTJkNjVjNTFjNDljNDE4YmNjZTc4NzZlMDExNGNlNGZhZWE3OGYzYzYyYTJlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGMyM2VhYzE3NDI4MGU0YzljOTFiMWY5YzA0ODgwM2RjYzJlMDk1ZWQ2ZmVmZDZkMmE4NWE3NzEzYmExNDYwOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM5OTViM2E3ZmIxMDk0MmViYmJlYjQ5NTZiOGE5NWJlNzliYzdkOTMxNTgwOTExMWYxNjIyYzE1OGI2NjFhMyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/attribution_exposure.py#L78-L106",
+          "version": "repo-lines-v1:sha256:ebf30cba78c205e4ebbfa60d4dca037f7f4d9bf7d6ddb75bc148b4333c452734:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhYjE2ZDY3Yjc5NzdmZjhlYmQ5MzBiMmRlZTMzODQ2MDFmMjc4ZmE4ZmZmODNlYzBlMDJjMWY4ZDcyMTU1YzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwZWI2Y2NkOGRkMzMzOGUyOWY3NDdjYTc3NTZiYWRkODJlYzVhYTg2OWUxNDIwMGE2YTNmNzc5NTBlMmQzZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkyNDRkYjUzZGIxOGUwNDdiZTlhYmVjNDBkNjg0ZWNiZWEyM2IwZWU3NmJhMTRkOGIzODQ4ODcwZTBhZjUxOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/figures_attribution_exposure.py#L94-L132",
+          "version": "repo-lines-v1:sha256:d3384d981e85cc4c9df41921efe6ae8efa8d66c8ee19da3b9d2de1a66d68e8e1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYmM0MjdiNWU0ZWFlMGUzMWU0YWM2M2ZkMjM3NDZkMjUxNWEyOTI3MmZjZDJmOGY1NWJmMTg5ODVjNGMwNDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzYjczYWM1NDAzNWRiZjRkMGZjODk3ZjRkNjU1MTU1MzE2ZGYxYjdiZGZhNjU0MTM0ZDcyYzhmMzM0MGY1MmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3ODZlODJiZTcyN2RiZjNjOWJkOGM0ODMwY2UxODJhYjYzMjVhOWYwMjNjNWU5NDlhZmM1MWVjYmVkMjg2ZTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T06:04:52.266Z"
+    "at": "2026-12-14T05:42:14.012Z"
   }
 }
