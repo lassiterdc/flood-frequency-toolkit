@@ -163,7 +163,7 @@ def _write_bundle(
         "datatree": str(tmp_path / project / "analysis_datatree.zarr"),
         "experiment": EXPERIMENTS[project],
         "driver_role": EXPERIMENT_ROLES[EXPERIMENTS[project]],
-        "groups": {f"{family}/triton/summary": ["max_flood_depth"] for family in families},
+        "groups": {f"{family}/surface/summary": ["max_flood_depth"] for family in families},
         "grid": {"y": list(y), "x": list(x), "crs": crs},
         "event_ids": list(event_ids),
         "script_commit": "0" * 40,

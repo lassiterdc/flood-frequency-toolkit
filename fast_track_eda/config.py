@@ -8,6 +8,7 @@ from pathlib import Path
 RESOLUTION_ROLE = "resolution"
 
 EXPERIMENT_ROLES = {
+    "norfolk_observed_event_hecras_v0_3_0": "combined",
     "norfolk_observed_event_loose_v0_3_0": "combined",
     "norfolk_observed_event_v0_3_0": "combined",
     "norfolk_observed_event_coastal_only_v0_3_0": "coastal-only",

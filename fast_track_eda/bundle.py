@@ -103,6 +103,10 @@ def load_bundle(config: ProjectConfig):
             raise ValueError(
                 f"{path}: families {families!r} do not match expected_families {config.expected_families!r}"
             )
+        # A bundle written before the surface reader carries no bindings; one that carries them names its families.
+        bindings = manifest.get("family_bindings")
+        if bindings is not None and (not isinstance(bindings, dict) or set(bindings) != set(families)):
+            raise ValueError(f"{path}: family_bindings in {MANIFEST_FILE} do not name the families {families!r}")
         grid = manifest.get("grid")
         if not isinstance(grid, dict):
             raise ValueError(f"{path}: missing grid in {MANIFEST_FILE}")

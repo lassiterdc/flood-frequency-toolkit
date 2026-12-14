@@ -13,7 +13,7 @@ from fast_track_eda.config import load_config
 from fast_track_eda.ensemble_check import main
 from fast_track_eda.reduce import _write_network, reduce_datatree
 
-from .conftest import COASTAL, COMBINED, EVENT_IDS, FAMILIES, NETWORK_FAMILIES, X
+from .conftest import COASTAL, COMBINED, EVENT_IDS, FAMILIES, NETWORK_FAMILIES, X, surface_analysis
 
 PLUVIAL = "norfolk_observed_event_pluvial_only_v0_3_0"
 LOOSE = "norfolk_observed_event_loose_v0_3_0"
@@ -35,6 +35,7 @@ def _build(project_factory, datatree_factory, project, experiment, *, network_fa
         config.event_index,
         config.bundle_dir,
         config.expected_families,
+        analysis=surface_analysis(tree),
         crs=config.crs,
         network_families=config.network_families,
         swmm_model=config.swmm_model,
@@ -116,7 +117,7 @@ def _copy_tree(source, target):
 def _reverse_events(tree):
     root = zarr.open_group(str(tree), mode="a")
     for family in FAMILIES:
-        group = root[f"{family}/triton/summary"]
+        group = root[f"{family}/surface/summary"]
         events = np.array(group["event_id"][:])[::-1].copy()
         depth = np.array(group["max_flood_depth"][:])[::-1].copy()
         group["event_id"][:] = events
@@ -297,7 +298,7 @@ def test_historical_reports_unavailable_for_a_shifted_grid(ensembles, tmp_path):
     shifted = _copy_tree(builds["combined"][2], tmp_path / "shifted")
     root = zarr.open_group(str(shifted), mode="a")
     for family in FAMILIES:
-        group = root[f"{family}/triton/summary"]
+        group = root[f"{family}/surface/summary"]
         group["x"][:] = np.array(group["x"][:]) + 3.5
     zarr.consolidate_metadata(str(shifted))
     main(["--historical", str(shifted), "--combined", str(builds["combined"][0]), "--report", str(report)])

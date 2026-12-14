@@ -5,8 +5,10 @@ import json
 import math
 import re
 import subprocess
+from collections.abc import Iterator
 from contextlib import ExitStack
-from itertools import product
+from dataclasses import dataclass
+from itertools import chain
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -80,8 +82,8 @@ def _read_events(event_ids: np.ndarray, event_index: Path) -> pd.DataFrame:
 
 
 def _read_crs(dataset: xr.Dataset, root, family: str) -> str | None:
-    depth = dataset[_SOURCE_DEPTH]
-    mapping = depth.encoding.get("grid_mapping", "spatial_ref")
+    depth = dataset.get(_SOURCE_DEPTH)
+    mapping = depth.encoding.get("grid_mapping", "spatial_ref") if depth is not None else "spatial_ref"
     if mapping in dataset.variables:
         attrs = dataset[mapping].attrs
         for key in ("spatial_ref", "crs_wkt", "epsg_code"):
@@ -89,54 +91,138 @@ def _read_crs(dataset: xr.Dataset, root, family: str) -> str | None:
                 return str(attrs[key])
         if attrs.get("grid_mapping_name"):
             return str(attrs)
-    for attrs in (depth.attrs, dataset.attrs, root[f"{family}/triton"].attrs, root[family].attrs, root.attrs):
+    candidates = [dataset.attrs, root[family].attrs, root.attrs]
+    if depth is not None:
+        candidates.insert(0, depth.attrs)
+    if f"{family}/triton" in root:
+        candidates.insert(-2, root[f"{family}/triton"].attrs)
+    for attrs in candidates:
         if "crs" in attrs and attrs["crs"]:
             return str(attrs["crs"])
     return None
 
 
-def _group_depth(dataset: xr.Dataset, group: str) -> tuple[xr.DataArray, np.ndarray, np.ndarray, np.ndarray]:
-    if _SOURCE_DEPTH not in dataset.data_vars:
-        raise ValueError(f"{group}: missing variable {_SOURCE_DEPTH}")
-    depth = dataset[_SOURCE_DEPTH]
-    if "event_id" not in dataset or dataset["event_id"].ndim != 1:
-        raise ValueError(f"{group}: missing one-dimensional event_id")
-    (event_dim,) = dataset["event_id"].dims
-    if depth.ndim != 3 or set(depth.dims) != {event_dim, "y", "x"}:
-        raise ValueError(f"{group}: {_SOURCE_DEPTH} must use event_id, y and x dimensions")
-    for axis in ("y", "x"):
-        if axis not in depth.coords or depth.coords[axis].dims != (axis,):
-            raise ValueError(f"{group}: missing one-dimensional grid coordinate {axis}")
-    return depth, dataset["event_id"].values, depth.coords["y"].values, depth.coords["x"].values
+@dataclass(frozen=True)
+class _Surface:
+    family: str
+    event_ids: np.ndarray
+    y: np.ndarray
+    x: np.ndarray
+    depth: np.ndarray  # float32, (event, y, x)
 
 
-def _write_depth(path: Path, depths: dict[str, xr.DataArray], y, x, size: int, crs: str) -> dict[str, int]:
+def _surface_analysis(datatree: Path, system_config: Path):
+    """The two attributes ``surface_fields`` reads of an analysis, for the analysis whose datatree this is.
+
+    The terrain records sit in the datatree's directory, which is the analysis directory.
+    """
+    from types import SimpleNamespace
+
+    from hhemt.config.loaders import load_system_config
+    from hhemt.exceptions import ConfigurationError
+
+    try:
+        cfg_system = load_system_config(system_config)
+    except ConfigurationError as exc:
+        raise ValueError(f"{system_config}: {exc}") from exc
+    return SimpleNamespace(
+        _system=SimpleNamespace(cfg_system=cfg_system),
+        analysis_paths=SimpleNamespace(analysis_dir=datatree.parent, analysis_datatree_zarr=datatree),
+    )
+
+
+def _surface_bindings() -> dict[str, tuple[str, str]]:
+    """Datatree group label -> (adapter key, summary group) for every registered adapter with a surface.
+
+    The label is the first path segment of the group ``hhemt.comparison`` reads the adapter's surface from, so it is
+    derived and never tabulated. An adapter with no surface group (standalone SWMM) is no surface family.
+    """
+    from hhemt import comparison
+    from hhemt.adapters import registry
+    from hhemt.exceptions import ProcessingError
+
+    bindings: dict[str, tuple[str, str]] = {}
+    for key in registry.ADAPTER_MODULES:
+        try:
+            group = comparison._group_of(key).lstrip("/")
+        except ProcessingError:
+            continue
+        label = group.split("/", 1)[0]
+        if label in bindings:
+            raise ValueError(f"adapters {bindings[label][0]!r} and {key!r} both write the group label {label!r}")
+        bindings[label] = (key, group)
+    return bindings
+
+
+def _read_surfaces(analysis, datatree: Path, root, bindings, groups, crs: str) -> Iterator[_Surface]:
+    """Yield each family's peak depth from the surface reader, checked against the first family's events and grid."""
+    from hhemt import comparison
+    from hhemt.exceptions import ProcessingError
+    from hhemt.regrid import is_mesh_group
+
+    reference = None
+    for family, group in groups.items():
+        key = bindings[family][0]
+        with xr.open_zarr(datatree, group=group, chunks=None, decode_coords="all") as dataset:
+            if "event_id" not in dataset or dataset["event_id"].ndim != 1:
+                raise ValueError(f"{group}: missing one-dimensional event_id")
+            event_ids = dataset["event_id"].values
+            (event_dim,) = dataset["event_id"].dims
+            if not is_mesh_group(group):
+                group_crs = _read_crs(dataset, root, family)
+                if group_crs is not None and group_crs != crs:
+                    raise ValueError(f"{group}: recorded CRS {group_crs!r} differs from --crs {crs!r}")
+        try:
+            fields = comparison.surface_fields(analysis, key)
+        except ProcessingError as exc:
+            raise ValueError(f"{group}: the surface reader refused adapter {key!r}: {exc}") from exc
+        depth = fields[_SOURCE_DEPTH]
+        if depth.ndim != 3 or set(depth.dims) != {event_dim, "y", "x"}:
+            raise ValueError(
+                f"{group}: {_SOURCE_DEPTH} from the surface reader must use {event_dim}, y and x dimensions"
+            )
+        depth = depth.transpose(event_dim, "y", "x")
+        if depth.sizes[event_dim] != event_ids.size:
+            raise ValueError(
+                f"{group}: the surface reader returned {depth.sizes[event_dim]} events "
+                f"for {event_ids.size} event_id values"
+            )
+        y, x = depth["y"].values, depth["x"].values
+        if reference is None:
+            if not (event_ids.size and y.size and x.size):
+                raise ValueError(f"{group}: empty event_id or grid axis")
+            if not pd.Index(event_ids).is_unique:
+                raise ValueError(f"{group}: duplicate event_id values")
+            reference = (group, event_ids, y, x)
+        else:
+            if not np.array_equal(event_ids, reference[1]):
+                raise ValueError(f"{group}: event_id order differs from {reference[0]}")
+            for field, actual, expected in (("y", y, reference[2]), ("x", x, reference[3])):
+                if not np.array_equal(actual, expected):
+                    raise ValueError(f"{group}: grid {field} differs from {reference[0]}")
+        yield _Surface(family, event_ids, y, x, np.asarray(depth.values, dtype=np.float32))
+
+
+def _write_depth(
+    path: Path, first: _Surface, rest: Iterator[_Surface], labels: tuple[str, ...], size: int, crs: str
+) -> dict[str, int]:
     counts = {}
+    y, x = first.y, first.x
     with netCDF4.Dataset(path, "w") as target:
         target.crs = crs
-        for dim, count in zip(DEPTH_DIMS, (len(depths), size, len(y), len(x)), strict=True):
+        for dim, count in zip(DEPTH_DIMS, (len(labels), size, len(y), len(x)), strict=True):
             target.createDimension(dim, count)
-        target.createVariable("family", str, ("family",))[:] = np.asarray(list(depths), dtype=object)
+        target.createVariable("family", str, ("family",))[:] = np.asarray(list(labels), dtype=object)
         target.createVariable("event", "i8", ("event",))[:] = np.arange(size)
         target.createVariable("y", y.dtype.newbyteorder("="), ("y",))[:] = y
         target.createVariable("x", x.dtype.newbyteorder("="), ("x",))[:] = x
         result = target.createVariable(
             "peak_depth", "f4", DEPTH_DIMS, zlib=True, chunksizes=(1, 1, min(256, len(y)), min(256, len(x)))
         )
-        for family_index, (family, depth) in enumerate(depths.items()):
-            event_dim = next(dim for dim in depth.dims if dim not in {"y", "x"})
-            ordered_dims = (event_dim, "y", "x")
-            source_chunks = depth.encoding["preferred_chunks"]
-            starts = [range(0, depth.sizes[dim], source_chunks[dim]) for dim in ordered_dims]
-            nonfinite = 0
-            for start in product(*starts):
-                region = tuple(slice(i, i + source_chunks[dim]) for i, dim in zip(start, ordered_dims, strict=True))
-                # Slice before transposing so an xarray backend isn't asked to materialize the whole array.
-                block = depth.isel(dict(zip(ordered_dims, region, strict=True))).transpose(*ordered_dims)
-                values = np.asarray(block.values, dtype=np.float32)
-                nonfinite += values.size - int(np.count_nonzero(np.isfinite(values)))
-                result[(family_index, *region)] = values
-            counts[family] = nonfinite
+        # One family is held in memory at a time: the surface reader returns a loaded array.
+        for family_index, surface in enumerate(chain([first], rest)):
+            counts[surface.family] = surface.depth.size - int(np.count_nonzero(np.isfinite(surface.depth)))
+            result[family_index] = surface.depth
     return counts
 
 
@@ -150,7 +236,7 @@ def _network_groups(root, families):
         groups.extend(
             f"{family}/{name}/summary"
             for name in sorted(root[family].group_keys())
-            if name not in {"triton", "performance"} and f"{family}/{name}/summary" in root
+            if name not in {"triton", "performance", "surface", "mesh"} and f"{family}/{name}/summary" in root
         )
     return groups
 
@@ -340,6 +426,13 @@ def _member_identity(variant_table: Path, member: str, swmm_model: Path) -> dict
     }
 
 
+def _remove_if_empty(path: Path) -> None:
+    try:
+        path.rmdir()
+    except OSError:
+        pass  # a finished bundle fills the directory
+
+
 def reduce_datatree(
     datatree: Path,
     event_index: Path,
@@ -347,6 +440,7 @@ def reduce_datatree(
     expected_families: tuple[str, ...],
     *,
     crs: str,
+    analysis,
     network_families: tuple[str, ...] = (),
     swmm_model: Path | None = None,
     analysis_config: Path | None = None,
@@ -354,7 +448,13 @@ def reduce_datatree(
     member: str | None = None,
     variant_table: Path | None = None,
 ) -> Path:
-    """Write one bundle after validating source metadata and bounding write size."""
+    """Write one bundle after validating source metadata and bounding write size.
+
+    Each of ``expected_families`` is a datatree group label, and its peak depth is read through
+    ``hhemt.comparison.surface_fields(analysis, key)``, where ``analysis`` supplies the system config and the analysis
+    paths that reader needs. The label-to-adapter-key binding is derived from the adapter registry and recorded in
+    the manifest as ``family_bindings``. A failed surface read stops the reduction.
+    """
     if not expected_families or len(set(expected_families)) != len(expected_families):
         raise ValueError("expected_families must contain distinct family names")
     if len(set(network_families)) != len(network_families):
@@ -380,7 +480,14 @@ def reduce_datatree(
                 f"--member {member!r}: the tree's analysis_id is {experiment!r}, not {MEMBER_PREFIX}{member}"
             )
         identity = _member_identity(variant_table, member, swmm_model)
-    groups = {family: f"{family}/triton/summary" for family in expected_families}
+    bindings = _surface_bindings()
+    for family in expected_families:
+        if family not in bindings:
+            raise ValueError(
+                f"expected_families label {family!r} matches no surface family; the surface labels are "
+                f"{sorted(bindings)}"
+            )
+    groups = {family: bindings[family][1] for family in expected_families}
     for group in groups.values():
         if group not in root:
             raise ValueError(f"{datatree}: missing group {group}")
@@ -397,43 +504,18 @@ def reduce_datatree(
         if flag_path not in root:
             raise ValueError(f"{datatree}: missing variable {flag_path}")
         network_bytes += _array_bytes(root[flag_path])
-    depth_bytes = 0
-    for group in groups.values():
-        source = root[group]
-        if _SOURCE_DEPTH not in source:
-            raise ValueError(f"{group}: missing variable {_SOURCE_DEPTH}")
-        depth_bytes += math.prod(source[_SOURCE_DEPTH].shape) * np.dtype("float32").itemsize
-    estimate = (depth_bytes + network_bytes) / _GB
-    print(
-        f"Estimated footprint: {estimate:.6g} GB ({depth_bytes} depth bytes; {network_bytes} network bytes)", flush=True
-    )
-    if estimate > max_footprint_gb:
-        raise ValueError(f"estimated footprint {estimate:.6g} GB exceeds --max-footprint-gb {max_footprint_gb:g}")
     with ExitStack() as stack:
-        depths = {}
-        event_ids = y = x = None
-        resolved_crs = crs
-        for family, group in groups.items():
-            dataset = stack.enter_context(xr.open_zarr(datatree, group=group, chunks=None, decode_coords="all"))
-            depth, group_events, group_y, group_x = _group_depth(dataset, group)
-            group_crs = _read_crs(dataset, root, family)
-            if group_crs is not None:
-                if group_crs != crs:
-                    raise ValueError(f"{group}: recorded CRS {group_crs!r} differs from --crs {crs!r}")
-                resolved_crs = group_crs
-            if event_ids is None:
-                event_ids, y, x = group_events, group_y, group_x
-                if not (event_ids.size and y.size and x.size):
-                    raise ValueError(f"{group}: empty event_id or grid axis")
-                if not pd.Index(event_ids).is_unique:
-                    raise ValueError(f"{group}: duplicate event_id values")
-            else:
-                if not np.array_equal(group_events, event_ids):
-                    raise ValueError(f"{group}: event_id order differs from {next(iter(groups.values()))}")
-                for field, actual, expected in (("y", group_y, y), ("x", group_x, x)):
-                    if not np.array_equal(actual, expected):
-                        raise ValueError(f"{group}: grid {field} differs from {next(iter(groups.values()))}")
-            depths[family] = depth
+        surfaces = _read_surfaces(analysis, datatree, root, bindings, groups, crs)
+        first = next(surfaces)
+        event_ids, y, x = first.event_ids, first.y, first.x
+        depth_bytes = len(groups) * first.depth.nbytes
+        estimate = (depth_bytes + network_bytes) / _GB
+        print(
+            f"Estimated footprint: {estimate:.6g} GB ({depth_bytes} depth bytes; {network_bytes} network bytes)",
+            flush=True,
+        )
+        if estimate > max_footprint_gb:
+            raise ValueError(f"estimated footprint {estimate:.6g} GB exceeds --max-footprint-gb {max_footprint_gb:g}")
 
         if network_families:
             summaries, elements = _network_data(stack, datatree, network_groups, network_families, event_ids)
@@ -444,17 +526,21 @@ def reduce_datatree(
         commit = subprocess.check_output(
             ["git", "-C", str(Path(__file__).resolve().parent), "rev-parse", "HEAD"], text=True
         ).strip()
+        # A later family's refusal surfaces while its depth is being written; a directory this call made is then removed.
+        if not output_dir.exists():
+            stack.callback(_remove_if_empty, output_dir)
         output_dir.mkdir(parents=True, exist_ok=True)
         with TemporaryDirectory(dir=output_dir) as temporary:
             staged = Path(temporary)
-            counts = _write_depth(staged / DEPTH_FILE, depths, y, x, len(events), resolved_crs)
+            counts = _write_depth(staged / DEPTH_FILE, first, surfaces, tuple(groups), len(events), crs)
             events.to_csv(staged / EVENTS_FILE, index=False)
             manifest = {
                 "datatree": str(datatree),
                 "experiment": experiment,
                 "driver_role": role,
                 "groups": dict.fromkeys(groups.values(), [_SOURCE_DEPTH]),
-                "grid": {"y": y.tolist(), "x": x.tolist(), "crs": resolved_crs},
+                "family_bindings": {family: bindings[family][0] for family in groups},
+                "grid": {"y": y.tolist(), "x": x.tolist(), "crs": crs},
                 "event_ids": event_ids.tolist(),
                 "script_commit": commit,
                 "nonfinite_counts": counts,
@@ -496,6 +582,12 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--network-families", nargs="*", default=())
     parser.add_argument("--swmm-model", type=Path)
     parser.add_argument("--analysis-config", type=Path)
+    parser.add_argument(
+        "--system-config",
+        type=Path,
+        required=True,
+        help="the source analysis's hhemt system YAML; its prepared grid is the grid every surface is read on",
+    )
     parser.add_argument("--max-footprint-gb", type=float, default=20)
     parser.add_argument("--member", help="resolution member key; requires --variant-table")
     parser.add_argument("--variant-table", type=Path, help="the campaign's variant_table.csv; requires --member")
@@ -507,6 +599,7 @@ def main(argv: list[str] | None = None) -> None:
             args.output_dir,
             tuple(args.expected_families),
             crs=args.crs,
+            analysis=_surface_analysis(args.datatree, args.system_config),
             network_families=tuple(args.network_families),
             swmm_model=args.swmm_model,
             analysis_config=args.analysis_config,

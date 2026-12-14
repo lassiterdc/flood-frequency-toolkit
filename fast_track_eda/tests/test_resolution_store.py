@@ -33,7 +33,7 @@ from fast_track_eda.resolution_store import (
     verify_record,
 )
 
-from .conftest import CRS, EVENT_IDS, NETWORK_FAMILIES, NODES, X, Y, _network_summary
+from .conftest import CRS, EVENT_IDS, NETWORK_FAMILIES, NODES, X, Y, _network_summary, install_surface_reader
 
 EXPERIMENT = "norfolk_observed_event_swmm_resolution_v0_3_0"
 # The toolkit commit the campaign's producing run declares, used here only as a labelled test constant.
@@ -110,7 +110,7 @@ def build_member(
         },
         coords={**coords, "x": [value + x_shift for value in X], "y": list(Y)},
     )
-    _write(depth, tree, "tritonswmm/triton/summary")
+    _write(depth, tree, "tritonswmm/surface/summary")
     for family in families:
         groups = {
             "swmm_only": ("swmm_link", "swmm_node", "system"),
@@ -275,6 +275,8 @@ def reduce_member(matched, member, tree, inp, *, table=None):
             "tritonswmm",
             "--crs",
             CRS,
+            "--system-config",
+            "system.yaml",
             "--network-families",
             *NETWORK_FAMILIES,
             "--swmm-model",
@@ -298,10 +300,12 @@ def matched(tmp_path_factory):
     root = tmp_path_factory.mktemp("matched")
     result = Matched(root)
     _, _, _, inps = write_inputs(root)
-    for position, member in enumerate(MEMBERS):
-        tree = build_member(result.store, member, depth_offset=position)
-        reduce_member(result, member, tree, inps[member])
-        track(result, member)
+    with pytest.MonkeyPatch.context() as patch:
+        install_surface_reader(patch)
+        for position, member in enumerate(MEMBERS):
+            tree = build_member(result.store, member, depth_offset=position)
+            reduce_member(result, member, tree, inps[member])
+            track(result, member)
     record = readiness(result.store, result.table, COMMIT, result.events, manifests=result.tracked)
     result.record.write_text(json.dumps(record, indent=2) + "\n", encoding="utf-8")
     return result
@@ -639,7 +643,7 @@ def test_the_diagnostic_copy_is_refused_as_the_diagnostic_form(diagnostic_store,
     """Its reconstructed root names the experiment and carries member_id: no longer an admitted member (G48 Q1)."""
     tree = zarr.open_group(str(DIAGNOSTIC / "analysis_datatree.zarr"), mode="r", use_consolidated=False)
     own = tmp_path / "own_events.csv"
-    pd.DataFrame({"event_id": tree["tritonswmm/triton/summary/event_id"][:].astype(str)}).to_csv(own, index=False)
+    pd.DataFrame({"event_id": tree["tritonswmm/surface/summary/event_id"][:].astype(str)}).to_csv(own, index=False)
     with pytest.raises(ValueError, match="the diagnostic form, which is no longer admitted"):
         readiness(diagnostic_store, DIAGNOSTIC / "variant_table.csv", COMMIT, own)
 

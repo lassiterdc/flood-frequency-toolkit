@@ -109,7 +109,7 @@ def _write_project(tmp_path, project, experiment, depth_families, network_groups
     manifest = {
         "experiment": experiment,
         "driver_role": EXPERIMENT_ROLES[experiment],
-        "groups": {f"{family}/triton/summary": ["max_flood_depth"] for family in depth_families},
+        "groups": {f"{family}/surface/summary": ["max_flood_depth"] for family in depth_families},
         "network": {"families": ["tritonswmm", "swmm_only"], "groups": network_groups},
     }
     (directory / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")
@@ -1052,7 +1052,7 @@ def _write_resolution_estate(root):
             "experiment": f"member_{member}",
             "driver_role": "resolution",
             "member": member,
-            "groups": {"tritonswmm/triton/summary": ["max_flood_depth"]},
+            "groups": {"tritonswmm/surface/summary": ["max_flood_depth"]},
             "network": {"families": ["tritonswmm", "swmm_only"], "groups": _network_groups(exchange=True)},
         }
         (directory / "MANIFEST.json").write_text(json.dumps(manifest), encoding="utf-8")

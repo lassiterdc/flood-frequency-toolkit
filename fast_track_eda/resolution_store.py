@@ -54,7 +54,7 @@ EXCHANGE_VARIABLES = (
     "coupling_exchange_peak_to_surface",
     "coupling_exchange_peak_to_network",
 )
-_DEPTH = "tritonswmm/triton/summary"
+_DEPTH = "tritonswmm/surface/summary"
 _COUPLING = "tritonswmm/swmm_node/timeseries"
 _ELEMENT_KINDS = {"link_id": "link", "node_id": "node", "subcatchment_id": "subcatchment"}
 _IDENTITY = ("hhemt_producing_sha", "hhemt_producing_version")
@@ -177,7 +177,7 @@ def _crs(root) -> str | None:
         for key in ("spatial_ref", "crs_wkt", "epsg_code"):
             if mapping.attrs.get(key):
                 return str(mapping.attrs[key])
-    for attrs in (array.attrs, group.attrs, root["tritonswmm/triton"].attrs, root["tritonswmm"].attrs, root.attrs):
+    for attrs in (array.attrs, group.attrs, root["tritonswmm/surface"].attrs, root["tritonswmm"].attrs, root.attrs):
         if attrs.get("crs"):
             return str(attrs["crs"])
     return None
@@ -215,7 +215,7 @@ def _summary_groups(root, family: str) -> list[str]:
     return [
         name
         for name in sorted(root[family].group_keys())
-        if name not in {"triton", "performance"} and f"{family}/{name}/summary" in root
+        if name not in {"triton", "performance", "surface", "mesh"} and f"{family}/{name}/summary" in root
     ]
 
 

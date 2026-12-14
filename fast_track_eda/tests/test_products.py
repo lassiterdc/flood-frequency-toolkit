@@ -117,7 +117,7 @@ def _network_groups(*, exchange):
 
 
 def _manifest(families, *, exchange=False):
-    groups = {f"{family}/triton/summary": ["max_flood_depth"] for family in families}
+    groups = {f"{family}/surface/summary": ["max_flood_depth"] for family in families}
     return {"groups": groups, "network": {"families": [TIGHT, LOOSE], "groups": _network_groups(exchange=exchange)}}
 
 

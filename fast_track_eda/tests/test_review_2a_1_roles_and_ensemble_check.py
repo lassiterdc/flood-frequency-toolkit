@@ -11,11 +11,12 @@ from fast_track_eda.config import EXPERIMENT_ROLES, analysis_role, load_config
 from fast_track_eda.network import _RULES, Statistic
 from fast_track_eda.reduce import reduce_datatree
 
-from .conftest import COASTAL, COMBINED
+from .conftest import COASTAL, COMBINED, surface_analysis
 from .test_ensemble_check import _rewrite
 
 PLUVIAL = "norfolk_observed_event_pluvial_only_v0_3_0"
 LOOSE = "norfolk_observed_event_loose_v0_3_0"
+HECRAS = "norfolk_observed_event_hecras_v0_3_0"
 RESOLUTION = "norfolk_observed_event_swmm_resolution_v0_3_0"
 NODE_GROUP = "/tritonswmm/swmm_node"
 
@@ -35,6 +36,7 @@ def _build(project_factory, datatree_factory, project, experiment):
         config.event_index,
         config.bundle_dir,
         config.expected_families,
+        analysis=surface_analysis(tree),
         crs=config.crs,
         network_families=config.network_families,
         swmm_model=config.swmm_model,
@@ -78,6 +80,7 @@ def _refused(argv, capsys):
 
 def test_role_table_and_exchange_fates():
     landed = {
+        HECRAS: "combined",
         LOOSE: "combined",
         COMBINED: "combined",
         COASTAL: "coastal-only",

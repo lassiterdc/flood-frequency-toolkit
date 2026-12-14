@@ -167,7 +167,7 @@ def test_check_tree_reads_only_event_id_values(bundle_factory, monkeypatch, caps
     [
         ("extra_family", "family set", False),
         ("other_analysis", "analysis_id", False),
-        ("depth_event_order", "triton_only/triton/summary/event_id", False),
+        ("depth_event_order", "triton_only/surface/summary/event_id", False),
         ("network_event_order", "swmm_only/system/summary/event_id", True),
     ],
 )

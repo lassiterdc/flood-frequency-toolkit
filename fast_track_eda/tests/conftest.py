@@ -1,12 +1,48 @@
+from types import SimpleNamespace
+
 import numpy as np
 import pandas as pd
 import pytest
 import xarray as xr
 import yaml
 import zarr
+from hhemt import comparison
+from hhemt.exceptions import ProcessingError
 
+from fast_track_eda import reduce
 from fast_track_eda.config import analysis_role, load_config
 from fast_track_eda.reduce import reduce_datatree
+
+
+def surface_analysis(datatree):
+    """The attributes the stand-in surface reader reads of an analysis: the datatree it reads from."""
+    return SimpleNamespace(analysis_paths=SimpleNamespace(analysis_datatree_zarr=datatree))
+
+
+def install_surface_reader(patch):
+    """Stand in for hhemt's surface reader, which needs a prepared system: return each key's stored group as written.
+
+    The CLI builds its analysis from a system config; the stand-in builds it from the datatree alone. ``patch`` is a
+    ``pytest.MonkeyPatch``: a module-scoped fixture installs it through ``pytest.MonkeyPatch.context()``.
+    """
+
+    def read(analysis, key, **kwargs):
+        group = comparison._group_of(key).lstrip("/")
+        with xr.open_zarr(
+            analysis.analysis_paths.analysis_datatree_zarr, group=group, chunks=None, consolidated=False
+        ) as dataset:
+            if "max_flood_depth" not in dataset:
+                raise ProcessingError("read the surface fields of an adapter", group, "holds no max_flood_depth")
+            return dataset[["max_flood_depth"]].load()
+
+    patch.setattr(comparison, "surface_fields", read)
+    patch.setattr(reduce, "_surface_analysis", lambda datatree, system_config: surface_analysis(datatree))
+
+
+@pytest.fixture(autouse=True)
+def surface_reader(monkeypatch):
+    install_surface_reader(monkeypatch)
+
 
 COMBINED = "norfolk_observed_event_v0_3_0"
 COASTAL = "norfolk_observed_event_coastal_only_v0_3_0"
@@ -175,7 +211,7 @@ def datatree_factory(tmp_path):
                 dataset = dataset.drop_vars("max_flood_depth")
                 encoding = {}
             dataset.to_zarr(
-                path, group=f"{family}/triton/summary", mode="a", zarr_format=2, consolidated=False, encoding=encoding
+                path, group=f"{family}/surface/summary", mode="a", zarr_format=2, consolidated=False, encoding=encoding
             )
         if network:
             network_changes = network_changes or {}
@@ -243,6 +279,7 @@ def bundle_factory(project_factory, datatree_factory):
             config.bundle_dir,
             config.expected_families,
             crs=config.crs,
+            analysis=surface_analysis(source),
             network_families=config.network_families,
             swmm_model=config.swmm_model,
         )

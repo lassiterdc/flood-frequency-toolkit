@@ -8,12 +8,13 @@ Run from the toolkit checkout or add its root to `PYTHONPATH`. Validate the proj
 python -m fast_track_eda.config --check /path/to/fft_projects/projects/*.yaml
 ```
 
-Reduce one project's datatree and event index on Rivanna. Pass the project config's required `crs` (for example, `EPSG:32147`) as `--crs`. If the tree records a CRS, it must exactly match `--crs` in `EPSG:digits` form; other representations such as WKT are refused. The bundle manifest records the CRS. Pass `--expected-families` for flood depth, `--network-families` for SWMM summaries, and `--swmm-model` for the absolute path to the model `.inp` used for network geometry. A project with no network families can omit the last two arguments. If the datatree root has no `analysis_id`, also pass `--analysis-config` with the source experiment's hhemt analysis YAML (requires PyYAML).
+Reduce one project's datatree and event index on Rivanna. Pass the project config's required `crs` (for example, `EPSG:32147`) as `--crs`. If the tree records a CRS, it must exactly match `--crs` in `EPSG:digits` form; other representations such as WKT are refused. The bundle manifest records the CRS. Pass `--expected-families` for flood depth (each label is a datatree group name whose peak depth is read through `hhemt.comparison.surface_fields`, so the reducer runs under the hhemt interpreter and takes `--system-config`, the source analysis's hhemt system YAML; the label-to-adapter binding is derived from the adapter registry and recorded in `MANIFEST.json` as `family_bindings`, and a label that matches no surface family stops the reduction), `--network-families` for SWMM summaries, and `--swmm-model` for the absolute path to the model `.inp` used for network geometry. A project with no network families can omit the last two arguments. If the datatree root has no `analysis_id`, also pass `--analysis-config` with the source experiment's hhemt analysis YAML (requires PyYAML).
 
 ```sh
 python -m fast_track_eda.reduce --datatree /scratch/path/analysis_datatree.zarr \
   --event-index /scratch/path/obs_event_summaries.csv \
   --crs EPSG:32147 \
+  --system-config /scratch/path/system.yaml \
   --expected-families tritonswmm triton_only \
   --network-families tritonswmm swmm_only \
   --swmm-model /scratch/path/hague_model.inp --output-dir /scratch/path/bundle

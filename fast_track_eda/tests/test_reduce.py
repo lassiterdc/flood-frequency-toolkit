@@ -12,16 +12,30 @@ from fast_track_eda.config import load_config
 from fast_track_eda.config import main as check_configs
 from fast_track_eda.reduce import main, reduce_datatree
 
-from .conftest import COASTAL, COMBINED, CRS, EVENT_IDS, EVENT_STARTS, FAMILIES, NETWORK_FAMILIES, X, Y
+from .conftest import (
+    COASTAL,
+    COMBINED,
+    CRS,
+    EVENT_IDS,
+    EVENT_STARTS,
+    FAMILIES,
+    NETWORK_FAMILIES,
+    X,
+    Y,
+    surface_analysis,
+)
 
 
 @pytest.mark.parametrize(
     ("changes", "message"),
     [
-        ({FAMILIES[1]: {"missing_group": True}}, "missing group triton_only/triton/summary"),
-        ({FAMILIES[1]: {"missing_variable": True}}, "triton_only/triton/summary: missing variable max_flood_depth"),
-        ({FAMILIES[1]: {"event_ids": EVENT_IDS[::-1]}}, "triton_only/triton/summary: event_id order differs"),
-        ({FAMILIES[1]: {"x": tuple(x + 3.5 for x in X)}}, "triton_only/triton/summary: grid x differs"),
+        ({FAMILIES[1]: {"missing_group": True}}, "missing group triton_only/surface/summary"),
+        (
+            {FAMILIES[1]: {"missing_variable": True}},
+            "triton_only/surface/summary: the surface reader refused adapter 'triton'",
+        ),
+        ({FAMILIES[1]: {"event_ids": EVENT_IDS[::-1]}}, "triton_only/surface/summary: event_id order differs"),
+        ({FAMILIES[1]: {"x": tuple(x + 3.5 for x in X)}}, "triton_only/surface/summary: grid x differs"),
         ({"extra_family": {}}, "family set ['extra_family', 'triton_only', 'tritonswmm'] differs"),
     ],
 )
@@ -29,7 +43,7 @@ def test_refuses_incompatible_groups(datatree_factory, event_index, tmp_path, ch
     path = datatree_factory(changes=changes)
     output = tmp_path / "bundle"
     with pytest.raises(ValueError, match=re.escape(message)):
-        reduce_datatree(path, event_index, output, FAMILIES, crs=CRS)
+        reduce_datatree(path, event_index, output, FAMILIES, analysis=surface_analysis(path), crs=CRS)
     assert not output.exists()
 
 
@@ -40,7 +54,7 @@ def test_refuses_incompatible_groups(datatree_factory, event_index, tmp_path, ch
 def test_refuses_event_without_a_valid_index_key(datatree_factory, event_index, tmp_path, event_id, message):
     path = datatree_factory(event_ids=(event_id, EVENT_IDS[1]))
     with pytest.raises(ValueError, match=rf"{re.escape(event_id)}.*{message}"):
-        reduce_datatree(path, event_index, tmp_path / "bundle", FAMILIES, crs=CRS)
+        reduce_datatree(path, event_index, tmp_path / "bundle", FAMILIES, analysis=surface_analysis(path), crs=CRS)
 
 
 def test_footprint_stop_precedes_index_and_writes(datatree_factory, tmp_path, capsys):
@@ -59,6 +73,8 @@ def test_footprint_stop_precedes_index_and_writes(datatree_factory, tmp_path, ca
                 *FAMILIES,
                 "--crs",
                 CRS,
+                "--system-config",
+                "system.yaml",
                 "--max-footprint-gb",
                 "0",
             ]
@@ -89,6 +105,8 @@ def test_cli_crs_falls_back_only_when_unrecorded(datatree_factory, event_index, 
         *FAMILIES,
         "--crs",
         configured_crs,
+        "--system-config",
+        "system.yaml",
     ]
     if recorded_crs is not None:
         with pytest.raises(SystemExit) as exc:
@@ -113,7 +131,7 @@ def test_bundle_records_values_join_digests_and_nonfinite_counts(bundle_factory)
     assert manifest["driver_role"] == "combined"
     assert manifest["event_ids"] == list(EVENT_IDS)
     assert manifest["grid"] == {"x": list(X), "y": list(Y), "crs": CRS}
-    assert manifest["groups"] == {f"{family}/triton/summary": ["max_flood_depth"] for family in FAMILIES}
+    assert manifest["groups"] == {f"{family}/surface/summary": ["max_flood_depth"] for family in FAMILIES}
     assert manifest["nonfinite_counts"] == {FAMILIES[0]: 1, FAMILIES[1]: 2}
     assert manifest["sha256"] == {
         name: hashlib.sha256((output / name).read_bytes()).hexdigest()
@@ -143,7 +161,13 @@ def test_source_identity_fallback_and_root_precedence(datatree_factory, event_in
     ):
         source = datatree_factory(name=name, analysis_id=root_id)
         bundle = reduce_datatree(
-            source, event_index, tmp_path / f"bundle-{name}", FAMILIES, crs=CRS, analysis_config=config
+            source,
+            event_index,
+            tmp_path / f"bundle-{name}",
+            FAMILIES,
+            analysis=surface_analysis(source),
+            crs=CRS,
+            analysis_config=config,
         )
         manifest = json.loads((bundle / "MANIFEST.json").read_text())
         assert (manifest["experiment"], manifest["driver_role"]) == (expected, role)
@@ -153,7 +177,9 @@ def test_loose_experiment_reduces_as_the_combined_role(datatree_factory, event_i
     experiment = "norfolk_observed_event_loose_v0_3_0"
     families = (*FAMILIES, "triton_loose")
     source = datatree_factory(name="loose", analysis_id=experiment, changes={"triton_loose": {}})
-    bundle = reduce_datatree(source, event_index, tmp_path / "bundle", families, crs=CRS)
+    bundle = reduce_datatree(
+        source, event_index, tmp_path / "bundle", families, analysis=surface_analysis(source), crs=CRS
+    )
     manifest = json.loads((bundle / "MANIFEST.json").read_text())
     assert (manifest["experiment"], manifest["driver_role"]) == (experiment, "combined")
 
@@ -164,7 +190,7 @@ def test_loose_experiment_reduces_as_the_combined_role(datatree_factory, event_i
 def test_refuses_unknown_or_missing_source_identity(datatree_factory, event_index, tmp_path, analysis_id, message):
     source = datatree_factory(analysis_id=analysis_id)
     with pytest.raises(ValueError, match=message):
-        reduce_datatree(source, event_index, tmp_path / "bundle", FAMILIES, crs=CRS)
+        reduce_datatree(source, event_index, tmp_path / "bundle", FAMILIES, analysis=surface_analysis(source), crs=CRS)
 
 
 @pytest.mark.parametrize(
@@ -218,7 +244,14 @@ def test_refuses_incompatible_network(datatree_factory, event_index, swmm_model,
     output = tmp_path / "bundle"
     with pytest.raises(ValueError, match=message):
         reduce_datatree(
-            source, event_index, output, FAMILIES, crs=CRS, network_families=NETWORK_FAMILIES, swmm_model=swmm_model
+            source,
+            event_index,
+            output,
+            FAMILIES,
+            analysis=surface_analysis(source),
+            crs=CRS,
+            network_families=NETWORK_FAMILIES,
+            swmm_model=swmm_model,
         )
     assert not output.exists()
 
@@ -232,6 +265,7 @@ def test_refuses_node_without_coordinates(datatree_factory, event_index, swmm_mo
             event_index,
             tmp_path / "bundle",
             FAMILIES,
+            analysis=surface_analysis(source),
             crs=CRS,
             network_families=NETWORK_FAMILIES,
             swmm_model=swmm_model,
@@ -248,6 +282,7 @@ def test_network_footprint_alone_stops_reduction(datatree_factory, event_index, 
             event_index,
             output,
             FAMILIES,
+            analysis=surface_analysis(source),
             crs=CRS,
             network_families=NETWORK_FAMILIES,
             swmm_model=swmm_model,
@@ -339,6 +374,8 @@ def _member_args(source, event_index, output, model, table, *extra):
         *FAMILIES,
         "--crs",
         CRS,
+        "--system-config",
+        "system.yaml",
         "--network-families",
         *NETWORK_FAMILIES,
         "--swmm-model",
@@ -414,6 +451,8 @@ def test_main_without_member_unchanged(datatree_factory, event_index, swmm_model
             *FAMILIES,
             "--crs",
             CRS,
+            "--system-config",
+            "system.yaml",
             "--network-families",
             *NETWORK_FAMILIES,
             "--swmm-model",
@@ -462,6 +501,8 @@ def _c28_args(source, event_index, output, model, table, member):
         *FAMILIES,
         "--crs",
         CRS,
+        "--system-config",
+        "system.yaml",
         "--network-families",
         *NETWORK_FAMILIES,
         "--swmm-model",

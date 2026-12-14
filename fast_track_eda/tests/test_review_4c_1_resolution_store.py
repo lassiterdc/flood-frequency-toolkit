@@ -69,7 +69,7 @@ def _overlay(destination: Path) -> Path:
         for name in files:
             (target / name).symlink_to(Path(directory) / name)
     stamped = (
-        "tritonswmm/triton/summary",
+        "tritonswmm/surface/summary",
         "tritonswmm/swmm_node/summary",
         "swmm_only/swmm_node/summary",
     )
@@ -101,7 +101,7 @@ def test_a_member_in_the_diagnostic_layout_with_one_stamp_passes_every_row(tmp_p
     """The layout, not the values: a single-stamp member shaped like the copy reads pass on R-a to R-e."""
     tree = _overlay(tmp_path / "store")
     events = tmp_path / "events.csv"
-    ids = zarr.open_array(str(tree / "tritonswmm/triton/summary/event_id"), mode="r")[:].astype(str)
+    ids = zarr.open_array(str(tree / "tritonswmm/surface/summary/event_id"), mode="r")[:].astype(str)
     pd.DataFrame({"event_id": ids}).to_csv(events, index=False)
     record = readiness(tmp_path / "store", DIAGNOSTIC / "variant_table.csv", COMMIT, events)
     rows = record["members"][0]["rows"]

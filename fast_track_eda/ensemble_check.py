@@ -196,7 +196,7 @@ def _historical_lines(tree, config):
         with ExitStack() as stack:
             for family in _HISTORICAL_FAMILIES:
                 dataset = stack.enter_context(
-                    xr.open_zarr(tree, group=f"{family}/triton/summary", chunks=None, decode_coords="all")
+                    xr.open_zarr(tree, group=f"{family}/surface/summary", chunks=None, decode_coords="all")
                 )
                 for axis in ("y", "x"):
                     if not np.array_equal(dataset.coords[axis].values, bundle.peak_depth.coords[axis].values):
