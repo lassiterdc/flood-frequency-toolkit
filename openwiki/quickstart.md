@@ -5,7 +5,7 @@ description: Set up the scientific environment, run the toolkit flood-hazard ent
 tags: [quickstart, configuration, flood-hazard, workflows]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T05:42:14.012Z
+    at: 2026-12-16T06:08:56.118Z
 sources:
   - id: openwiki-source-20453dfb428084efb0756546
     resource: repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml
@@ -17,6 +17,8 @@ sources:
     resource: repo://fast_track_eda/attribution_exposure.py
   - id: openwiki-source-a43fa26ba46203ebe5a2356c
     resource: repo://fast_track_eda/attribution.py
+  - id: openwiki-source-eda1950bd3b04f9acabd6e7c
+    resource: repo://fast_track_eda/bundle.py
   - id: openwiki-source-937fa3f1277ce9e10bb889f6
     resource: repo://fast_track_eda/config.py
   - id: openwiki-source-fc0bb3a268e478de3b138435
@@ -31,6 +33,8 @@ sources:
     resource: repo://fast_track_eda/products.py
   - id: openwiki-source-c10ed23849e2f2046f607d7d
     resource: repo://fast_track_eda/README.md
+  - id: openwiki-source-bd40dc2f04bbbdc81d23713b
+    resource: repo://fast_track_eda/reduce.py
   - id: openwiki-source-6a55cf970eb6a07b45aa74fd
     resource: repo://fast_track_eda/resolution_store.py
   - id: openwiki-source-17c5bd844a025646c5d0b1ae
@@ -51,7 +55,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/runners/event_stats_runner.py
   - id: openwiki-source-b18234f2f800e2a8550ab942
     resource: repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py
-generated: { by: "omp", at: "2026-12-14T05:42:14.012Z" }
+generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
 ---
 
 # Quickstart and task routing
@@ -132,7 +136,7 @@ That runner validates the supplied system configuration but does not pass it int
 
 Keep the three steps separate:
 
-1. **Prepare and verify inputs.** Follow [Fast-track bundle preparation](workflows/fast-track-bundle-preparation.md) for the Rivanna reducer and `python -m fast_track_eda.bundle --check PROJECT.yaml` after transfer. For a copied full results tree, `bundle --check-tree` checks family, analysis, and ordered event identity against the bundle manifest without reading flood or SWMM result arrays.
+1. **Prepare and verify inputs.** Follow [Fast-track bundle preparation](workflows/fast-track-bundle-preparation.md). On Rivanna, run `python -m fast_track_eda.reduce` with the hhemt interpreter and pass the source analysis's hhemt system YAML as `--system-config`. The estate project YAML supplies paths and expected families for preparation and verification; it is not that system YAML. After transfer, run `python -m fast_track_eda.bundle --check PROJECT.yaml`. For a copied full results tree, `bundle --check-tree` checks family, analysis, and ordered event identity against the bundle manifest without reading flood or SWMM result arrays.
 2. **Choose an analysis.** Use the routes below for reduced bundles, copied results trees, or campaign records, as appropriate. These are checkout workflows, not new modes of the installed flood-hazard runner.
 3. **Inspect saved outputs.** `python -m fast_track_eda.notebook_check PATH` checks the saved hazard notebook's inventory, figures, and captions. Use one mode per call; the workflow-specific modes can require supporting inputs such as project YAMLs, an estate root, a readiness record, or an exposure manifest. See [Fast-track notebook acceptance](operations/fast-track-notebook-acceptance.md) for exact arguments and what each check proves.
 

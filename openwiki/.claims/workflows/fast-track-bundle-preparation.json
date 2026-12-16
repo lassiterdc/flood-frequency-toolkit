@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5c4ab45ad16f9a51477d84009d18e0ffa41da08cec71c60df838eb4ff7295d62",
+  "pageVersion": "sha256:dfa3c06b1ee9368e4fedba5585262a57d49fafda25b4dff10cfc128dc0b0ca0b",
   "claims": [
     {
       "id": "claim_0f0fe8ce0e0845778d52a88dc7ed833d",
@@ -21,11 +21,11 @@
       "statement": "Project YAML validation checks types, roster entries, identity vocabulary and path shapes; the bundle directory resolves relative to the estate root and the check does not open the Rivanna inputs.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/config.py#L128-L158",
+          "resource": "repo://fast_track_eda/config.py#L129-L159",
           "version": "repo-lines-v1:sha256:cee65fc04750d3052c7bdf67e0b9221709b0b36b523681b4cd78f3c2647a24a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNWQ5M2IyNGE5OGE0NDRjNmIyZDQ1MmQyYmUwMDIwOTAyMjM5MzY1NWQ4ZTZmMTNjMDM3NzI5MThjMTJlN2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MTdiN2MwMTllMTZiZGU5Y2I4YzlkZWNiMzczMDE2YTQ4OWI2YmZlZTg2ZDZlZDMzNWZiYjY3N2Q2Y2QwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4M2Y2Njg4YjBjMGU5N2JjYzE2OGFmZGE2NjVjZTRjZWFiMDQ5MThmMWFlODNjYjc4MDdjMzg0OGNlZWE3MjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
         },
         {
-          "resource": "repo://fast_track_eda/config.py#L69-L117",
+          "resource": "repo://fast_track_eda/config.py#L70-L118",
           "version": "repo-lines-v1:sha256:b1e6855c035c952e561ec02c01ba23b4875e9d17e5696007148ca7995980ba80:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmZjEzOTkyMWFjNDcxNzdiZjFlYjJjYzA1MjMwZjVlMjEyZDVmMGNjY2QxMTI1ZGEzMDJmN2YyMThiZDcwZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMDk3NGYxNTQwM2M0Zjk4NGY5NDQ3NzI3OGM3YzBlYzJkNDFlZWIxYTYzMjVhYzhlMGQwMmE4ZGE2NDE4YmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmNWMxMTc0YjMwZGU0OTJjMWNhYWFhMjY5MTlmMWQzNzEyNWY2NDVjZDJmMzg3ZDE3NmI0N2Y1Y2RiOTQ2NzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ1OTYzODk2OTYzZDc3ZTBkYmU1MTZkYzQzYWIxZTMzOTJkMmIyMjQ4NjBiYzljZWE1NTMwZjk5NTJlNzQzMmUifQ"
         }
       ]
@@ -35,26 +35,30 @@
       "statement": "The reducer derives experiment and role from root analysis_id or an analysis-YAML fallback used only if the attribute is absent, and requires the top-level family set to match the requested depth/network union.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/reduce.py#L31-L53",
+          "resource": "repo://fast_track_eda/reduce.py#L33-L55",
           "version": "repo-lines-v1:sha256:edb387b224e76cd09eb79cca751f2873d40ee41c3d780df222ac6593f59de2a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1MjFmNDQ2YWE1ZThlNGUyM2FkZGFkZTcxOGNjNmZkNjUyZDE2MmM2YmVmM2I3NzBiYTM1YTg5YjU1YmI5YzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2ZmVlMDRhYWUwMzY1OTE2ZDkyZjI1MmJkNDlmYjVmZGJiYTc3NmZmNTFjZGI2YjFkNmRlZTk4ZDNjYWIzODkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5MzNiZWNkMTM4MzIwZDYxMDM5MmRkYjUxOTMyNmJmYjNjMmU0NDM5ZTVmY2ZlYzQ4OWIwMjg2YjAzNGJjMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNzZmNDEwZDk4MjA2MjgwMzI1NmVkMjRkYTUyMzBmZGUzOGMwN2Y5YjZmODRlYjUxZDNjYTlmOGNiNDNiYTYifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L372-L392",
-          "version": "repo-lines-v1:sha256:d29afba949ac012b21f7a69ea3eb3404cad87a632fbd07c7051e7a48c3947268:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4MzE1YTU5ZTk3MmQyMWQ5NzU1NTNiYzgyYjYzZGRlZjZhNDA3NmZhOGUxYjcyZjgzZjY2MDcyNzhkOTU5MmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxNTcxM2YzZjhhN2Y3YzdmODJkODkzMDM2NWY1MTY1ODY2ZGIwMzFhZDYyOGYxOTU5YjNmMzlhYjc4NDkyNDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1M2ExMjJiZjg3ZTVmYzNmYTA3MTVlZGQyOTdhODc2MTk4YWFkNTBiMTZiNWM0NTBmYzJlMmRkOWQwNDkyYWQifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L472-L473",
+          "version": "repo-lines-v1:sha256:45cc6feafcc957e9e12d1a494117b4b519c44b06ed54937f49b4980102e3b74c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjgzMTVhNTllOTcyZDIxZDk3NTU1M2JjODJiNjNkZGVmNmE0MDc2ZmE4ZTFiNzJmODNmNjYwNzI3OGQ5NTkyYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGE4NzI0MzdjNmRmNjg4ZWU3NzMxM2YzMjU4N2NmNDgwZWU1NDQyZDFlZmNjZGMyMjg5ZmY3YWJhYzdiODRhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDE1NzEzZjNmOGE3ZjdjN2Y4MmQ4OTMwMzY1ZjUxNjU4NjZkYjAzMWFkNjI4ZjE5NTliM2YzOWFiNzg0OTI0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjk2OGRjOGM0YzVjOTQ1NTdkMmJhZjIwNGRiNjQwNzQ0ZjkzMDIyMTgyOTBlODE2MmE5NDYxYTU0YWVjMjgwMyJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L494-L499",
+          "version": "repo-lines-v1:sha256:abd8eb434fb11a50e6bffc93c901f1a6fc586b2df4833d9a00216a640c5ec913:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2MyYWFiYzg1Y2ZlNDA0YjEyYTYxYjhiZWFiMTE4MzUwNmM4ODAzY2RjZmIxMjhlNzQyZTFiOTJiYmRkMmFhNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkwOWE1M2E2MThkMDI4ZTFkMzAwMGMwYTdhYmNlZWNiZTVmYjM3ZjRlNTExZWZlNDY2NDNmYWQ2ZTY2ODcyZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjAyNjJkOWQ1YmE1OTFhNTFiZTAwMDBkZmY4ZGNmNWFiYjc4N2EzZjUwMGRjMGYyZTI1NjRhMGMyYzdkZTFiNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODUzYTEyMmJmODdlNWZjM2ZhMDcxNWVkZDI5N2E4NzYxOThhYWQ1MGIxNmI1YzQ1MGZjMmUyZGQ5ZDA0OTJhZCJ9"
         }
       ]
     },
     {
       "id": "claim_b4536f9cd0ec422ca225d38e23857152",
-      "statement": "Depth families must agree on ordered events and grid coordinates, any recorded CRS must exactly match the supplied value, and the event index supplies one timestamp witness per source event and the calendar year derived from it.",
+      "statement": "Depth families must agree on ordered summary event IDs and surface-reader grid coordinates, and the reader must return the witnessed event count. For non-mesh groups any recorded CRS must exactly match the supplied value. The event index supplies one timestamp witness per source event and the calendar year derived from it.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/reduce.py#L412-L443",
-          "version": "repo-lines-v1:sha256:72106d6fd106c677573f7ce4e6e585120611ed81e057ef27db3a140b64fad4ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjY2JiNzAyNzFjZmI3MmYwZDBjY2Q3YTM2M2NhZTY4NDcwNmQzY2ViYmI4ZjM3NjkyOGEwZGNhYmJlYjE3ODAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3N2VkNTc3NzRjMDJhNzFiZmRlZTkzZjNkMTFkYzgyMDM2N2UzN2I5OTQ4ZjExNzc2Nzc2NWIxYjg3ZmRmZTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhiZmI1Nzc0OWY3ZmUzMjI1YjBmMmQ1ZjUzNDc3MjYyMmVhNDUxN2E5NDlhYWMzNGUyYmZmMDFlYTYzMDc5YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5ZjA5MmE1M2VmZGQ4YjhhY2E3N2NiN2E0MjYyZGMzYTI0NjI3M2NhNTIwNGFjYjdhMWNjY2QxOTk4ZDJmODEifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L157-L203",
+          "version": "repo-lines-v1:sha256:3701ee38686753e1cdca675a6705006a7b275e7381396ddb26d89ecac25bdec6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5ZjI1NzRhODQyMDAzMDVkZTRhMmI5ZTFhYThhZWJmZGI0ZWJmZmUxM2FkNTA0ZjNmMDA2NjcyYTNjOTFiNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YmI0YTE5MTRkYzU4ODU5YjM3OTk3YzdiZWNjMTg2YThhODc0Mzg1OTEzMjJlMTUwMWI5N2ZhZmUwM2M1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjNGQ0MGMxZTIzNzVkNDBhMWFhMTU2ZmZjMjc5NTI0ZGI0NDlhMjVkMWVhYmY4MDQ2YmUxOGU2MmM2NjdkOWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNzc5MzhkYWJlYjY0NjQyM2IyNzA2M2RhNmU2MGY4NjdkMzUxZTZjYTlkMjk4YjQxZTJjMWZkNDBlMWEzOTkifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L56-L95",
-          "version": "repo-lines-v1:sha256:b1220f5ed79465dfa2d4c147963ec1bbc317c96243f103eefd46c70b19e91fa8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZDYyYzU1N2UwOTJkYTliODcxNmM1MzQ5MzhkZGQ4NThkNWZhOWUxNDM3N2MwYjk3ZWIzOTk5ZjM3ZThjNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NjI0YWE1ZjQxNDNiYmJiNzY3NWUwZDBkZTRkMTNlNGZlY2ZjYzJkNmY5NDMxYjg2MjlhNTE1NWFiNDA1ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjczNTRkNTM2YzNjOGMyM2FlM2RmOTkwMjk5MDUyZTNmMmZlYjBlODQ1OWMzMTViMWMwZDY0MTM2ODlkOTAzYjIifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L58-L102",
+          "version": "repo-lines-v1:sha256:5b58fc607ce38c69aa40abc583c7ef7dad998f42f27abb8b5fef024b5fc06d5d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZDYyYzU1N2UwOTJkYTliODcxNmM1MzQ5MzhkZGQ4NThkNWZhOWUxNDM3N2MwYjk3ZWIzOTk5ZjM3ZThjNTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTYwMGE3M2QyZTAyZjM1MmI5MGZlZjFkOGQ2MzgxMWJhNGE4ZWUwYzFiZWFhN2FlNDY1OGYzNmFhMmUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NjI0YWE1ZjQxNDNiYmJiNzY3NWUwZDBkZTRkMTNlNGZlY2ZjYzJkNmY5NDMxYjg2MjlhNTE1NWFiNDA1ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
         }
       ]
     },
@@ -63,44 +67,52 @@
       "statement": "Network reduction aligns summary events and shared element axes, rejects event-varying coupling flags, and checks model geometry for represented elements and link endpoints.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/reduce.py#L143-L155",
-          "version": "repo-lines-v1:sha256:b8598b1f03125643c240e3841d14552c106f40d985c226365582143e21ce57b1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZWRiODBiZWUwMjlmMDAwMDdmMTkzMjZkYWQ5MzZhNTJkMTJkNGVjN2FjZDlkNGE1MTBjNGVhYTMxZWJlODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYzVlOTQwYjQ1MDc3ODFhYjc2OGI0YWM5ZWYzMzk4NWViZWE3YTI3ZWQ1ZTIxZjBjZDkxZDA1NmZhN2ZhYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NjNkZmM5YzJiY2QwNDM2Y2NmMGFkOGExYmQwNDYwZGEzNDQ3ZjYyMzU1MDI1YmI4NDkzNjhiZjlmNzgzNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGQ3ODc2Zjg3NzcyNjA4ODE1NjNmOTI2MjcwYTQzZTdjMmViYzdlZjdhMDg0ODJmOWZkMWRkZGVlNDI0MWMifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L229-L241",
+          "version": "repo-lines-v1:sha256:2220e1a16d9af5a63c9f3637b61f70ce244aed4d5cc8c8b45e80322b904ee101:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5ZWRiODBiZWUwMjlmMDAwMDdmMTkzMjZkYWQ5MzZhNTJkMTJkNGVjN2FjZDlkNGE1MTBjNGVhYTMxZWJlODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYzVlOTQwYjQ1MDc3ODFhYjc2OGI0YWM5ZWYzMzk4NWViZWE3YTI3ZWQ1ZTIxZjBjZDkxZDA1NmZhN2ZhYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5NjNkZmM5YzJiY2QwNDM2Y2NmMGFkOGExYmQwNDYwZGEzNDQ3ZjYyMzU1MDI1YmI4NDkzNjhiZjlmNzgzNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA5NGQ3ODc2Zjg3NzcyNjA4ODE1NjNmOTI2MjcwYTQzZTdjMmViYzdlZjdhMDg0ODJmOWZkMWRkZGVlNDI0MWMifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L201-L280",
-          "version": "repo-lines-v1:sha256:caca22b9971d62f04655fed46dde60107f0ee60739b9f5692875d84af343555e:eyJzZWxlY3RlZExpbmVDb3VudCI6ODAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZDZjYWM5Y2FiMTY0YjY0OTE3N2U4ZmI3Y2MxMGNiMWFlZTJlYzQ2YzgwM2UzNmM0MDdkZWZhNGI1ZjMxMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZDdlMWY4NDQ3NGZiNzYzMzEyZWNkNWZjZDBjOTE4YjE2Nzc1NjYwMDM2YzZlODM3ZjViZWFhZDE0MzE5YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMDkxNjQwMTk0MzM4ZjQzZTgzZTVhZDQ2NzMwOWU5MzliMjQwNjc0NWU5OTc1MDJiOGNhNDg4MjI1ZjZhN2MifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L287-L329",
+          "version": "repo-lines-v1:sha256:71ce2918539a4241cdecafaad9a2eaa1f4ecf8064f8c78871818c78a0b4feeaa:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0ZDZjYWM5Y2FiMTY0YjY0OTE3N2U4ZmI3Y2MxMGNiMWFlZTJlYzQ2YzgwM2UzNmM0MDdkZWZhNGI1ZjMxMGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1YmFiODA0MzMyZTM4N2Q2ZjE3NjRhZGJhNTc1ZjQ2NWU3NGZmNjZkNTcwNDY5NzRlYmRkNGQ0MGRhODMxZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3OWE2NzljNzUxNzlhNmIwZjM3OTg0NzhlZmViYzY1NzE5M2VjOGExODQzNjJhNDhiZTFjYTYxOTc5ODY4ODUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L332-L366",
+          "version": "repo-lines-v1:sha256:7915105152202b58058f243478c3d2ae6b70f5022db60ed49444abb22d0ea1ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiOTI3MGVjMmJmNTJjNzI5YjVmNzc4N2ZmZjRhOTc0ODA3YzQ1MjVlMmI2OWI3Nzk4YmQ2NWFiZGVkZTkzNzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmZDdlMWY4NDQ3NGZiNzYzMzEyZWNkNWZjZDBjOTE4YjE2Nzc1NjYwMDM2YzZlODM3ZjViZWFhZDE0MzE5YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM4OGFlZTgyOWI5ZDQ0OTA2MTY2YmYzM2ZiMzdjMTdlMjVlODI3NTc0ZTdjNWE1ZTkyOTlkZDdmOWEzZmVmOTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhMDkxNjQwMTk0MzM4ZjQzZTgzZTVhZDQ2NzMwOWU5MzliMjQwNjc0NWU5OTc1MDJiOGNhNDg4MjI1ZjZhN2MifQ"
         }
       ]
     },
     {
       "id": "claim_dca23f4328b144328dd49f09db039efd",
-      "statement": "Reduction checks an estimated uncompressed result footprint before reading values, defaults to 20 decimal GB, and writes depth in source chunks rather than treating that limit as a bootstrap memory budget.",
+      "statement": "Reduction checks a default 20 decimal GB footprint limit after loading the first float32 surface and before network payload reads and staging. Depth is read family by family and written to chunked NetCDF; the estimate does not bound peak memory or bootstrap costs.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/README.md#L22-L22",
-          "version": "repo-lines-v1:sha256:b21b55e7ba278e3fb522edc86704ac9e2e3f3d868c8ebd76d497910147c0345e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxYjU1ZTdiYTI3OGUzZmI1MjJlZGM4NjcwNGFjOWUyZTNmM2Q4NjhjOGViZDc2ZDQ5NzkxMDE0N2MwMzQ1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxYjU1ZTdiYTI3OGUzZmI1MjJlZGM4NjcwNGFjOWUyZTNmM2Q4NjhjOGViZDc2ZDQ5NzkxMDE0N2MwMzQ1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ3NDYzNTRiNzdhNDM4MDY1MWRkOTAyYWI4NzExZjI1ZjgxOTdlYTA0YTQyZGUzOGM5OGVmMzA4ZTdlMWZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjI2ZDExYzA5MTg4MDI5ZTVlNDJkNGI1YzY1YjdiNDhlNmUwNWE0ZWUwOWI3ODVmNDBiOGQ5OWQ2YzgzNzAyYSJ9"
+          "resource": "repo://fast_track_eda/reduce.py#L203-L226",
+          "version": "repo-lines-v1:sha256:dc910738a67f9596d839e114070756cf73cebf25433743fc121ca107456bbeaf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YmI0YTE5MTRkYzU4ODU5YjM3OTk3YzdiZWNjMTg2YThhODc0Mzg1OTEzMjJlMTUwMWI5N2ZhZmUwM2M1NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YmE5NWNiNDQ1NTEwODQ4YmVhYTMzNGQ5Y2VhODQyNjI0M2IwYmJlMGQ5MThiOGIxNjIxNzJjYTgwMTg2NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiMTlmNWQ2NTQ0OTZjNzk3MmQxYzI2ZWE3MTM5OWIzM2E3NDAzNDk1NTk0YWY0ZTFjY2IwOGRjOGU0YjNhMjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NDk2M2QwNTNhOTY5OWY2N2ZmNDU2MGUyMTdiYWFiMmQzMDE4ZDEwOGI0ZTNmODEwNjVhNmUwYTI5ZjU2MjcifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L113-L140",
-          "version": "repo-lines-v1:sha256:f1f0a00c8d18fcea341fc637b24bb50ce0fe4b3d5f3ac8266e75e99a1ce0bd26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzZDIxMDBhYzhmN2QxNDFkMzJkMTIxNzJlOGRjMGY3NTEyOTczMjI5NTQ4YTE0YmU0MTBhZGI0NTRjODRjYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5YmE5NWNiNDQ1NTEwODQ4YmVhYTMzNGQ5Y2VhODQyNjI0M2IwYmJlMGQ5MThiOGIxNjIxNzJjYTgwMTg2NzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmMjY0NzUzMGYwYjgyMjQ0OGMwNTgxZDVkNGEzYmU5ZTBmMGRiMzY1YzEzZGJkNTdiZWE1MmQ1MzdlZTk0YTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NDk2M2QwNTNhOTY5OWY2N2ZmNDU2MGUyMTdiYWFiMmQzMDE4ZDEwOGI0ZTNmODEwNjVhNmUwYTI5ZjU2MjcifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L25-L27",
+          "version": "repo-lines-v1:sha256:5c5265a7b733b5a1619b735c987a851c3a6d804168640a3a9bbe177b6d355b7d:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzcwMDhiM2NmMjNlMDJmYzI0ZTdkOTVhMmU2MjM5MWIwNzY3YWMyNzRmNDljY2NmZWU4YzI2NDkyMDllMDVhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWE5NGE0MGI4NTMxYWUzNWQ2ZjhkODhhZTQ4YjA3MWY3Mzc4OGE3NzMyZDYxMjc3ZGNlMTJlZmY4MDc2NTcxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjhiZWRiYzg0MWM4MjljNjAyZTg0NTI5MmUxOTRkM2U3YzkzMjIxMmYxOTAwODM2ZWM1NzJmMWI0NGU3OTA5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjBkYWEwYzAzYzQ1MmU2ZWE0ZjU3ZGE1NGVmZmViNGU5OWE1N2MzZDA2N2VmYjYxNTU1MmJlMzhhY2QxY2RkYiJ9"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L393-L412",
-          "version": "repo-lines-v1:sha256:319160a9b6855059dd00b533162e9d425ce8e46fe9622728ccb48ab2379631eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NmY2ZTllNTRhYzA5N2Q3OWYyYzljYWIxNzViM2ExMjRkYzlmMjk4ZTFjYWM2NzNmM2UzYTI1MGNkYzM3NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjY2JiNzAyNzFjZmI3MmYwZDBjY2Q3YTM2M2NhZTY4NDcwNmQzY2ViYmI4ZjM3NjkyOGEwZGNhYmJlYjE3ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMzdhYWUzNzk2ZjkzOWVlYWNlOWNlOTc1YWU3MDE5NTJlYjNlN2M2YTNlMGJiZTk0Mzg1OGJmNjg5OTcxNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM5NTkyZjc4ZDRlMjNmYjVjNjgyOGUzMzkzMDg1Y2JjZDYzNzgyZmMzMDJiOGE3NTA0ZmQwNzU5MWMyZTk4ZDUifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L436-L450",
+          "version": "repo-lines-v1:sha256:068239df36066714a9ec39b71195ebbdf709835b591bc25701c18e5705a74cf2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0YTExMDI5NWEzODA2OTEyMjMzNzdhMDc2YjhlM2NhN2Y4ZDRlYTRmYWUzNzdjZGM2Y2MwY2UyNTliZTc0NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyODk3NTM3YTIwNDYwZmRkZjAzYmVjNzc2ODJlMmQ3Yjg5MGFjM2ExMTcwY2UyZDRjYTA0Yzk1YzVmMmQxZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZiMmI4YzA4NDkxN2NmYzFmZjE0YmRkYmVkNDllY2U5NzkzODRiNTIyMzhmZWNkYTA3ZTJhMTBmNGMzNGZhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE3MmJjODYwZTRhZjFlMjk3ZmFiOTFmY2UxODE5NTNkYmJlYzgyNmUwOTQxNGZlMzZkYzZjODk1ZjNiMzlmYTkifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L489-L499",
-          "version": "repo-lines-v1:sha256:1734a663f9ad835b6ce258ab8e34d5e644eabf4ae3d449f07a0e36e589683e18:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZmFmYmU2YjlmOWI1OGYxNWNjNGE5ZGNmNzZjMjFhYWQ3ZDM1YTA4M2VhODZlOTI3ZTIzNWFmYTExMmY5NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhkZjY0Y2ZmMzM4ZGQ1NDlhY2RmZmNhOTExNTQyMjM5OGEyYzI2MzFkZThmNDc2NDEzMDkwYTE3OWVhYjk1NGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YzhhYTljMGY0NTRjOTlhZGM0ZjkxNjIwZmM1YTc2ODBmNTViZDA1Y2FkNGI2Zjc5ZDliMjU5NTViNTBkMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5Y2ZiNDA1OTlhMDk0ZGJkZjIzMWM5ZjFjY2M4Y2I2N2RmZTUwNWI5YmRkZWIzMjIzM2Y1MWY2ZGVjNjljOGQifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L500-L535",
+          "version": "repo-lines-v1:sha256:9f91f0e6df3c51dc5b8b20d03a20d34a010d05872365980ecd7d140a0a2b3ef3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5NmY2ZTllNTRhYzA5N2Q3OWYyYzljYWIxNzViM2ExMjRkYzlmMjk4ZTFjYWM2NzNmM2UzYTI1MGNkYzM3NjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxY2FjODBhNWJlOTU3YjU0ODAxYmFlMjk2NzQ3NjcwNzU0MmI2NWYzYzJlZDNjNDMxMDVmNzQyOTk5MWZmYTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUyMzdhYWUzNzk2ZjkzOWVlYWNlOWNlOTc1YWU3MDE5NTJlYjNlN2M2YTNlMGJiZTk0Mzg1OGJmNjg5OTcxNjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjlhN2FhMGNjYWVlNTU4YTM4OTdkMjRmZWJkMjkzODE5MmY2MDQxZjc2ZjI1MDIyMGE5YzQzMmQwYzhkZjhhYTYifQ"
         }
       ]
     },
     {
       "id": "claim_ec0f994630b744d28f11cb69c008eab1",
-      "statement": "The reducer stages artifacts and replaces data files before the manifest, which records identity, grid, event order, nonfinite counts and file hashes plus model and group witnesses for network bundles.",
+      "statement": "The reducer stages artifacts and replaces data files before the manifest, which records identity, grid, event order, nonfinite counts and file hashes plus model and group witnesses for network bundles. A failure to read a later surface discards staging without replacing published files.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/reduce.py#L443-L485",
-          "version": "repo-lines-v1:sha256:c7dd9da1d17164ebb0d515adc28b7cbeee9d6eca8ce68d6532e44b489f8e3bf6:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3N2VkNTc3NzRjMDJhNzFiZmRlZTkzZjNkMTFkYzgyMDM2N2UzN2I5OTQ4ZjExNzc2Nzc2NWIxYjg3ZmRmZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZGU0Yzg4NzI5NWRlZWQ1ZmYyOTU0MzI5NzdlZjdiMDU3ODJlNmQ3NzE5OWVhNGU5NTFhYjIzN2JhNzkxODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyNzFlZTgyYTE3MWU4NjRjZjAwY2ZjZTkxNTI3N2ViMGJjNjQyMDlmOTNmM2U1YmY2YzNlYjIzNzY1OTcxZjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YzhhYTljMGY0NTRjOTlhZGM0ZjkxNjIwZmM1YTc2ODBmNTViZDA1Y2FkNGI2Zjc5ZDliMjU5NTViNTBkMGQifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L175-L178",
+          "version": "repo-lines-v1:sha256:9631965732d938b3dd93138855df1ec14cfbb0882b5e38668617761d8a9a0d84:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjU2OWNiMDkyODBlZTA3ODE5NDVlNDhkNDA0MWJkMmRmYWFlNjkxYWQyZWFiZjVkM2NiYTA4NDZjNzIxNmNhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzRhMTVhYjZjNjFjZDg3OWFkZTFmM2RiY2MzN2ZmMTU2NmY3YjFlODMzMWQ0MzZjOGI2MzUyYmZjM2ViMGE1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWExNzM3ZWQwZjIxNGNiYzRkMjZhYTAwNWE2NDQ4NzdiYzM4M2U0ZWE3NmJlMjA2OTc2ZDc1NWZkZDNkM2VlNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjBlODliZDZmNTIyM2ZhNDRmYWFlNjc1ZTE1ZTRlZDBmZTUyZWQzZDFhYzE1YmMwYjMyMTVhYjQ5ZDA4MmE1ZSJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L529-L571",
+          "version": "repo-lines-v1:sha256:85918b79cbe87d30b1cd7be3388b8faef86d752a01abe0bbcd11cea105d9802c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZDk0NmZkYjljYmVjZmI4YzYzMDhiOGJjOWQ4NTg5NTcxODA0ZDVkNDZkNWRhNTU4MmZlOGYxZmYxMTk5OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyZGU0Yzg4NzI5NWRlZWQ1ZmYyOTU0MzI5NzdlZjdiMDU3ODJlNmQ3NzE5OWVhNGU5NTFhYjIzN2JhNzkxODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjA5MmE1M2VmZGQ4YjhhY2E3N2NiN2E0MjYyZGMzYTI0NjI3M2NhNTIwNGFjYjdhMWNjY2QxOTk4ZDJmODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YzhhYTljMGY0NTRjOTlhZGM0ZjkxNjIwZmM1YTc2ODBmNTViZDA1Y2FkNGI2Zjc5ZDliMjU5NTViNTBkMGQifQ"
         }
       ]
     },
@@ -109,16 +121,16 @@
       "statement": "Depth and network loaders check configured identity, hashes and shared CSV positions, then validate their own NetCDF structure against config and manifest before yielding context-managed arrays; the CLI only reports out-of-roster years.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/bundle.py#L138-L183",
+          "resource": "repo://fast_track_eda/bundle.py#L142-L187",
           "version": "repo-lines-v1:sha256:1a27b2f1a3094b5934ecdc4e311a3d06825f30562968fbd39c030698d9b6e2a0:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2MWYzM2MxMzI1NjlhNzQ5NDZiMmZjZjU0NmNhM2M0NDI1ZGEwY2E1Y2Y2YjY4NmMyNjA5MGZhYTlkMTEyYjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyNjQzZTRhMzY3MWY1NGE0OGRlYzIzZDU2ZGEzOWM5MWZhODZhN2VlNGQxZTdjMmVjNGM5MGE5YjY3YTU3NTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY4NDNhYTVjYTRjNWY0ZjBjOGVmMDE2OTA0ZDI4NDYxZGEyM2IyMjg5ZjY4MjhlZTZlYWY2NzQ0MDFkOWJiNWYifQ"
         },
         {
-          "resource": "repo://fast_track_eda/bundle.py#L257-L268",
+          "resource": "repo://fast_track_eda/bundle.py#L261-L272",
           "version": "repo-lines-v1:sha256:beaaef6e85ae5b67e8ccb3201bd88d262e3b5190898a3f8ba12fd062d5a45b35:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxNjc5Y2RkZDIyYzdlMDM0NGFlY2Y5NTcwODFiZWY2OWM0YjJkNjY5NzY0M2IxOTU5YTcxNjYyNjVjOWMxMTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhNTI2NmIwMDk2NWI4YmEwNzdhMzE0YWRjZTliOGM3YmYyODFkOTc0OTMxZDUxN2M0MjE2NjZhZDNkMTQzMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNkOTM5YTFlZjg4NTZlNmMxN2QzYTFhMGEzNGYzNjgzMGM5OGFmOTE0MzlmNDZmOWE2NThiMmVhM2I4OGRiZDEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxNjg1YTlmYWQ1MTI0YTQ2MTUzYjM2MDhhOGM5NTc5M2Q2YjgxOGVkNTc4MTMzMDM5ZDRhMWU4NzdhNjgwMWQifQ"
         },
         {
-          "resource": "repo://fast_track_eda/bundle.py#L48-L115",
-          "version": "repo-lines-v1:sha256:825a6c77fb0f3db6b2d0cfb86af81707fb03639ea355f30e4b87d30796363d7e:eyJzZWxlY3RlZExpbmVDb3VudCI6NjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZDkyMjM2MWEyMjBkNjczMmRmOTkzMGM3MDcwZTIxYzQxMmQ5MmViZmQyMWU0YzBiYzYxNjIxNGNmMjllMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZTFmYTY0NzJlMDJkY2QxMzA5ZWFmMjdjNzUwMTA1MDJjYTVhZjk2MzAyNzVmMTIyNzFlNzM5MjAyYWUyMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYjkyNjRjYTUxNDMyM2Y3MzkwZDNhZGNkNmY3ZjBlMWU1NTExNjRmMjRmOTE4NGUyODg4ZmQ0NWU5NzkwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+          "resource": "repo://fast_track_eda/bundle.py#L48-L119",
+          "version": "repo-lines-v1:sha256:72a5b864544cb32f1319147b6555b0344f5c40f42ebcc404614206de42d023c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZDkyMjM2MWEyMjBkNjczMmRmOTkzMGM3MDcwZTIxYzQxMmQ5MmViZmQyMWU0YzBiYzYxNjIxNGNmMjllMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZTFmYTY0NzJlMDJkY2QxMzA5ZWFmMjdjNzUwMTA1MDJjYTVhZjk2MzAyNzVmMTIyNzFlNzM5MjAyYWUyMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYjkyNjRjYTUxNDMyM2Y3MzkwZDNhZGNkNmY3ZjBlMWU1NTExNjRmMjRmOTE4NGUyODg4ZmQ0NWU5NzkwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
         }
       ]
     },
@@ -127,7 +139,7 @@
       "statement": "Cellwise depth pairing requires equal ordered grids and CRS, matching event ID sets and exact timestamp witnesses; it returns the other bundle's positions in reference order.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/bundle.py#L186-L205",
+          "resource": "repo://fast_track_eda/bundle.py#L190-L209",
           "version": "repo-lines-v1:sha256:fe164df0e520e037cb986e810f46f4dd502998f7069e234262d533f228235bdb:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjNTVjN2FmOWFmYTEzOTk3MzE2NWIyNzRlOTA3NDM4MDRiOGZiMTY1MWE5NmYzZmNjNjIyMTRkYWUyMTg3MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4ZWY1MGM5NWY2ZTNiY2JiY2IzMTRlYzRjODc3OWQ4ZWZmNGMxZDhhMDFlNmI0Y2E1OTRlZTgwODNhNWY3NDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3NjI1ZGRiMjdkOGUyOWEyYTI5YWU5NWU4NjVlNzI2MjNiNGVlNzMzMjIxMGQxNzY1Y2Q5MGZhNTI3YTM5OTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyMzRkZDdlZTJkMGZhOTQ1NWFiOTNmMWEwMWRiZTc1MDY3MTMyYTdkNDkzM2E1MjFjZGNlMzU0NmYzNmU1YTMifQ"
         }
       ]
@@ -137,7 +149,7 @@
       "statement": "Copied-tree checking uses live Zarr metadata and event coordinates to check family set, root analysis_id and event order for manifest-listed summaries, without comparing result values, grids, or artifact hashes.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/bundle.py#L208-L242",
+          "resource": "repo://fast_track_eda/bundle.py#L212-L246",
           "version": "repo-lines-v1:sha256:8bfb5db58f0d1363fe3d5e5f6759957c853b8f6cff9dd8c157db3c9fc06eedf5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhZDg1MDg3MGViN2FkODRiYjQ0MjJjMzJlNGJlYTgwMDI5NmQyZjllNWFkOGI4OGVlOTlhODkyNjFlYjQ3NTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0ZGEyNjkxMTFkM2FhYmNlMTZkMWEzMTRiNDQwZjFjZDc0M2I5MThkNzczMTI3NTc3NTBkYzRmNTA3OTJjNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2ZjFmZjNkYmZjODA5YjA4NGVhMTEyOWI1MzE1NzIyZjBlYjc1NTlkNGQ0MjQwMTc5NWM4ZmVlYTBhMzJhYTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRjZWNmMzJmMjc2MDJiZTVmMmVjYmUzMzJlMWM5MTZjNDBlOTcwNTEyMTk1NDU0NTA1MWRiMWRjZDQ5M2Q4YTcifQ"
         }
       ]
@@ -147,11 +159,11 @@
       "statement": "Resolution member YAMLs require a member key and absolute variant table path with matching member_{member} experiment identity; non-resolution configs refuse the member fields.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/config.py#L110-L131",
+          "resource": "repo://fast_track_eda/config.py#L111-L132",
           "version": "repo-lines-v1:sha256:0cb35989efc0db40b10cd3d66e96d820801556c1fd07b6a84c99225e0ab34715:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjMDVhZGE4MmE1MjM4YjAzYTkyY2MzMGY3ZmVlNzRjMTc3NGUyNzJlNTVhNjMwMGVmNWIwNDkwMzA1Yjk4OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGEwMWE0ZGQxYjViZjA0MWQ5Yjk4ZWYwOGI2ZjNkOWI0ZWI5MmM1ZDhlYzc3ODIwN2NhOTZkYmFjMTM1YzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3Yjg3M2ZmYWEwYTMzYjM1ZWQ4MDBlOGQ1MmIyMWE4M2NmMTdiN2QwM2RjMDhmOWE4ZmE3NGMxODYwZjYzNzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM4NDBmZmVjNTI2ZjZmOGZmNTE4ZGFiOTA1ODM5YjBiYjQ3YmU2ODQzNzM4NDhjMTY3NTljNWRlYTcyNjdjMTMifQ"
         },
         {
-          "resource": "repo://fast_track_eda/config.py#L16-L27",
+          "resource": "repo://fast_track_eda/config.py#L17-L28",
           "version": "repo-lines-v1:sha256:9ac2f3d2a36c15873c7cfb6b44432153b11e5a92971645483fb39be513b18fbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZTBjZTY5ZDJhMmRjNmVjM2U5YWRhYjFhYzI1M2MzMTBkZWFhNjBlOWRjODJmODdhNjc0M2U2YjY4NTQ1NTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZWIyN2VmY2Q4ZTYwYjE0NjcwZWU0NzNiMjFhM2EyYWVhNTgyNmQxNzgzODRhYTdmOGEzNzNkZmEyN2YxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZjczMDk3YTA1NzY2OTI5Y2EzM2I0MGIyZTUxNjY5NDIxYTI3NDE5OTAwNWEzNmVmNjFhMDAxOTk1MDQxMzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YzI5MGQ2NGUyY2JiMjYwOTYyMWI5NTMxNzEwYzdiNTA0ZGE2ZTY1OGJkNGQ5OTFiOGI2MDA3MDgwYzI3MWIifQ"
         }
       ]
@@ -161,16 +173,16 @@
       "statement": "Member-bearing reductions match the member argument to the experiment and a unique variant row and verify the supplied SWMM model against the row's output hash; the manifest records member, threshold, conduit count and both hashes, with the input hash as lineage only.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/reduce.py#L306-L340",
-          "version": "repo-lines-v1:sha256:1b16426b62cb9ff17a317b416476853e92c7538e681d2a339d659d51edd0533d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZjM3YjJlNTkxMDRjMWYyNjk3ZDkyZDg0ODI2MmI5MmNkMjU4OTYxNWM3YjZlMTNiZDI4NmJiNDIzYThlZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkOWM1YWJmYzdiNDkxMjU5MjE0ODM5MjIzMDdmOGIxNTlkY2Y5ZmQwNTViYjhkZWJmZDA0NmFkMDIxZjlhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjZGMzMTBiMDU2ZGIzMDBiNWRlZTc3MmZlODVmYTI3MzNiNGMyYTM1ZTUzYmM5NTk3MDFhNGJhMTYyZmViOTkifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L392-L426",
+          "version": "repo-lines-v1:sha256:1b16426b62cb9ff17a317b416476853e92c7538e681d2a339d659d51edd0533d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyZjM3YjJlNTkxMDRjMWYyNjk3ZDkyZDg0ODI2MmI5MmNkMjU4OTYxNWM3YjZlMTNiZDI4NmJiNDIzYThlZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkOWM1YWJmYzdiNDkxMjU5MjE0ODM5MjIzMDdmOGIxNTlkY2Y5ZmQwNTViYjhkZWJmZDA0NmFkMDIxZjlhMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4MmM2MDVjOGNkZWNiNGFjZDBiNjFkNDgzMDFlM2IyMTliZmNjODJhNDJiYjdhMjExNjg5YTIwOTMxODdkZDMifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L366-L382",
-          "version": "repo-lines-v1:sha256:e247a6ef53f32aa75fc83cd709eeece8c261995ce4373d62b4e4bf95ef540789:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNzhmNTlkOGEyYmExYTk1ZGM4MTYwZDNhNzJhNGNlMmYxYTMxY2I4ZTY1NzU0NmRjYjFiZmQ4Y2Y4YTMzNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NjRhODEyMDRmYzJiMzBjMzE0ODY0NTAyNjI2MzRiNDdjNTllYThmMzhiNDU5MTY4ZGEzNWE1NjIwNGQ5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExOGIxOTJiMTliNDg5ZDNiZTZhNWQ0MzVkYzczMTJlNTUyM2E3MzlhZmY3NjdmMGRhMTc0NWI1NTg1N2JkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5ZDk5ZTNmODAxODNlMjdjOTY2MmUwYmY3ZTdlOTQwMzFiZTgwZmYxZjRlZDRiMGE1NGE2MjhiZTYzNTBkYTMifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L466-L482",
+          "version": "repo-lines-v1:sha256:e247a6ef53f32aa75fc83cd709eeece8c261995ce4373d62b4e4bf95ef540789:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhNzhmNTlkOGEyYmExYTk1ZGM4MTYwZDNhNzJhNGNlMmYxYTMxY2I4ZTY1NzU0NmRjYjFiZmQ4Y2Y4YTMzNGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NjRhODEyMDRmYzJiMzBjMzE0ODY0NTAyNjI2MzRiNDdjNTllYThmMzhiNDU5MTY4ZGEzNWE1NjIwNGQ5NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjExOGIxOTJiMTliNDg5ZDNiZTZhNWQ0MzVkYzczMTJlNTUyM2E3MzlhZmY3NjdmMGRhMTc0NWI1NTg1N2JkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ1YmRkN2UzZmVhMGRlYmNhNzQyMzQ0ZmIzZjllYjAxOGFiZTllNDUxNDA0NGQwZmJkMzQwNTc2ZjRjMDRiYTMifQ"
         },
         {
-          "resource": "repo://fast_track_eda/reduce.py#L448-L465",
-          "version": "repo-lines-v1:sha256:9bc6ca0c74133e0e8d9d7350c29884a63f98f62474cc6cb0cbb99d370cb9bc8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1Y2U1OGY1ODVlNTU4MTgzOGRkN2ExMjMzZWJmYzBmNGQxMjA1NzllNWQ1ODRhNTZjNDhmZTJjYjllODc3OTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkZTZlMTliNTM1MGM1OWQ5ZjRkYmU5MjUxMTc3Nzc5NzM3ODM1YTRhNDVkN2JhMzJjZDJiYWExNDQ2N2EzYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1YWE3ZjIyYmUyOTg1MjJhYzEzMWI3NTJjMTJlMzQ5NmNhZDBiY2M3ZGRmMDY5MjZiZTViZjgwYTI4Y2UyNmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5NTBmYmVhYzc1ODVkZmRjM2UwNmEzNDFmMjFmMTUxYjY5MGFiYzUyMjRiZjQ5MGIxOTU5ZjNmZTk4ZjhmOTAifQ"
+          "resource": "repo://fast_track_eda/reduce.py#L549-L550",
+          "version": "repo-lines-v1:sha256:19866cc8e4261fbf9191315f91ca8963b0ce40723555d62c4594706e3548b347:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGRkZDUwYjYyZDAxZTJiYWRiYzRiNGFiY2VhYWFlMGUzZTFmNDgzMTU1YzZiMzAyYmNiMWRkYTQ4ZmRkNDdmYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzg1ZGM1NGI4ZjE0OWExNWY3MDQyOTA4OGQ2ZWU4MzEwNjBhNzY2NTM0Mzk3Zjg5MGYzYzhjYjEwMTg5YzkxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFmYTJhNjViMjgyNGE0MTM4MWU5ZGY1NDdkZDBkY2I0ZDI2ODljNTM0MjYzNjBlNjg0M2I2MGE1YjA4ODI3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDNlYjg4NGQ4OTViODUwYjBjYjI5ZWM1MzdkNGVlMWMxMDIzODEyMzU0ZTJjNzQ3MDU3NDA0NjFkZjA0M2QwNyJ9"
         }
       ]
     },
@@ -219,10 +231,38 @@
           "version": "repo-lines-v1:sha256:9bee69ebaa844169db4a9bacb51d2aa2d9a494dd081ace1826ef17eac6b5bc2a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxNTAxZjMyYjdmYzY4Yjg4Y2ZiYmQyMDg0YzQxMjVlMzNiMmVkNjk3NmM2NzQ5Yjk4NzkzMWIyYjE5NTM3OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiMTQxMTQ2ZDQyOGY2ZTRmZDQ1ODk2NjA2NDkzYjg2OTJiODEwNjIzMGZmZTU1YjlmYjBmNTFlZjdmNDA3NDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0NWJmOWZhMTAzN2Q5NjA4NjQ3YTMxMjIzZDE4ODlhMmY4YjVmYjg4ZmMxYTBmMzQ3MzQ3NDdhNmIwMjIxNmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFmOGM4MDE1Mjk5M2NiMTE1NzFhNDc5ZTczN2E5MDEzNmMwMDBjNmNhNWVjMTk5NGVhNTdlYWY0YTQwODY3NjEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_6bb529c78cc447cdb84c8b57b9498850",
+      "statement": "Depth labels are derived from registered adapters' surface summary paths and used to read depth via hhemt's surface reader; standalone SWMM is network-only. The manifest records the selected label-to-adapter-key mapping.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L134-L176",
+          "version": "repo-lines-v1:sha256:7a03d111996a4156c03da92c2f908b17d8dbeacc8078479edfcadf6a2300b7ea:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxYzA3MzM5MTgzMjNmZjEzOWY2ZjBlZDJkODYwZGU4NmRlNjk4ZmJjZjZkODc1NzI0ZjNhMzFiMzcwOTQ5ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5NTg5MzRkZjE3YjdlMjRhZGJmZjU1OTgzYmU5ZDg1NzI4Y2I0ZmMxNTRiNTNjNTI0YTEzYjA0MzU2NjlmMDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhjYzRhN2QxY2M3OTZhYmEzZTQ2NzIzMzI3ZjUxN2U5ZjgxMTk4MmQyNTBmMDcwMjk4NmU0YjU3NjRhZDk1ODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0NDliNGNjZGMzNjk5MjdkMmVjNTlkOTQxMGZkNjBkNWQwMzRmOTc5YmQ0YjE3NDNlMDViNDA0MGRlOWM3OGUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L483-L493",
+          "version": "repo-lines-v1:sha256:1727fe0cba7aa03ee710297e464a1dbb4b56e0e04868da4cbdd663f3b21b33a2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjMjg2ZGZmZThlYWViMTFhMTFjYWIzMjA5ZTY3NjljYzA3YTZkZmIwNDkwNDE5MjJlM2UwY2Q2ZThkNTZlZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3YzcyMGEyZDRlZmJiNjY2NTRjYjJmMDA1YTMyNjdiNmNmYjc1Y2UxYmRlYTZiY2IwODM5OWNiMGNmM2Y3ZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmYjlmNmI2NTg2NWJlOWRmZGM0YzBlOWYxNTQ3MzQ3Njg1MjRlYzg2YjE2MWRkNjZlZjBkNWU2ZjUyNDk0MDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlYWI0ZmQyMTVmYTRlOTIyNTAyN2ViMDViODc3ZTQzZDViYTVmNWM4ZjI1YzliYWY3YjMzYTQwZWQyZGQ5MzYifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L537-L543",
+          "version": "repo-lines-v1:sha256:81304c01f5e02ef55f046b50c266a51a3d2e039b36fc21e1a4d7cf3e1750cd31:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGVkNGYzNTgzMWJlMjljOTY2ZDhiYTgzZjQxMzlmN2MwZjRjOTA4NDQ5ZTZjMzgxZDRhZGQyNzZiOWQ0ZTRlYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTJiMWRhMGYwY2ZmYWNiYTQzM2RiOTNhZjA4M2JlZWJlYTY4OWViOGFkNDEzMzVmYjMzOTdmZTY5ZmUwNmY5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmRlYTQzYmNhYTk4NzhiZmE1OTU5YjNmNjAzMTE2MzNkMTIzMmUzOTM1OWNkNTljN2UyNjk4MTA3ZTkzNmVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2U5Yzc3NGRmOGE5ZjgxZTkzOTM1OTkwZTJmNGZhNmQ1Y2IxZWVjNzgwZTQ5ODFjMGQ4OWJhOTYxOGQyNTdhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e5cee4960c34aad8df9d451aee6aa58",
+      "statement": "Older depth bundles without family_bindings are accepted, while a non-null binding map must name exactly the stored depth families without re-resolving adapter keys.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/bundle.py#L101-L109",
+          "version": "repo-lines-v1:sha256:67c326b32848299cef6df37aa15df440b4f900d885ac705dacda2354114dd815:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM1MmMxNjY5M2FiYTllNWFjZmUyMTA1NTc3YzdhNjRlMDIxYTVmYjJlNjJiZDUyN2EwNzc2ZWQ2NjE4ZThkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2E4ZGIwN2EzMDhlZmM0ZDg2NzQ5NzI3NjgxZjI2ZWRkOTBkYTIwMWYxZDAwOTAzMmJmYWJmNDMwZDcwYjY5MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmI5Zjk1ZDBhZDRmMDI3YzI1YTM4ZjM3OTJiYmYxZmQ0MDAyOTEwMTc4ZjAwODYzYzJhOWNkOWM0NDQyMTc1OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI0NDM2NWU4MmM3NWQxMjgwYjYzYmZkNjM4MWU3ZTE5MzlhYmRmM2FhZDM4N2ViNzM5MmU3NWI4YTNkNmI3NyJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T06:04:52.266Z"
+    "at": "2026-12-16T06:08:56.118Z"
   }
 }

@@ -5,7 +5,7 @@ description: Follow variant-table member identity through readiness, reduced bun
 tags: [fast-track, resolution, swmm, readiness, bootstrap]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T06:04:52.266Z
+    at: 2026-12-16T06:08:56.118Z
 sources:
   - id: openwiki-source-2bf9176878acb85a94a5fda4
     resource: repo://fast_track_eda/notebook_check.py
@@ -17,7 +17,7 @@ sources:
     resource: repo://fast_track_eda/resolution_store.py
   - id: openwiki-source-214d977ef912a4a800c877b4
     resource: repo://fast_track_eda/resolution.py
-generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
+generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
 ---
 
 # Fast-track resolution cohort and model-fidelity comparisons
@@ -26,7 +26,7 @@ generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
 
 `resolution_store` takes the cohort from `in_sweep=true` rows of `variant_table.csv`, in table order, not from whichever trees have arrived. Trees live at `members/member_{id}/analysis_datatree.zarr`; the folder and root `analysis_id` must both read `member_{id}`. Duplicate identities or mismatches are errors. A declared member without a tree is missing; an undeclared tree is listed separately, not added to the cohort.
 
-At [reduction](fast-track-bundle-preparation.md), hash the supplied member `.inp` against that row's `output_sha256`. `input_sha256` records the baseline model's lineage, not a second check on the member. The bundle manifest carries the member ID, pruning threshold, conduit count and both model digests. Its own digest identifies the manifest, not the model file. The readiness record pins the variant table and events CSV hashes and records the supplied campaign commit; it does not prove those files came from that commit.
+At [reduction](fast-track-bundle-preparation.md), pass `--member` and `--variant-table` with the member `.inp`; the reducer checks that model against the identified row's `output_sha256`. `input_sha256` records the baseline model's lineage, not a second check on the member. The bundle manifest carries the member ID, pruning threshold, conduit count and both model digests. Its own digest identifies the manifest, not the model file. The readiness record pins the variant table and events CSV hashes and records the supplied campaign commit; it does not prove those files came from that commit.
 
 ## Decide readiness before accepting delivery
 
@@ -37,6 +37,8 @@ At [reduction](fast-track-bundle-preparation.md), hash the supplied member `.inp
 | R-c | Hydraulic head layout, separately for each family | No; selects the head metric |
 | R-d | TRITON-SWMM exchange summaries and coupling mask | Yes |
 | R-e | SWMM-only network summaries and matching event and element axes | Yes |
+
+R-a inspects `tritonswmm/surface/summary` directly in each member tree, not through the hhemt adapter reader used during reduction. It checks the float depth array's layout without reading depth values, matches its unique event IDs to the events CSV as a set, and compares ordered `y` and `x` values and the recorded CRS across members. R-b and R-e use that member's depth event order for network checks. Network summary discovery excludes `triton`, `performance`, `surface`, and `mesh` groups.
 
 `python -m fast_track_eda.resolution_store --readiness STORE` writes a record; an interim record lists missing members, families or failed gating rows and exits with status 2. A passing R-c family records digests for the head inputs it consumes. `--verify-record RECORD` is stronger: it rechecks those digests, requires both committed and fresh readiness to be full, compares the input pins and member outcomes, checks that the tracked and installed manifests match the record and variant row, and opens both bundle loaders to verify payloads. See [raw-tree diagnostics](fast-track-event-dynamics.md) for how a later head read binds the readiness record to the member tree.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f476b37628b1405ede6e465096393e8b2fd8d2388d6ae7920e62741d9cf7253c",
+  "pageVersion": "sha256:cdc2b86e62b5114b0487d163c8e0a2cc68e3947a8a10a331f2c4c82d9022ca7b",
   "claims": [
     {
       "id": "claim_8f08e0cc6d3641018066f282b7467f93",
@@ -141,15 +141,15 @@
       "statement": "Fast-track exploration is a temporary checkout-local workflow, separate from the installed toolkit console and case runners; it uses the private estate project schema to prepare and verify reduced Rivanna bundles before analysis.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/README.md#L1-L30",
-          "version": "repo-lines-v1:sha256:b6c1f825dde81785c223a348d95fe8c4ae2d24f80cb015a5b207e19cd985a61d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5Mzc0YjU3ZTczN2E2ZjViMzU0Y2FlNDUwMThkNDRjOTNhMDY4Mzg4ZjJjNjk3NDhmNjkxZWQ2ZDVlNmY0NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YjlmNDg2MjU4YjU3MDUwZjFiZjNkZDExZDA1OGQ5MDlkZjVmMzAzNTQ4Nzg5MTk1OTZhY2YzYTliNTc0MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Zjk5MGI5OWNkYmQ5ZDczYzQ0MGNmM2Y5MmNjNGE3ZmJiMWRhNzFmNzg1MWFjNTg5ZGI5ODllNTU2NDQ2N2YifQ"
+          "resource": "repo://fast_track_eda/README.md#L1-L31",
+          "version": "repo-lines-v1:sha256:0cc06961d5b228894a7e6ad8810eaf3c569f66ad6e2247df560f32b25fdc3353:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5Mzc0YjU3ZTczN2E2ZjViMzU0Y2FlNDUwMThkNDRjOTNhMDY4Mzg4ZjJjNjk3NDhmNjkxZWQ2ZDVlNmY0NzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1YjlmNDg2MjU4YjU3MDUwZjFiZjNkZDExZDA1OGQ5MDlkZjVmMzAzNTQ4Nzg5MTk1OTZhY2YzYTliNTc0MjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg1Zjk5MGI5OWNkYmQ5ZDczYzQ0MGNmM2Y5MmNjNGE3ZmJiMWRhNzFmNzg1MWFjNTg5ZGI5ODllNTU2NDQ2N2YifQ"
         },
         {
-          "resource": "repo://fast_track_eda/config.py#L30-L42",
+          "resource": "repo://fast_track_eda/config.py#L31-L43",
           "version": "repo-lines-v1:sha256:5730f2e18a88268d8d7a4744ef0c160faa80defdb57617b5d75e383434bf57e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZTgzOTBlMWIxMTdmMDYxMzhmMDhiZDg4NmE0NTBkM2IyZjQ2NzgyZjg3MThmYzc4NGVjODc1MjM1MzA2ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwYmZiMmI1NjlmZjVlMGZhMWJmZGVhZDk1YjQ2YzZmZTdkNzEyY2VlMDFlMWVlOGUzOGQ5ZjRjNWQ4ZjRjNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
         },
         {
-          "resource": "repo://fast_track_eda/config.py#L100-L158",
+          "resource": "repo://fast_track_eda/config.py#L101-L159",
           "version": "repo-lines-v1:sha256:d6d088bd8ac81052a1a1bbc2eb2980dee4729cb72c697ce9b56673b20780f279:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2Mzk3OTViZTFlNTMzZjIxYzJjNjgxZjgyZmJiZWI0ZGQ5ZDQ0OGU3MWY5YTlkY2E2NGQyMDZlZjJhMzBkNDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2MTdiN2MwMTllMTZiZGU5Y2I4YzlkZWNiMzczMDE2YTQ4OWI2YmZlZTg2ZDZlZDMzNWZiYjY3N2Q2Y2QwNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcwZTkyZjZlOWY0NmVjNDE5ODk4NGI4YTdhNDljN2MxM2NmNjBkMDQzMWEyZDZjOGJkNmY3OTcxMGE0NDg3ZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkNDEzNDBjYzIzOWExNTljZTliNjAyMmU5ZjYzMjI4MzJlMmVhZDc2Y2FlOWU0NzU0ZDIxMGViOGZiNmQ1ZTgifQ"
         },
         {
@@ -177,7 +177,7 @@
       "statement": "The copied-results-tree check compares the family set, analysis ID, and ordered event IDs against the bundle manifest without reading flood or SWMM result arrays.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/README.md#L32-L39",
+          "resource": "repo://fast_track_eda/README.md#L33-L40",
           "version": "repo-lines-v1:sha256:e6e79494bf621cfca8a239021def444f2421ce62e1b56aa12cbf3a693ea0ca50:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmU0YTM5MDE5YzQ1Nzc5ZmEzYzYwYjU0YjJlMWQ2NWM2NDYwYzViMTdjOTdhYjAyNGUzOWJlYTg5OGRhNmI5NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWU0OTUzYTYzYzc3MGQyZTU0OGZkNzc2MTAzMzViY2Y2MDVjNzY4YTM0M2Q3Y2U2ZjJkYzIxZmI2MzBiNmQ2YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjJkZWQ4YzM5NmI0MjU4NTkyMzk1OTVlOGNiMzAxY2VmOTA5ZjY2ZmM5M2IxY2NmYTQzYzZkMDkxZGE2Zjk2MCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
         }
       ]
@@ -317,10 +317,32 @@
           "version": "repo-lines-v1:sha256:73cd496f8867a78ca31c79b5f22f11f224ce8790b436ee7608e36623a5e27ca3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzhiZDQwZWVkYjk4YjAxNjczMWM5YjY5MmI1NjliODI1OTA4ZjI5YzVjYTI3Njk0MWNiYjgzOTU2OTVlYTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5ODliMDQ0OTkyZTE3NzAzNjM1OTRmODMwZTBkYzdlMGM5NGViNmNhNTg0ZTc5YjExNGU3MDlkNWIyNTkxODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNzA0ZTAzMGIyZGZjNzQ0NTIyOTA2NjE4Yzg2NGQ3MzllNjc5ZTU2ZDRlNGE3YzE1MzQxMmIyMjYwMmM1MjQifQ"
         }
       ]
+    },
+    {
+      "id": "claim_95ac5a94ae9f4cc19c23995c822dfb16",
+      "statement": "Fast-track bundle reduction on Rivanna runs under the hhemt interpreter and takes the source analysis's hhemt system YAML as --system-config; the separate estate project YAML describes project paths and expected families and is used for local bundle verification.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/README.md#L5-L27",
+          "version": "repo-lines-v1:sha256:c8e369ad4e6088342dd5424e8d84a35db47e7994c7792ab3c5c8fb3cbaafc46f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0Y2I5MTdjYmQ2OTQwZDVkNWQ3OWI1OGQ4OGU3ZWE5M2JjNjcwNzcxZDEwMDQxZjc0OWRmMzJiMGQ0YmZjZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1N2Y5NWRmODNmZmZiNmY1NzE4MzQyNTZmNDc4NzYzZjA0NDM2NWY1OTI0M2JjYWFjYWYwN2FjMDE4ZDE3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MmRjMTdlNWJkODMwNjUwYTkyMmZiMThjYjJjMDQxNmM4MjIxMmM1ZTMwMjFiMzAwNTI3OGJkMGE2NGEwNDcifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/bundle.py#L249-L264",
+          "version": "repo-lines-v1:sha256:947ecf8bb375e40cf23c9f4ccaeb5859152647b32d8d013aaa71f569a39db088:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZmFmYmU2YjlmOWI1OGYxNWNjNGE5ZGNmNzZjMjFhYWQ3ZDM1YTA4M2VhODZlOTI3ZTIzNWFmYTExMmY5NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4ZTg1YTIzMDQwZTI2YTBlYTkyNGNmNGE1YzUxNmMyYzBhYzM4ZTExNTkxNjZiOWMyNGMyYjdjNjg1YmRlMzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYjY5ZmVlYjdkNTgyMTBkYjVmNWE3OTgzMjViY2ZiYjdlMjMwMjlkMWY5YmI0YzQzZjIxZTFkZTM4ZDU1MWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlNWEwZDUxM2IzZDU1NmVkZDgyNDhjZGY2NGNiYzEyMjZiMmI4YzczZmZkOWY2NmY3ZTQwZmI0MjNkMGU2YjMifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/config.py#L31-L43",
+          "version": "repo-lines-v1:sha256:5730f2e18a88268d8d7a4744ef0c160faa80defdb57617b5d75e383434bf57e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZTgzOTBlMWIxMTdmMDYxMzhmMDhiZDg4NmE0NTBkM2IyZjQ2NzgyZjg3MThmYzc4NGVjODc1MjM1MzA2ZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE0MGJmNWM5NDhhNGJmNzI3MzBlOTNmZmU0OTEyMTlhZTI3ODNmZDhiNTYwNzBjOTIxY2QzZGI2OWYwYWE0NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2ZjQ1NDFlYzVlYTczNWI4ZjI3YzU4YzY3OGFiMWYwNzBmZDcxZTEzMDI4M2NiYTQ0MTAyYWVjNDRkNzNmZDgifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L575-L608",
+          "version": "repo-lines-v1:sha256:1f0cc8d46f2090592fceaaccda0a2e1f6cf190430288446164bf4cd78b5eb201:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhZmFmYmU2YjlmOWI1OGYxNWNjNGE5ZGNmNzZjMjFhYWQ3ZDM1YTA4M2VhODZlOTI3ZTIzNWFmYTExMmY5NzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmNjliM2RkYWJjMDQ1MmRhYjY3YTQ0YjBkMGZjZjRmMzcwN2YzMTEwOWViYTc1OWM2NDUzNDZkYjE3YmU2MDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3YzhhYTljMGY0NTRjOTlhZGM0ZjkxNjIwZmM1YTc2ODBmNTViZDA1Y2FkNGI2Zjc5ZDliMjU5NTViNTBkMGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyYTFmMWUwYmQ3NDU0ODRiMjQ4N2FlNDMxMTg4NzczNDVhN2NmZDQwNzZjYTMwMDE4MDg1ZTRmYjA1ZTc5YjkifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T05:42:14.012Z"
+    "at": "2026-12-16T06:08:56.118Z"
   }
 }

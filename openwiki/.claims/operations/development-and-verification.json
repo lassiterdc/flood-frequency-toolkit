@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:cdcddec5e6fd53f10eb886b56bb15e7061bd94e6a53ab1ec7fb6b924c6fa079b",
+  "pageVersion": "sha256:1bd6069fcbc5d22f9d5990e4a9a7033141db2cf87dda7e75578c46b0f27cd028",
   "claims": [
     {
       "id": "claim_23ec7a1ef94f45afb3f360d337676b9f",
@@ -189,11 +189,11 @@
       "statement": "The TO-4 checker reads saved notebook JSON rather than executing cells or recomputing hazard results; it requires the opening disclaimer, execution markers for nonempty code cells, no saved code errors, and exactly one JSON hazard inventory.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L284-L325",
+          "resource": "repo://fast_track_eda/notebook_check.py#L285-L326",
           "version": "repo-lines-v1:sha256:905971a18de5313534b5c9a29179b62e45e69e7733c68e52db37da6ff2912e54:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNGY4OTBjZWVkZTQyNDliMzMzYzNjNjhiN2ExZjY1NTY5NzU1MDc3OTM4MGQ1NzM3ODNjZmRhNDRlMWU0OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ZGYyYTZkMzExZWE4ZjkxYTc5YmZlMDdlMTk0MTg0ZmFlZjE3ZjFkMDIzM2NjZTcxMTgyNjFjYjFjNWM2MTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwMjEyZGMyMmU4NjQ3YjBiMmQ2Mzc4ZWY1MjdjODQxNjY0OWVhODFjZTE5ZjcxNjhkODI5MTAxMTNlOWFkNGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1MTcwYTA4Y2MxZWU1ZWViMGY4MWMwM2Y3NGM3ZWY4YzJlNTllNGU4MzRkM2NiYzE4NGY4YWJlNTA3ZTVkYWIifQ"
         },
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L350-L366",
+          "resource": "repo://fast_track_eda/notebook_check.py#L351-L367",
           "version": "repo-lines-v1:sha256:41d51b6bdc0bb994976b2d07f9763e4cd81465257f377f629e8a154f5f1a3ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjk1MjA4YzQ0MzBmZmQwZTgyOGY2NGIzY2EwNTRkMzZkNjFiOWEzYTE2Yjk3NDM4ZjcxODNjMDQyY2M3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMjA4MGFmYmE1NzRmYTA2ODUzMTAxNWYyZDNkMWFmZWZlM2IyMTY1YjAwYWRkZWYwNDkxMDg2NmRlZTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2OWFmNGEwMGVkYjE5MDE5MDlkMjJkZDc0OTNmODM3Y2M2MjQyYzI4MTU4YjFlNTljODE0YTBiMTljM2NlNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMDhlMjQwZjdmZDBjYzk3Mjg3OWI2N2M5NGM2ZTkyYWJiYzRjMWViOGYzOTkwOGM2ZmJjMTU3NjQyNWQzOGEifQ"
         }
       ]
@@ -203,11 +203,11 @@
       "statement": "The notebook checker derives the expected figure set and required record-length captions from the embedded inventory, extends it when network data are declared, and rejects missing or unexpected figure cells.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L191-L263",
+          "resource": "repo://fast_track_eda/notebook_check.py#L192-L264",
           "version": "repo-lines-v1:sha256:d8fd1e692cad44e970a8d6e9e99b4f755b67f371dbaedaa922821f9f0265b2e6:eyJzZWxlY3RlZExpbmVDb3VudCI6NzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNTg0MmQ4YjhkNWYzZjQ4ZTE4OGNkNzY0MTk1OWRlYzRlZmU2MThkOWJiZjk3ZjQwNDI0ZmQ0NWRkMDdmMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1ODU3YmU1NDJmZDFmY2NlZjA1ZmZlMDEzNWM1ODcwOTVlYTA3MWY3MmYyZTlmM2VhZjA0MDIxOTVlODI1ZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3MGVhNDg0NDQ1MWNjYjViZDJkMTE0MjkyYzE3ZGYzODVlNzE2ZDJiODdmNDYxODI1MDZiMDhhNWFjODhjNzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImNiNmU5M2E1YTIyZmYzMzM0NWI3ZmQ5NjE0YjM3YWJjMmE3ZjFlYmY4YzM2OTcyNTZiY2IxNTE0ZTkxMGJmNTQifQ"
         },
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L354-L366",
+          "resource": "repo://fast_track_eda/notebook_check.py#L355-L367",
           "version": "repo-lines-v1:sha256:5aa86db2f2a24bdc5c0a6c3b3d8ea9c1bdc9620b5c206fb0bb3128cacf110d91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMGY1YzQyNzdkNmEyZjQwMjdhOTQ4MmI4NmJlNzkwMDA2YzRjNjZjNjUzNDdhMmE2NjIxMjJhMzg1Y2E5ZWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMjA4MGFmYmE1NzRmYTA2ODUzMTAxNWYyZDNkMWFmZWZlM2IyMTY1YjAwYWRkZWYwNDkxMDg2NmRlZTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE4YWRmY2YwYTY0YzgwNmEyMWNlZWM4NzViMWU5OGY2YmUxNTI4ZDYzZDVkNDhjMTc4ZTZkMDJjYjlkZTkwNTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMDhlMjQwZjdmZDBjYzk3Mjg3OWI2N2M5NGM2ZTkyYWJiYzRjMWViOGYzOTkwOGM2ZmJjMTU3NjQyNWQzOGEifQ"
         }
       ]
@@ -217,7 +217,7 @@
       "statement": "The named hazard product mode derives required products from the combined bundle manifest, parsed notebook parameters, the estate's combined identity receipt, and OUTLINE.json, not from the notebook's embedded inventory.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/notebook_check.py#L516-L532",
+          "resource": "repo://fast_track_eda/notebook_check.py#L512-L528",
           "version": "repo-lines-v1:sha256:98001acd54346e87e2095126f32dc785c8122d2f81479ac07319792e27e84fb1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmNzE4MGJiOTUzMGFiYTc4ZWM0ZjZhYmI1MDkyZDBlNjI2YzlmYTVhYzYwZjdiMjdmMWM2YjBhNjRmYzdkZjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YjRhOTUxMmQ4ZjM3NTQ3YmIwYThjZjU4ZGViNGRkMjg3N2ZkMjEyZTFjNjE4OWFmN2FkNGQxZDUwYzNjM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MDU3ZjFmNWU4ZjRiNTIyMDMzYzc2YmNiN2VhYTBkMzQ4ZGFjMDFiNzE5YTY2MWRmNzVkNGVkNmQyNGVjNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZkMWVjNTNkODk2YzJiMGRmYTg4MDE4MjBhZDJiYThmMDg2M2E0MGVmNDNkYjdiYWU4Yzk0NjllZGM2MTU5YzcifQ"
         },
         {
@@ -225,10 +225,32 @@
           "version": "repo-lines-v1:sha256:a2fb23bd7b6e9ac54a691378fdc1ec7fb98f61f7f82570956b840e610baa4a1c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1MDEzZjZlZGM1MzAzM2U3ODIwMGRmZjFmMTY0MTEwZGZhZGI0Y2Q1NzczMjYzMjBjNDE1ZjBkZDJmZmVjMjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1ZmUyZjJkNjFhOWVkMjQ3NDVhNGVmMzRjOTRiZDA1OGZhYjYxODFhNTRhZGMxYzJiYzkzMWYxNTQyYzlhODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0YjJhNDRhNjYyOTk5MTY3NDYxNjZhMjY5OTA1OTJmZGZmYmY3YTNhMzAxMzQ0ZDYxNDkyMjBlMzc4YzBkMTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxMDRmZDQyMmFkMjIxMmE5NTUwMzk1OWZhNDBlM2MwNTUwMTE4MDVlZTllZDU3NjFmNjVlNzE0ZTk1N2MwOWYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_9a54515d4cb64360afafb1bf5ef60654",
+      "statement": "Fast-track reduction uses an hhemt interpreter and the source analysis's system YAML, treating the input datatree's parent as the analysis directory for terrain records; the toolkit package and fft Conda specs do not install hhemt.",
+      "evidence": [
+        {
+          "resource": "repo://environment.yaml#L19-L67",
+          "version": "repo-lines-v1:sha256:d9b77fea40800ff518e45bffb04fad6675e3f67b69fd57a20cd0757b29472e52:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1ZDgxYjk5YTNlOTFmN2FjNDE5YzYwYWZlZjQ2YzRjN2FlYjUxOWM1MmYxZTkxM2ZjMjllNGQyNTRkMmY0YjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIwYzUzOGYyYzAxMjYzNmNhOGFkYzk2NTljNDkxMDI2ZDI1ZGZiOGVhNzljNmE1M2MzYmQyZDMyZjQ4NjBjNGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA5MzNiZGYzNmNiMDgyOTM2NDE2M2U1Yzk1NTllMDA5NzEzNzFlMjc4OGJkMzBkYzk1ZWQwZjA4OGZmYTIzMDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/README.md#L5-L21",
+          "version": "repo-lines-v1:sha256:ac3f5b469f84cac5ca13f78214523dbe0d6df053002c01bd972d404afb75d7f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0Y2I5MTdjYmQ2OTQwZDVkNWQ3OWI1OGQ4OGU3ZWE5M2JjNjcwNzcxZDEwMDQxZjc0OWRmMzJiMGQ0YmZjZTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3YzA2YzU2MWQ1YzMyNzM0MzY4NTI2OGE0NmIzMzkxZjM5OThlZWU4OTBkMmJlNTFmMGQyMWNjNGE1M2FlNmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1N2Y5NWRmODNmZmZiNmY1NzE4MzQyNTZmNDc4NzYzZjA0NDM2NWY1OTI0M2JjYWFjYWYwN2FjMDE4ZDE3ZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNjMGJkM2E5MWQ2ZjljZDRjMmNlM2YxOWM3ZTlhNDRlMWZkOTU3YjVjN2ViMTU0NjdiNGUwYjk2MjE4NTkxYTIifQ"
+        },
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L114-L131",
+          "version": "repo-lines-v1:sha256:9082b7e6e245d74b18bf4f4f18d1cf4fd42a8ca9cb2ed074651eec0086552087:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OWFjZGJmNWVlM2NjZDUzNjA4ZmUwM2U2MmM0MzVmOTViNzJmMDU0ZTFmOTJjZDMyNTA3NWJlODg1ZWVhOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMwYzFmMTg4ZjE0MmVkN2E4MjQ2ODBiMjA3MTcyYzU1MTliYzYxNGE0OGZkYTdjZjE2N2VkYjhkZGY3OTk1NmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MzNkMTczODg0MGI5YzA3ZDdjYzNiMzk2ZDE3NDVlNTVjMzFjZjQ3ZDJlNzgwNDI4YjJlYjA1ZmYyNDExYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYTBhYWFjZGQxMTI5YzQ2NzEwMmQwMWU2MTkxZTczNmE3MGZlZjQ1ZTk2NWQzNTUzNjc1MTlmZjRhNWVlZDcifQ"
+        },
+        {
+          "resource": "repo://pyproject.toml#L21-L25",
+          "version": "repo-lines-v1:sha256:74436db12053c74da62c4f87dfb8c8a59e862e06f71651d731d793979b964e0f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5NWY1ZTllZGUwMTgxNjA0M2MwNzk3YWNlOGRhMmFjNGU5OWE4YTZhNjEwZmE5ODU3MGVmMzRiOTM1NjEwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJlNzg1ZDIzMTZiYzZkMmVmOTAyMDY3ZTAxYTRlYWM4YzUxMjk0NzYxMDEwMWU0YzM0MTU3YmMyZjhjMmU3YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDdkYmE5ODllMWI3ZDI3NTI1MmFjYmU0MjJlNGY2ZTdlYjFlODc1Yjk4ODE5YzVlYzIxYWQ0YmEwZDBlMDM5NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg0Yjg2YjYyMTI4YjZiYmQ0YTUyZDRkMzg2NjNhNmY3OTc1YzAwM2Y3YWZlNTc3MTAwNDc1OWY1OWVhYmZkNCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-12T06:04:52.266Z"
+    "at": "2026-12-16T06:08:56.118Z"
   }
 }

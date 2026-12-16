@@ -5,7 +5,7 @@ description: Scientific environment setup, CI and local verification commands, a
 tags: [development, verification, dependencies, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-12T06:04:52.266Z
+    at: 2026-12-16T06:08:56.118Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -19,6 +19,10 @@ sources:
     resource: repo://fast_track_eda/notebook_check.py
   - id: openwiki-source-4397ade5870c1d80088e2788
     resource: repo://fast_track_eda/products.py
+  - id: openwiki-source-c10ed23849e2f2046f607d7d
+    resource: repo://fast_track_eda/README.md
+  - id: openwiki-source-bd40dc2f04bbbdc81d23713b
+    resource: repo://fast_track_eda/reduce.py
   - id: openwiki-source-c59fe4336a371ea1052a01dd
     resource: repo://justfile
   - id: openwiki-source-757f2a5291d89612677f740d
@@ -37,7 +41,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/bootstrapping.py
   - id: openwiki-source-8221d48197932108b4b7bd69
     resource: repo://src/flood_frequency_toolkit/core/flood_probability.py
-generated: { by: "omp", at: "2026-12-12T06:04:52.266Z" }
+generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
 ---
 
 # Development environment and verification boundaries
@@ -99,6 +103,12 @@ Use small inputs, a scratch output directory, and an explicit overwrite choice. 
 - **Event comparison:** Use a weather time-series NetCDF and an event mapping CSV, not a flood depth grid. Give the events `event_iloc` labels that differ from their input order and map by `(event_type, year, event_id)`. Check the mapped labels in the `/univariate` and `/multivariate` nodes in the resulting Zarr or NetCDF.
 
 These are proposed checks, not executed tests. A full case-study run also depends on configured external resources; YAML examples do not establish their availability.
+
+## Verify the fast-track reducer in the hhemt environment
+
+Run `python -m fast_track_eda.reduce` from the toolkit checkout (or with its root on `PYTHONPATH`) using the hhemt interpreter. Neither the toolkit's package dependencies nor its `fft` Conda manifest installs hhemt. Pass `--system-config` with the hhemt system YAML for the analysis that produced the source datatree. The surface reader also receives the datatree's parent as the analysis directory, where the terrain records live. A bundle copied for local verification is not a substitute for these source inputs.
+
+`fast_track_eda/tests/test_reduce_surface_reader.py` is tracked at `HEAD` but absent in this working tree. In a checkout with the tests and hhemt available, use `python -m pytest fast_track_eda/tests/test_reduce_surface_reader.py` for focused checks of adapter-derived family names, failed reads, grid and CRS mismatches, and bundle binding validation. No tests were run for this update; local hhemt and source data availability were not established.
 
 ## Check an executed fast-track notebook
 
