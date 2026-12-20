@@ -5,7 +5,7 @@ description: Direct execution of TRITON depth-to-probability analysis, watershed
 tags: [flood-hazard, triton, spatial, return-periods]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-20T05:48:48.861Z
 sources:
   - id: openwiki-source-e0d4b6f216358cdef005953f
     resource: repo://src/flood_frequency_toolkit/analysis/flood_hazard.py
@@ -21,7 +21,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/io/zarr_io.py
   - id: openwiki-source-b18234f2f800e2a8550ab942
     resource: repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+generated: { by: "omp", at: "2026-12-20T05:48:48.861Z" }
 ---
 
 # Compute gridded flood hazard
@@ -91,4 +91,6 @@ Relevant extension seams are configured simulation paths, polygon/CRS inputs, th
 - [Empirical frequency analysis](../concepts/empirical-frequency-analysis.md)
 - [Spatial masking and feature impacts](../concepts/spatial-masking-and-feature-impacts.md)
 
-These mechanisms were inspected in source. No TRITON dataset, watershed resource, or full-scale scientific run was verified for this page; planning found no executable checked-in tests.
+`tests/test_flood_hazard_workflow.py` is tracked at `HEAD` but absent from this working tree. Its synthetic cases check the written Zarr and its event and spatial dimensions, exercise the watershed path, and check both overwrite settings. The mask assertion checks that some depths survive; it does not validate the full mask boundary. Negative cases cover an unknown simulation type, an unset simulation path, and a missing `max_wlevel_m` variable. Runner cases check exit status 0 and `COMPLETE: flood_hazard combined` on success, and status 2 for a missing config file.
+
+This is coverage identified by reading the tracked tests. No tests, external TRITON dataset, watershed resource, or full-scale run were verified in this update.

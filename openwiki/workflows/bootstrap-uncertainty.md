@@ -5,7 +5,7 @@ description: Year-block resampling, reproducible sample execution, return-period
 tags: [bootstrap, uncertainty, flood-hazard, reproducibility]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-20T05:48:48.861Z
 sources:
   - id: openwiki-source-e0d4b6f216358cdef005953f
     resource: repo://src/flood_frequency_toolkit/analysis/flood_hazard.py
@@ -17,7 +17,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/runners/bootstrap_combine_runner.py
   - id: openwiki-source-348691f4f8cb4cd16688c35c
     resource: repo://src/flood_frequency_toolkit/runners/bootstrap_runner.py
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+generated: { by: "omp", at: "2026-12-20T05:48:48.861Z" }
 ---
 
 # Bootstrap flood-hazard uncertainty
@@ -81,4 +81,6 @@ Existing output handling delegates to the shared Zarr writer: overwrite false re
 - [Empirical frequency analysis](../concepts/empirical-frequency-analysis.md)
 - [Norfolk case study](../integrations/norfolk-case-study.md)
 
-This description follows implementation; no bootstrap ensemble or external case-study dataset was executed, and no checked-in executable tests were found during planning.
+`tests/test_workflow2_uncertainty.py` is tracked at `HEAD` but absent from this working tree. Its synthetic cases check that a sample Zarr contains `max_wlevel_m` on the return-period and spatial axes, and that sample IDs 0 and 1 produce different depth arrays for the fixture. The combination tests check that the output contains the configured quantile coordinates and no NaN depths. Negative cases cover a missing upstream flood-probability store, a missing sample at combination, and an existing sample or combined store with overwrite disabled.
+
+These are assertions in the tracked test source, not results from this update. No tests, bootstrap ensemble, or external case-study run was executed.

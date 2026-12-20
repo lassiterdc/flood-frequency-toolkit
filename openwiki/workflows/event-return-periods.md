@@ -5,7 +5,7 @@ description: Weather time-series reduction, authoritative event identity joins, 
 tags: [weather, event-statistics, return-periods, multivariate]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-20T05:48:48.861Z
 sources:
   - id: openwiki-source-035d820212f544551b5fa9c4
     resource: repo://src/flood_frequency_toolkit/analysis/event_comparison.py
@@ -13,7 +13,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/event_statistics.py
   - id: openwiki-source-3a8a78b5d2bcf982015f4feb
     resource: repo://src/flood_frequency_toolkit/runners/event_stats_runner.py
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+generated: { by: "omp", at: "2026-12-20T05:48:48.861Z" }
 ---
 
 # Weather-event statistics and multivariate return periods
@@ -85,4 +85,6 @@ These helpers differ from the flood-depth bootstrap workflow: they use global `n
 - [Data storage](../operations/data-storage.md)
 - [Norfolk case study](../integrations/norfolk-case-study.md)
 
-Source inspection establishes these mechanisms; no external weather dataset was opened or runtime result verified for this page. Planning found no executable checked-in tests.
+`tests/test_event_stats_workflow.py` is tracked at `HEAD` but absent from this working tree. Its synthetic weather fixture exercises both Zarr and NetCDF writes and reopens the outputs as DataTrees. The Zarr cases check rejection with overwrite disabled and replacement with overwrite enabled. Other cases check rejection of a comparative configuration or missing weather time series, and invoke the runner in a subprocess to check exit status 0 and the `COMPLETE: event_stats` marker.
+
+The test coverage described here is based on source inspection. No tests were executed and no external weather dataset was opened for this update.

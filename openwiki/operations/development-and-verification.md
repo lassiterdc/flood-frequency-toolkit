@@ -5,7 +5,7 @@ description: Scientific environment setup, CI and local verification commands, a
 tags: [development, verification, dependencies, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:08:56.118Z
+    at: 2026-12-20T05:48:48.861Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -41,7 +41,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/bootstrapping.py
   - id: openwiki-source-8221d48197932108b4b7bd69
     resource: repo://src/flood_frequency_toolkit/core/flood_probability.py
-generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
+generated: { by: "omp", at: "2026-12-20T05:48:48.861Z" }
 ---
 
 # Development environment and verification boundaries
@@ -59,6 +59,8 @@ python -m pip install -e .
 ```
 
 The manifest is an environment specification, not evidence that its solver succeeds on every machine or that external datasets are present. No environment creation or scientific computation was performed for this page.
+
+The `pip` subsection of `environment.yaml` pins `pytest-admission==0.7.0` exactly. This is part of the `fft` Conda specification, not a dependency declared by the project's uv test group. The GitHub Actions test matrix runs pytest through uv; it does not create the Conda environment from `environment.yaml`.
 
 ## Python and checker mismatches
 
@@ -95,6 +97,8 @@ The docs dependencies are a dependency **group**, not a `[project.optional-depen
 At the time of this update, `HEAD` tracked executable tests under `tests/`, but those files were absent from the working tree. The CI test job checks out the revision being tested before invoking pytest with coverage; local working-tree deletions do not describe that checkout. Neither the CI configuration nor this inspection establishes successful test collection or a green build.
 
 The same distinction applies to `fast_track_eda/tests/`: the revision tracks pytest sources in both directories, but all tracked files under both were locally deleted in this checkout. To distinguish revision contents from worktree status without restoring files, compare `git ls-tree -r --name-only HEAD -- tests fast_track_eda/tests` with `git status --short -- tests fast_track_eda/tests`.
+
+`tests/test_fft_admission_pin.py` is tracked at `HEAD` but absent from this working tree. The test parses `environment.yaml`, extracts pip requirements, and asserts that the only matching requirement is exactly `pytest-admission==0.7.0`. It checks the manifest text as parsed YAML, not environment resolution, plugin execution, or admission behavior in CI.
 
 Use small inputs, a scratch output directory, and an explicit overwrite choice. Reopen outputs and inspect variables, coordinates, and values rather than checking only that files exist:
 

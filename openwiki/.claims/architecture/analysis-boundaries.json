@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:fa1636f6deb340bde0f0f5c5ec806381c46a9ab86036cf89a88c51500b73168b",
+  "pageVersion": "sha256:c5be593a505af2f565e5bd40baf011f001ea86f40d518e63003b6f0e5b76c9e9",
   "claims": [
     {
       "id": "claim_64153a68fd8d441187c3db30e7249e08",
@@ -83,10 +83,54 @@
           "version": "repo-lines-v1:sha256:c013f1a0d632520247a8e9fcbbc6a04dc589ce730830118b3f2c2d2234283aaa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkMjliYTQ1YzkzNzU4MDlkMmUzMjg3ODgzMTJlMGQ5YzM2MmNkZmQyNzNhNjVlOWMzNWVjNTUyY2M1YTFjNTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlYzgxOGZhOGFiODczMmRlY2MxYWZhNmJiNDgyZDlkNTI1YzlkODJlZDc3NjYzNTNjYmMzZDVkNmQ1N2YwZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFmNDRmMWI4Njg4ODRjN2RiYTM3OGE2YTZlOTc0MTc1NTQwZjhlZTFiNDVkYTI1MTNkMjRjM2Y4N2VhNjhiNGYifQ"
         }
       ]
+    },
+    {
+      "id": "claim_93c7b3bd990449ca96092fc747cb044f",
+      "statement": "Fast-track exploration is a temporary checkout-local path independent of the toolkit refactor; its retained record is executed notebooks and manifest copies, not a rerun guarantee.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/README.md#L1-L8",
+          "version": "repo-lines-v1:sha256:557412f36514900b5ff61ad4a8139f7ac93169f530dd651623a7e7d57c7c7892:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDkzNzRiNTdlNzM3YTZmNWIzNTRjYWU0NTAxOGQ0NGM5M2EwNjgzODhmMmM2OTc0OGY2OTFlZDZkNWU2ZjQ3NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRlNDEyNmU1NzgzNjBkNzM4ZDUwYWJiYzA0ODQyYjIyYzExNDk4ZmUyY2I3MTBjMjY3OTUzZDJlOTQ3MjZmZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTE1OTRlZGUwZjRkNjMzZmYyZDc1ZDk3MWUwYzhhOTlkMmE0M2YwYmIzNTE5ZWY5MzMzNmFkMjJlNmY1YzE2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e3b963b8b304ef28dd83b5eeed50941",
+      "statement": "The fast-track reducer reads peak depths through hhemt's registry-bound surface reader and requires selected depth families to have matching ordered events and grid coordinates.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/reduce.py#L114-L203",
+          "version": "repo-lines-v1:sha256:1194132b426cd6f225df478fe1c0de2b097a012fc76064068726c063773775b1:eyJzZWxlY3RlZExpbmVDb3VudCI6OTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4OWFjZGJmNWVlM2NjZDUzNjA4ZmUwM2U2MmM0MzVmOTViNzJmMDU0ZTFmOTJjZDMyNTA3NWJlODg1ZWVhOWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YmI0YTE5MTRkYzU4ODU5YjM3OTk3YzdiZWNjMTg2YThhODc0Mzg1OTEzMjJlMTUwMWI5N2ZhZmUwM2M1NWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5MzNkMTczODg0MGI5YzA3ZDdjYzNiMzk2ZDE3NDVlNTVjMzFjZjQ3ZDJlNzgwNDI4YjJlYjA1ZmYyNDExYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJiNzc5MzhkYWJlYjY0NjQyM2IyNzA2M2RhNmU2MGY4NjdkMzUxZTZjYTlkMjk4YjQxZTJjMWZkNDBlMWEzOTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ebff957c9227424fae45074223c662b1",
+      "statement": "The fast-track handoff transfers reduced files and a manifest; the local depth loader checks digests, events, families, grid and CRS before yielding lazy depths.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/README.md#L23-L29",
+          "version": "repo-lines-v1:sha256:d62247c7cd9d7a312799f61540757f67423ae6f785fbcbf8bb52e4a0e0c5744d:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxYjU1ZTdiYTI3OGUzZmI1MjJlZGM4NjcwNGFjOWUyZTNmM2Q4NjhjOGViZDc2ZDQ5NzkxMDE0N2MwMzQ1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRiNjU3NTkzYzkyMmJhNDI4MThhMThkZDEwNjlkMWI5MjI4NzgxNTlkYmQxOWJmMWNkZjU1YjJhZTg2MGIzOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTQ3NDYzNTRiNzdhNDM4MDY1MWRkOTAyYWI4NzExZjI1ZjgxOTdlYTA0YTQyZGUzOGM5OGVmMzA4ZTdlMWZmZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjJkZWQ4YzM5NmI0MjU4NTkyMzk1OTVlOGNiMzAxY2VmOTA5ZjY2ZmM5M2IxY2NmYTQzYzZkMDkxZGE2Zjk2MCJ9"
+        },
+        {
+          "resource": "repo://fast_track_eda/bundle.py#L48-L119",
+          "version": "repo-lines-v1:sha256:72a5b864544cb32f1319147b6555b0344f5c40f42ebcc404614206de42d023c5:eyJzZWxlY3RlZExpbmVDb3VudCI6NzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3ZDkyMjM2MWEyMjBkNjczMmRmOTkzMGM3MDcwZTIxYzQxMmQ5MmViZmQyMWU0YzBiYzYxNjIxNGNmMjllMGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhZTFmYTY0NzJlMDJkY2QxMzA5ZWFmMjdjNzUwMTA1MDJjYTVhZjk2MzAyNzVmMTIyNzFlNzM5MjAyYWUyMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiYjkyNjRjYTUxNDMyM2Y3MzkwZDNhZGNkNmY3ZjBlMWU1NTExNjRmMjRmOTE4NGUyODg4ZmQ0NWU5NzkwN2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcwY2UzZjI0YWI0N2MyZjVhOWQzMzdmMzc3ZWQ4NTczZmE1NjU4NDA3NjQwMmYxYWYwNTRhM2RlZDYxOTQ2MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3eb923cc63f402e9b9d01137929eb98",
+      "statement": "The fast-track hazard notebook check inspects the saved executed artifact and compares rendered figure cells and required captions against its inventory without executing the notebook.",
+      "evidence": [
+        {
+          "resource": "repo://fast_track_eda/notebook_check.py#L351-L367",
+          "version": "repo-lines-v1:sha256:41d51b6bdc0bb994976b2d07f9763e4cd81465257f377f629e8a154f5f1a3ffd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlMjk1MjA4YzQ0MzBmZmQwZTgyOGY2NGIzY2EwNTRkMzZkNjFiOWEzYTE2Yjk3NDM4ZjcxODNjMDQyY2M3MGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjliMjA4MGFmYmE1NzRmYTA2ODUzMTAxNWYyZDNkMWFmZWZlM2IyMTY1YjAwYWRkZWYwNDkxMDg2NmRlZTQwM2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY2OWFmNGEwMGVkYjE5MDE5MDlkMjJkZDc0OTNmODM3Y2M2MjQyYzI4MTU4YjFlNTljODE0YTBiMTljM2NlNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMDhlMjQwZjdmZDBjYzk3Mjg3OWI2N2M5NGM2ZTkyYWJiYzRjMWViOGYzOTkwOGM2ZmJjMTU3NjQyNWQzOGEifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-20T05:16:26.868Z"
+    "at": "2026-12-20T05:48:48.861Z"
   }
 }
