@@ -65,3 +65,4 @@ dependencies:
       - ipywidgets
       - snakemake-executor-plugin-slurm
       - snakemake-storage-plugin-fs
+      - pytest-admission==0.7.0
