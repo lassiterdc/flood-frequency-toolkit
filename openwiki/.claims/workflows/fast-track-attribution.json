@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:5f98b2c55ac92864d1592952224e939cea6a3b7d9351e4ff14e06f03422a5e49",
+  "pageVersion": "sha256:e6a1a1950f7c4a90a542842abba8461578f715435f6f251b409319e4930a9688",
   "claims": [
     {
       "id": "claim_ecf43b29aa26438796597e7e0b0718ad",
@@ -230,11 +230,11 @@
     },
     {
       "id": "claim_7a35c51f43f1465fb01f6dc5fb2e2cc5",
-      "statement": "The HEC-RAS observed-event experiment maps to the combined role, but source probing still checks the exact configured experiment and union of configured depth and network families; extra loose-coupling exchange requirements are keyed by experiment ID.",
+      "statement": "The standard and land-cover HEC-RAS experiments are separate IDs that both resolve to combined. The source probe still requires the exact configured experiment and the union of configured depth and network families. Recorded exchange requirements are keyed to the loose-coupling experiment ID, not to the combined role.",
       "evidence": [
         {
-          "resource": "repo://fast_track_eda/config.py#L10-L28",
-          "version": "repo-lines-v1:sha256:9cee2d72b991fdcbab3830f8b902bcf92fe6e9f0fc363ef62824b4821411433f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NWEzOTAyZGYwZjhhNzk0ZTc4ZTFhNGY3ZTk4ZTcwODZmMWMyNWVjNGU5NDZjODIwZDRmM2E4MmU1YjJmYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZWIyN2VmY2Q4ZTYwYjE0NjcwZWU0NzNiMjFhM2EyYWVhNTgyNmQxNzgzODRhYTdmOGEzNzNkZmEyN2YxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMDFmMzdlYzJmNzU0NjJkYzlkN2YyMDlhMzY1MTgxOGQ4YzcxN2VlMDI0MDExZGM2ZTE1YWE4NGViMmRkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YzI5MGQ2NGUyY2JiMjYwOTYyMWI5NTMxNzEwYzdiNTA0ZGE2ZTY1OGJkNGQ5OTFiOGI2MDA3MDgwYzI3MWIifQ"
+          "resource": "repo://fast_track_eda/config.py#L10-L29",
+          "version": "repo-lines-v1:sha256:9f3876384859817a2e169e5678efc16d7e6cc9202dbb2f1f506f0b641e70b8aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NWEzOTAyZGYwZjhhNzk0ZTc4ZTFhNGY3ZTk4ZTcwODZmMWMyNWVjNGU5NDZjODIwZDRmM2E4MmU1YjJmYzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1ZWIyN2VmY2Q4ZTYwYjE0NjcwZWU0NzNiMjFhM2EyYWVhNTgyNmQxNzgzODRhYTdmOGEzNzNkZmEyN2YxYTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZlMDFmMzdlYzJmNzU0NjJkYzlkN2YyMDlhMzY1MTgxOGQ4YzcxN2VlMDI0MDExZGM2ZTE1YWE4NGViMmRkNzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM0YzI5MGQ2NGUyY2JiMjYwOTYyMWI5NTMxNzEwYzdiNTA0ZGE2ZTY1OGJkNGQ5OTFiOGI2MDA3MDgwYzI3MWIifQ"
         },
         {
           "resource": "repo://fast_track_eda/ensemble_check.py#L179-L184",
@@ -253,6 +253,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-16T06:08:56.118Z"
+    "at": "2026-12-22T06:06:43.047Z"
   }
 }

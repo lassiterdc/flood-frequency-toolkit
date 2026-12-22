@@ -5,7 +5,7 @@ description: Pair combined, coastal-only, and pluvial-only experiments and inter
 tags: [fast-track, attribution, compound-flood, counterfactuals]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:08:56.118Z
+    at: 2026-12-22T06:06:43.047Z
 sources:
   - id: openwiki-source-eedca398bb194794794197dc
     resource: repo://fast_track_eda/attribution_exposure.py
@@ -29,7 +29,7 @@ sources:
     resource: repo://fast_track_eda/products.py
   - id: openwiki-source-bd40dc2f04bbbdc81d23713b
     resource: repo://fast_track_eda/reduce.py
-generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
+generated: { by: "omp", at: "2026-12-22T06:06:43.047Z" }
 ---
 
 # Fast-track compound-flood attribution
@@ -38,7 +38,7 @@ generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
 
 Use the combined, coastal-only, and pluvial-only project configs and their verified bundles. `ensemble_check --probe-source CONFIG TREE` checks the source tree's experiment identity and family set. `ensemble_check --validate` opens the three depth and network bundles, checks event pairing and network element sets, and checks required statistics, including exchange fields required by the combined experiment's identity. The report records role digests and sources. Ordered grid coordinates and CRS must agree; `pair_events` matches IDs and `event_start` and returns the comparison bundle's positions in combined order. `event_start` is shared external index evidence, not an independent witness from each simulation store.
 
-`analysis_role` classifies `norfolk_observed_event_hecras_v0_3_0` as `combined`. That label does not replace the exact `analysis_id` or family checks: the source probe still requires the configured experiment and the union of the configured depth and network families. The loose-coupling experiment's extra exchange requirements are keyed to its specific experiment ID, not to every combined run.
+`analysis_role` classifies the standard HEC-RAS experiment (`norfolk_observed_event_hecras_v0_3_0`) and the land-cover HEC-RAS experiment (`norfolk_observed_event_hecras_landcover_v0_3_0`) as `combined`. They are separate experiment IDs, not interchangeable sources. The source probe requires the exact configured `analysis_id` and the union of the configured depth and network families. Both bundle loaders check the manifest's experiment and driver role against the config. The extra recorded exchange fields are required for `norfolk_observed_event_loose_v0_3_0` by experiment ID, not for every combined run.
 
 `--verify-report` checks role coverage, current manifest digests, recorded source paths, and the shape of the historical section; it does not rerun either comparison. The separate `--historical` mode opens the previous `norfolk_observed_event_v0_3_0` tree's `tritonswmm` and `triton_only` `surface/summary` groups directly, rather than using the hhemt adapter reader used for new bundle reduction. It checks ordered grid coordinates and CRS, aligns by event ID, and summarizes finite current-minus-previous depths or appends an unavailable reason. A valid report is not a check of attribution values.
 

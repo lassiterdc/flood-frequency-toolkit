@@ -5,7 +5,7 @@ description: Reduce hhemt results on Rivanna, transfer compact depth and SWMM ar
 tags: [fast-track, hhemt, zarr, netcdf, provenance]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:08:56.118Z
+    at: 2026-12-22T06:06:43.047Z
 sources:
   - id: openwiki-source-eda1950bd3b04f9acabd6e7c
     resource: repo://fast_track_eda/bundle.py
@@ -19,7 +19,7 @@ sources:
     resource: repo://fast_track_eda/reduce.py
   - id: openwiki-source-6a55cf970eb6a07b45aa74fd
     resource: repo://fast_track_eda/resolution_store.py
-generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
+generated: { by: "omp", at: "2026-12-22T06:06:43.047Z" }
 ---
 
 # Prepare and verify fast-track exploration bundles
@@ -32,6 +32,8 @@ generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
 2. Run `python -m fast_track_eda.reduce` with `--datatree`, `--event-index`, `--output-dir`, `--crs`, `--system-config` and `--expected-families`. Use the hhemt interpreter and the source analysis's hhemt system YAML. The reducer derives depth labels from the first path segment of each registered adapter's summary group and reads peak depth through `hhemt.comparison.surface_fields`. Standalone SWMM has no such group and is network-only. An unknown depth label, a missing source group, or a refused surface read stops reduction. Pass `--network-families` and an absolute `--swmm-model` path for network reduction. The reducer maps root `analysis_id` to a known driver role; `--analysis-config` supplies a fallback only if the root attribute is absent.
 3. The tree's top-level family set must equal the union of the requested depth and network families. The summary groups supply the ordered `event_id` witness; the reader supplies depths on the `y`/`x` grid. The depth event dimension must match the witness in length, and all families must share exactly the same ordered event IDs and grid coordinates. For non-mesh groups, any recorded CRS must exactly match the supplied `EPSG:digits` value; this metadata check is skipped for mesh groups. Event keys join the event CSV by `(year, event_type, event_id)` to exactly one `event_start`; tree order is preserved and the output calendar year comes from that timestamp.
 4. Network summaries require link and node groups for each selected network family. Their event coordinates must match the depth event order, and the shared element axes must agree across families. For `tritonswmm`, coupling flags must be invariant across events. Geometry comes from the SWMM input, with missing elements and link endpoints rejected; when coupled node hydrology is present, model coordinates must agree with its DEM coordinates within one grid cell per axis.
+
+For a land-cover HEC-RAS source, `norfolk_observed_event_hecras_landcover_v0_3_0` is admitted as `combined`, but `MANIFEST.json` keeps that exact ID as `experiment` and records `combined` separately as `driver_role`. The standard HEC-RAS ID (`norfolk_observed_event_hecras_v0_3_0`) has the same role but is not an exact match. The reducer takes the ID from the root or, only when the attribute is absent, the source analysis YAML passed via `--analysis-config`. The local project YAML's `expected_experiment` and `expected_role` are used by the bundle loaders to check the manifest, not by the reducer to supply the source ID. Role admission does not waive the separate family-set check in step 3.
 
 The reducer loads the first float32 family surface, then estimates the footprint from its byte size times the number of depth families plus the selected network array sizes from metadata. The default limit is 20 decimal GB; it is checked before network payload reads or bundle staging, not before the first depth read. The writer requests and writes depth one family at a time to chunked NetCDF, but the estimate is neither a peak-memory guarantee nor a bootstrap budget.
 
