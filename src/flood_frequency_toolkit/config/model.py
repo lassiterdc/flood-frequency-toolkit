@@ -8,12 +8,12 @@ Two top-level models:
 
 Analysis vs. comparative analysis
 ----------------------------------
-An "analysis" is the primary config for a study area. It owns event return
-period calculations and may reference comparative analyses via alt_fha_analyses.
+An "analysis" is the primary config for a study area. It may reference
+comparative analyses via alt_fha_analyses.
 
 A "comparative analysis" is a lighter config (is_comparative_analysis=True) that
-represents an alternative FHA approach. It must not contain event_statistics,
-alt_fha_analyses, or toggle_mcds=True.
+represents an alternative FHA approach. It must not contain alt_fha_analyses or
+toggle_mcds=True.
 
 Existence checks for Path fields are deferred to validation.py (01E).
 This module validates structure, types, and toggle-dependency consistency only.
@@ -125,55 +125,6 @@ class FloodRiskConfig(BaseModel):
     pass
 
 
-# ---------------------------------------------------------------------------
-# Event statistics sub-models (02C)
-# ---------------------------------------------------------------------------
-
-
-class EventStatisticVariableConfig(BaseModel):
-    """Configuration for one weather driver variable used in event statistic calculations.
-
-    Attributes
-    ----------
-    variable_name:
-        Name of the variable in the weather time series NetCDF (e.g. ``"mm_per_hr"``).
-    units:
-        Units of the variable. Currently supported: ``"mm_per_hr"`` (precip intensity),
-        ``"m"`` (water level / stage).
-    max_intensity_windows_min:
-        List of rolling-window durations in minutes over which to compute the maximum
-        accumulated intensity (e.g. ``[5, 30, 60, 1440]`` for 5-min through 24-hour
-        windows). Pass ``null`` (``None``) to take the simple maximum over all timesteps
-        without any rolling window — appropriate for boundary stage variables where the
-        peak instantaneous value is the statistic of interest.
-    """
-
-    variable_name: str
-    units: str
-    max_intensity_windows_min: list[int] | None
-
-
-class EventStatisticsConfig(BaseModel):
-    """Configuration for event statistic computation.
-
-    Required on the primary (non-comparative) ssfha analysis. Defines which weather
-    driver variables are used when computing univariate and multivariate event return
-    periods. Event return periods are always computed once, at the primary analysis
-    level, and shared with any comparative analyses.
-
-    Attributes
-    ----------
-    precip_intensity:
-        Precipitation intensity variable. Required.
-    boundary_stage:
-        Boundary condition stage variable (e.g. storm tide / surge). Optional —
-        omit for rain-only analyses.
-    """
-
-    precip_intensity: EventStatisticVariableConfig
-    boundary_stage: EventStatisticVariableConfig | None = None
-
-
 class SlurmConfig(BaseModel):
     partition: str
     account: str
@@ -223,7 +174,6 @@ class SsfhaConfig(BaseModel):
     weather_event_indices: list[str] | None = None
     triton_outputs: TritonOutputsConfig
     event_data: EventDataConfig
-    event_statistic_variables: EventStatisticsConfig | None = None
     uncertainty: UncertaintyConfig | None = None
     ppcct: PPCCTConfig | None = None
     flood_risk: FloodRiskConfig | None = None
@@ -235,11 +185,6 @@ class SsfhaConfig(BaseModel):
 
         # --- Comparative analysis: forbidden fields ---
         if self.is_comparative_analysis:
-            if self.event_statistic_variables is not None:
-                errors.append(
-                    "is_comparative_analysis=True but 'event_statistic_variables' is set. "
-                    "Event statistics belong to the primary analysis only."
-                )
             if self.alt_fha_analyses:
                 errors.append(
                     "is_comparative_analysis=True but 'alt_fha_analyses' is non-empty. "
@@ -266,12 +211,6 @@ class SsfhaConfig(BaseModel):
                         f"(one of: {sorted(WEATHER_EVENT_INDEX_YEAR_ALIASES)}). "
                         f"Got: {self.weather_event_indices}"
                     )
-
-            if self.event_statistic_variables is None:
-                errors.append(
-                    "is_comparative_analysis=False but 'event_statistic_variables' is not set. "
-                    "Required for all primary ssfha analyses."
-                )
 
         # --- Toggle dependencies ---
         if self.toggle_uncertainty and self.uncertainty is None:

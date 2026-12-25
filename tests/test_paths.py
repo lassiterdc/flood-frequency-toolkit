@@ -17,7 +17,7 @@ _MINIMAL_SSFHA_DICT = {
     "fha_id": "test_ssfha",
     "fha_approach": "ssfha",
     "project_name": "test_project",
-    "is_comparative_analysis": True,  # avoids requiring event_statistic_variables
+    "is_comparative_analysis": True,  # avoids requiring weather_event_indices
     "n_years_synthesized": 1000,
     "return_periods": [1, 2, 10, 100],
     "toggle_uncertainty": False,
@@ -76,7 +76,6 @@ def test_paths_from_config(ssfha_config_with_output, tmp_path):
     assert paths.bootstrap_samples_dir == fha / "bootstrap" / "samples"
     assert paths.ppcct_dir == fha / "ppcct"
     assert paths.flood_risk_dir == fha / "flood_risk"
-    assert paths.event_stats_dir == fha / "event_statistics"
     assert paths.figures_dir == fha / "figures"
 
 

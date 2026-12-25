@@ -26,6 +26,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Union
 
 import geopandas as gpd
+import rioxarray  # noqa: F401
 import xarray as xr
 
 from flood_frequency_toolkit.exceptions import DataError

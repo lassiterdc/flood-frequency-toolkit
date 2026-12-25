@@ -145,7 +145,7 @@ _MINIMAL_SSFHA_DICT = {
     "fha_id": "test_ssfha",
     "fha_approach": "ssfha",
     "project_name": "test_project",
-    "is_comparative_analysis": True,  # avoids requiring event_statistic_variables
+    "is_comparative_analysis": True,  # avoids requiring weather_event_indices
     "n_years_synthesized": 1000,
     "return_periods": [1, 2, 10, 100],
     "alpha": 0.0,
@@ -514,12 +514,6 @@ def test_norfolk_case_yamls_load(yaml_path):
     assert cfg.fha_approach in ("ssfha", "bds")
 
     if isinstance(cfg, SsfhaConfig) and not cfg.is_comparative_analysis:
-        # Primary SSFHA configs must have event_statistic_variables populated —
-        # a None here means the YAML key was silently ignored (key/field mismatch).
-        assert cfg.event_statistic_variables is not None, (
-            f"{yaml_path.name}: event_statistic_variables was not parsed — "
-            "likely a YAML key vs Pydantic field name mismatch."
-        )
         assert cfg.n_years_synthesized > 0
         assert len(cfg.return_periods) > 0
 
@@ -566,7 +560,7 @@ def _make_ssfha_config(tmp_path, *, make_files: bool = True):
         "fha_id": "test_ssfha",
         "fha_approach": "ssfha",
         "project_name": "test_project",
-        "is_comparative_analysis": True,  # avoids requiring event_statistic_variables
+        "is_comparative_analysis": True,  # avoids requiring weather_event_indices
         "output_dir": str(tmp_path / "output"),
         "n_years_synthesized": 1000,
         "return_periods": [1, 2, 10, 100],
@@ -968,8 +962,6 @@ def test_template_fills_and_parses(tmp_path):
     assert cfg.toggle_mcds is True
     assert len(cfg.alt_fha_analyses) == 6
     assert cfg.weather_event_indices == ["event_type", "year", "event_id"]
-    assert cfg.event_statistic_variables is not None
-    assert cfg.event_statistic_variables.precip_intensity is not None
 
 
 def test_template_raises_on_unfilled_placeholder():

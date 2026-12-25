@@ -15,7 +15,6 @@ Path structure::
                 samples/
             ppcct/
             flood_risk/
-            event_statistics/
             figures/
 
 Scoping workflow outputs under ``fha_id`` prevents collisions when multiple
@@ -79,7 +78,6 @@ class ProjectPaths:
     flood_risk_dir: Path  # fha_dir / "flood_risk"
 
     # Shared outputs
-    event_stats_dir: Path  # fha_dir / "event_statistics"
     figures_dir: Path  # fha_dir / "figures"
 
     @classmethod
@@ -122,7 +120,6 @@ class ProjectPaths:
             bootstrap_samples_dir=bootstrap_dir / "samples",
             ppcct_dir=fha_dir / "ppcct",
             flood_risk_dir=fha_dir / "flood_risk",
-            event_stats_dir=fha_dir / "event_statistics",
             figures_dir=fha_dir / "figures",
         )
 
