@@ -5,7 +5,7 @@ description: Scientific environment setup, CI and local verification commands, a
 tags: [development, verification, dependencies, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-20T05:48:48.861Z
+    at: 2026-12-26T06:20:52.348Z
 sources:
   - id: openwiki-source-164e2da859b5277df81c7d94
     resource: repo://.github/workflows/ci.yml
@@ -31,8 +31,6 @@ sources:
     resource: repo://pyproject.toml
   - id: openwiki-source-5f36bfdc66b513826f851327
     resource: repo://pyrightconfig.json
-  - id: openwiki-source-035d820212f544551b5fa9c4
-    resource: repo://src/flood_frequency_toolkit/analysis/event_comparison.py
   - id: openwiki-source-e0d4b6f216358cdef005953f
     resource: repo://src/flood_frequency_toolkit/analysis/flood_hazard.py
   - id: openwiki-source-e92ab889032e7188896638c2
@@ -41,7 +39,9 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/bootstrapping.py
   - id: openwiki-source-8221d48197932108b4b7bd69
     resource: repo://src/flood_frequency_toolkit/core/flood_probability.py
-generated: { by: "omp", at: "2026-12-20T05:48:48.861Z" }
+  - id: openwiki-source-6330b8e02426f086ce60c851
+    resource: repo://src/flood_frequency_toolkit/io/gis_io.py
+generated: { by: "omp", at: "2026-12-26T06:20:52.348Z" }
 ---
 
 # Development environment and verification boundaries
@@ -100,11 +100,12 @@ The same distinction applies to `fast_track_eda/tests/`: the revision tracks pyt
 
 `tests/test_fft_admission_pin.py` is tracked at `HEAD` but absent from this working tree. The test parses `environment.yaml`, extracts pip requirements, and asserts that the only matching requirement is exactly `pytest-admission==0.7.0`. It checks the manifest text as parsed YAML, not environment resolution, plugin execution, or admission behavior in CI.
 
+`tests/test_prc_review_6b.py` is also tracked at `HEAD` but absent locally. One regression loads a primary (non-comparative) SSFHA configuration from a dictionary without weather-event statistics settings and asserts that it remains non-comparative. The other starts a fresh Python interpreter, imports `create_mask_from_polygon` without importing `rioxarray` in the test script, and asserts that a polygon selects three cells of a synthetic 3 × 3 grid. The GIS module imports `rioxarray` itself to register the `.rio` accessor used for the raster transform. Neither regression was executed for this update.
+
 Use small inputs, a scratch output directory, and an explicit overwrite choice. Reopen outputs and inspect variables, coordinates, and values rather than checking only that files exist:
 
 - **Flood hazard:** Supply a small TRITON Zarr with `max_wlevel_m` on `event_iloc`, `x`, and `y`, plus a watershed polygon and the configured CRS. No event mapping is read at this boundary. Use a polygon with cells inside and outside it; inspect the masked depths, `empirical_cdf`, and `return_pd_yrs` in the flood probability Zarr.
 - **Bootstrap uncertainty:** Start at the flood probability Zarr, not the raw TRITON input. Use finite `max_wlevel_m` depths (zero for dry cells) and a CSV whose `year` and `event_iloc` values link resampled years to depth slices. Inspect sample depths indexed by `return_pd_yrs`, then check the configured quantile coordinate and finite values in the combined Zarr. Do not assume a hazard fixture with masked-out NaNs passes bootstrap: sample assembly rejects NaNs.
-- **Event comparison:** Use a weather time-series NetCDF and an event mapping CSV, not a flood depth grid. Give the events `event_iloc` labels that differ from their input order and map by `(event_type, year, event_id)`. Check the mapped labels in the `/univariate` and `/multivariate` nodes in the resulting Zarr or NetCDF.
 
 These are proposed checks, not executed tests. A full case-study run also depends on configured external resources; YAML examples do not establish their availability.
 
@@ -131,6 +132,5 @@ MkDocs uses Material and mkdocstrings with Python source lookup under `src`, exc
 - [Quickstart](../quickstart.md)
 - [Flood hazard](../workflows/flood-hazard.md)
 - [Bootstrap uncertainty](../workflows/bootstrap-uncertainty.md)
-- [Event return periods](../workflows/event-return-periods.md)
 - [Fast-track bundle preparation](../workflows/fast-track-bundle-preparation.md)
 - [Fast-track network hazard](../workflows/fast-track-network-hazard.md)

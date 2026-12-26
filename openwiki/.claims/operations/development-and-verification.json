@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:25be579d655df2d49b11bfdb1e864aed98fa269302f22d9264c8e0130a81122a",
+  "pageVersion": "sha256:f3d036fef475f172ba984ed5a92eabf45afd51cf29f240f6bf286a79af7bfb7f",
   "claims": [
     {
       "id": "claim_23ec7a1ef94f45afb3f360d337676b9f",
@@ -163,28 +163,6 @@
       ]
     },
     {
-      "id": "claim_c20684e86459498ca040b42e95690452",
-      "statement": "Event comparison reads weather time series from NetCDF and uses a CSV to attach event_iloc by the full event_type, year and event_id identity rather than input order, writing univariate and multivariate nodes in Zarr or NetCDF.",
-      "evidence": [
-        {
-          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L138-L162",
-          "version": "repo-lines-v1:sha256:c0f5318910f54e5bbdab3da42e9d8f2964d49ff42482e372b792311cfd0f9fd5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YzdhODQ5ODliOTJlZDA0MjZiZDZhNWMyM2Q0NDYzNzU1MTI2ZTA5ZDkzZjIwZDIyNGZlYjkyZTIzYjJiNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNkNmQ4ZDZiMzM1NzFmMjVmZTAwMmQyNWMzNGY0NzI4MGU4NWU4MWM0NGI5NmE1NmI2Mjc1Y2IzNGI3MGNhMWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3Mjc4YzgxMDczOTIxZjRkYTk3NTAwNjM1MGE1NTk5N2I1OWVlNTgzZmQ3MzMwOTA0NWE4YjZlYjZiYWE1NzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkyZTM3YTJmMDFiN2M0NDVhNTQ4ZWNiZDkxYTI0YTE0OTY1OTFiMWU4ZmE2ZGIzNGQ0NGVmNmY0YzcyMjI3OTEifQ"
-        },
-        {
-          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L392-L432",
-          "version": "repo-lines-v1:sha256:087e1f6d199dd352bd14dc2ccdf3424cea8dfb629ecc7d28d824de11ca2c4895:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU0MDJkYTZkNGE3NTU0MmJhODljYTk4NzU4Zjk3ZjY0ZTRhNjE4YjM0YTYwZTlkZmJkNjZlNDZkZjBlYzM4YWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3M2Y1ZDA5NzdlNzYyZmFmZjljODM4NmUwOTExMmZhMmU0ODcyODU5MWZhZDlhNWJlN2E5ZjUzNThkNTdhNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MDM0ZjI2MDMxMzE5NDJjYzliZjk3NmZmNDZhNmYzZjAyYWZkMmQzZGFlODM0MjAzOGYyMDIzZjFlNzVlMDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxMzVjZWQ5YmIzYmQwZWZlYTcwMDY2YzE1NmZlNzY1ZTY0NDA2MmEzM2E3N2EwMGJmYWM0NWJjOTU3ZDVkNGYifQ"
-        },
-        {
-          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L476-L523",
-          "version": "repo-lines-v1:sha256:c7f4bc05202eedcb054e2f7cf30a473e7232e5afcb4822877449a8beca4732e2:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5ZGU5ZmMwNzM1MjkwNGRiN2EzOTcyZjVlMmE4NmUxN2MyMDNiZTNhNjkyNWE2MjRkOGM4YjBmYzQ5NWJjMmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZkNzEzZThkMDU2NjQ3ODAzNWRiNWUxMDQwYWQzODg2MjVjZWM3ZDUzZTBkMzNkMWQxY2M1MDQwZjQyMDdlNjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk0OTEwMWY0ODA0NjRlZThhYzcxNDcwNmNkZTY2ZjBjZjA0Y2M4MzIzYWFmYTkxOTYzYzc1MzhiODZjNGQ4NjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNTJiNDM0ZWQwNjkxZDg1N2NkNTE0NGQ2MDhmNjUxODRjODE3MmE2ZGQ4MWIyMTgwZWYxODZkMDhjNmU1N2EifQ"
-        },
-        {
-          "resource": "repo://src/flood_frequency_toolkit/analysis/event_comparison.py#L91-L104",
-          "version": "repo-lines-v1:sha256:4145c619fa78520ec87fcf238dec7dc862572d88404c2300165c9f6b3728c682:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0NTU4ZDNlNjhmMWRiYWM0NTRlNWZmNGY1YzNhY2U0Zjg4ZTYxNjA2ODc1NDVmMjNmMTBjOGY3YmVkODE1ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmZmI2NmU1NDJiNGEyZTg1NmRkZDJkNmQ0MjU1Y2NjM2JiNTE0NTMwYzEzOTJjOTc5NWNlZDg5MWMyMWQ4OGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzMjYwM2ViZmE3NjBjZDNiNDZlMDUyM2ExZTkzYzQ1NzIxZDcwYTg5YTgxNTk2ZDQxOGMxMzBiOWZkNWRjMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5OTlmNDA5MTk3ZDBjNTdjZTUwNTkwOWU3MDdhMjViMWZmMzc1ZmE0ZjNiNTU0OTFiNDRlN2RlMzFmMWMzMTIifQ"
-        }
-      ]
-    },
-    {
       "id": "claim_e84d6ff6a9ce4940a84221d17e0cd7ac",
       "statement": "The TO-4 checker reads saved notebook JSON rather than executing cells or recomputing hazard results; it requires the opening disclaimer, execution markers for nonempty code cells, no saved code errors, and exactly one JSON hazard inventory.",
       "evidence": [
@@ -265,10 +243,24 @@
           "version": "repo-lines-v1:sha256:6b468e958c8148e13d7ee2288a40eb902d7001b8c8f07a22c9c9dbaf5054e2ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiYjc0OTliMWNlMWM0ZjRiMjUyN2YzYTMyODRjYWM2YjZhMWUzYmY0OTg4YjU2Nzk4MmMzZGM4ZTlhMTdmMjMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5NDE2ZTA5Zjc4YmEzMTZjMDMyNTY4MjEzYjg1NWVlNzU2ZTQxNTY1ZDkxOGYwOTUxOWM4MWZkNjIwZjQwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkzNzEwYjIzMzlmYjEyYzYwODUxOGQ2ZmVlNmY3ZWZkZWViMDdjYjc5M2JhNzQ2OGMyNTUzZjFkMzVkZDQyYzYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk4ODJhYjlmOTdlNDFjYzc1YzgwMzM0Y2QzZTM4M2UxOWFjMDk4ZDViNzczOWU1NWI0MjdmMDE1YTE0YjE4YzAifQ"
         }
       ]
+    },
+    {
+      "id": "claim_72ca38d8c2ef43dab8a9dec0734b9c79",
+      "statement": "The GIS module imports rioxarray itself to register the .rio accessor used by polygon masking to obtain the reference grid transform.",
+      "evidence": [
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/gis_io.py#L239-L249",
+          "version": "repo-lines-v1:sha256:55ca6ac5fc68ce518a8bd2c779cefa7e2c40f9a0ef3c293c4ebe279b8d48cf25:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwNzQ5MGQ4ZTJhNDRhMTRhMTUyNzEwY2ExYzBjOGZmYmU0MTBkOTU1NDM0ZmU4NmVmYzA5OTA3OTliNTllMTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZDY0NzdkMjI2OWFhZTI4MzQwMTE3MWQ4ZGU2MWU2MDMzMTdlYjRiYmU1MmUxYjcwNTUwZTA4Nzg5ZjViZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY1NzcwOWFlMzlkNjc4ZGRhODUyM2JhMDZlMWJiZThkYjY1Zjg2ZjExZGVlZWRmZThiMDkwY2ZmYTgzNGJkZmMifQ"
+        },
+        {
+          "resource": "repo://src/flood_frequency_toolkit/io/gis_io.py#L25-L30",
+          "version": "repo-lines-v1:sha256:290e3d816444fc12a3d7a115c1a590c67f8b782b6db1349a49aa2164342d5f46:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2NiOWZmY2NiYTUxNDZiMmRkMTc3YTMwYzMwNTdhNDM5NWViZDVjNzQ1ZDA3ODlkMmVkOTVkMGNmNGFmZTI3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdlYzE2ZjQ4NmZkNWE3NjI5ZmYwYTk1NWMwYzUyZDBiYmVhMzk0MzIzMDA2MTk0OGZkODM2MTI2NzZiNTY0MyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTViNmU4NzA2YjQzMDQ3ZjJhNmRiNjdmMTMyNjM4NTk1NjA0ZTY3ZjM2OTY2ODc2Y2UwMTU4ZjAwNTNlNmJkMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2RjNDAwYTRkOTRjODRjOGY1OGJiYmQ3OWJkZWIyYzRkMjQxNDk3OWZhYzhlNTg1YjllNDk0NjJhYzhjYmQwOCJ9"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-20T05:48:48.861Z"
+    "at": "2026-12-26T06:20:52.348Z"
   }
 }

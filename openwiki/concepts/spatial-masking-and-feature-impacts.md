@@ -5,7 +5,7 @@ description: Vector input handling, watershed masks, feature-ID rasterization, a
 tags: [geospatial, masking, impacts]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-26T06:20:52.348Z
 sources:
   - id: openwiki-source-e0d4b6f216358cdef005953f
     resource: repo://src/flood_frequency_toolkit/analysis/flood_hazard.py
@@ -15,7 +15,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/core/geospatial.py
   - id: openwiki-source-6330b8e02426f086ce60c851
     resource: repo://src/flood_frequency_toolkit/io/gis_io.py
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+generated: { by: "omp", at: "2026-12-26T06:20:52.348Z" }
 ---
 
 # Spatial masking and feature-impact primitives
@@ -27,6 +27,8 @@ generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
 `create_mask_from_polygon` accepts a path, GeoDataFrame, GeoSeries, or bare Shapely geometry. Metadata-bearing inputs are reprojected to the explicitly supplied `crs_epsg`; bare geometries are assumed already aligned. The reference grid itself is not reprojected. It must have `x`/`y` coordinates and a first data variable from which the rioxarray transform and dimensions can be obtained.
 
 Rasterio `geometry_mask(..., invert=True)` creates the inside-polygon boolean mask, returned with `(y, x)` dimensions and the reference coordinates. Rasterio defaults govern boundary-cell inclusion; the function does not request `all_touched=True`. Missing coordinates and rasterization failures produce contextual `DataError`, but not every possible malformed Dataset error is wrapped: selection of the first data variable occurs outside that try block.
+
+Importing `io.gis_io` imports `rioxarray` and registers `.rio` before the mask reads the first variable's transform. Registration neither supplies `x` and `y` coordinates nor sets or verifies the reference grid's CRS. The fresh-interpreter regression in `tests/test_prc_review_6b.py` imports the mask function without a separate `rioxarray` import, supplies a 3×3 grid and a pre-aligned Shapely box, and expects three inside cells.
 
 ## Connection to flood hazard
 

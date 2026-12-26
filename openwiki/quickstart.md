@@ -5,7 +5,7 @@ description: Set up the scientific environment, run the toolkit flood-hazard ent
 tags: [quickstart, configuration, flood-hazard, workflows]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-16T06:08:56.118Z
+    at: 2026-12-26T06:20:52.348Z
 sources:
   - id: openwiki-source-20453dfb428084efb0756546
     resource: repo://cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml
@@ -51,11 +51,9 @@ sources:
     resource: repo://src/flood_frequency_toolkit/runners/bootstrap_combine_runner.py
   - id: openwiki-source-348691f4f8cb4cd16688c35c
     resource: repo://src/flood_frequency_toolkit/runners/bootstrap_runner.py
-  - id: openwiki-source-3a8a78b5d2bcf982015f4feb
-    resource: repo://src/flood_frequency_toolkit/runners/event_stats_runner.py
   - id: openwiki-source-b18234f2f800e2a8550ab942
     resource: repo://src/flood_frequency_toolkit/runners/flood_hazard_runner.py
-generated: { by: "omp", at: "2026-12-16T06:08:56.118Z" }
+generated: { by: "omp", at: "2026-12-26T06:20:52.348Z" }
 ---
 
 # Quickstart and task routing
@@ -113,22 +111,10 @@ Exit status is 0 on success, 2 for argument errors or missing configuration file
 | Interpret probabilities and return periods | [Empirical frequency analysis](concepts/empirical-frequency-analysis.md) | Plotting positions, record-length denominators and numerical boundaries. |
 | Compute watershed flood probabilities | [Flood hazard](workflows/flood-hazard.md) | `python -m flood_frequency_toolkit.runners.flood_hazard_runner` |
 | Estimate flood-depth confidence intervals | [Bootstrap uncertainty](workflows/bootstrap-uncertainty.md) | Launch `bootstrap_runner` for each sample, then `bootstrap_combine_runner`; inspect input/mask invariants first. |
-| Compute weather-event return periods | [Event return periods](workflows/event-return-periods.md) | `event_stats_runner` takes `--config`, `--system-config`, and `--output-format zarr` or `netcdf`; it requires SSFHA. |
 | Understand spatial impact primitives | [Spatial masking and feature impacts](concepts/spatial-masking-and-feature-impacts.md) | GIS masks and feature-depth operations, not a complete flood-risk launcher. |
 | Locate or replace result stores | [Data storage](operations/data-storage.md) | Per-analysis output paths, Zarr/NetCDF/CSV boundaries and replacement semantics. |
 | Adapt Norfolk examples | [Norfolk case study](integrations/norfolk-case-study.md) | External data paths, event identity mappings and method comparisons. |
 | Develop or assess verification | [Development and verification](operations/development-and-verification.md) | Dependency/tooling drift, commands and limits of checked-in coverage. |
-
-For weather-event statistics, the explicit invocation is:
-
-```bash
-python -m flood_frequency_toolkit.runners.event_stats_runner \
-  --config cases/norfolk_ssfha_comparison/analysis_ssfha_combined.yaml \
-  --system-config cases/norfolk_ssfha_comparison/system.yaml \
-  --output-format zarr
-```
-
-That runner validates the supplied system configuration but does not pass it into the event analysis. This is a separate weather-statistics path, not an automatic prerequisite launched by the flood-hazard runner.
 
 ## Start the separate fast-track exploration
 

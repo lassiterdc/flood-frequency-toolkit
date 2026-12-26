@@ -5,7 +5,7 @@ description: Norfolk driver configurations, external data prerequisites, exposur
 tags: [norfolk, case-study, triton-swmm]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-20T05:16:26.868Z
+    at: 2026-12-26T06:20:52.348Z
 sources:
   - id: openwiki-source-9f19744ee6e0ef6058cf4997
     resource: repo://cases/norfolk_ssfha_comparison/analysis_bds_combined.yaml
@@ -29,6 +29,8 @@ sources:
     resource: repo://src/flood_frequency_toolkit/__init__.py
   - id: openwiki-source-e0d4b6f216358cdef005953f
     resource: repo://src/flood_frequency_toolkit/analysis/flood_hazard.py
+  - id: openwiki-source-e92ab889032e7188896638c2
+    resource: repo://src/flood_frequency_toolkit/analysis/uncertainty.py
   - id: openwiki-source-ce59b3ef3242d5b76975c5cb
     resource: repo://src/flood_frequency_toolkit/config/loader.py
   - id: openwiki-source-0197d11f0daf93bb203f1023
@@ -37,7 +39,7 @@ sources:
     resource: repo://src/flood_frequency_toolkit/examples/config_templates/norfolk_default.yaml
   - id: openwiki-source-e36ae66d4e03e58bd5a3eada
     resource: repo://src/flood_frequency_toolkit/validation.py
-generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
+generated: { by: "omp", at: "2026-12-26T06:20:52.348Z" }
 ---
 
 # Norfolk SSFHA and design-storm case study
@@ -48,7 +50,7 @@ generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
 
 | Analysis | Role and input scenario |
 | --- | --- |
-| `ssfha_combined` | Primary coupled TRITON-SWMM rainfall plus storm-tide ensemble; owns event-statistics settings and alternative references |
+| `ssfha_combined` | Primary coupled TRITON-SWMM rainfall plus storm-tide ensemble; references the alternatives |
 | `ssfha_rainonly` | Comparative rain-only coupled ensemble |
 | `ssfha_surgeonly` | Comparative storm-tide-only coupled ensemble |
 | `ssfha_triton_only_combined` | Comparative combined forcing without SWMM coupling |
@@ -56,7 +58,7 @@ generated: { by: "omp", at: "2026-11-20T05:16:26.868Z" }
 | `bds_rainonly_24hr` | Comparative rain-only design storms; duration documented as 24 hours |
 | `bds_surgeonly_6hr` | Comparative surge-only design storms; duration documented as 6 hours |
 
-The three comparative SSFHA configs omit event-statistics variable definitions and turn off MCDS, PPCCT, and further design comparison. They retain uncertainty settings. BDS configs point to one design-storm zarr and one time-series NetCDF rather than a synthetic event ensemble. These are configuration relationships, not evidence that a comparison scheduler executes them automatically.
+The three comparative SSFHA configs turn off MCDS, PPCCT, and further design comparison. They retain uncertainty settings. BDS configs point to one design-storm zarr and one time-series NetCDF rather than a synthetic event ensemble. These are configuration relationships, not evidence that a comparison scheduler executes them automatically.
 
 ## Upstream artifact boundary
 
@@ -68,11 +70,13 @@ Concrete configs point to `/mnt/d/Dropbox/_GradSchool/repos/ss-fha/hydroshare_da
 
 The README's dataset dimensions and “present” marks are historical inventory, not a check of this machine or remote publication. Actual availability, CRS, schema, mapping alignment, and memory requirements must be checked at the deployment site. This documentation did not open those external datasets.
 
-## Exposure and weather statistics
+## Exposure and event inputs
 
 The primary config explicitly specifies **1000 synthesized years**, including event-free years, not the 954 event-bearing years described for its NetCDF. Preserve the configured exposure denominator in empirical calculations and bootstrap sampling. The YAML still records upstream weather-run metadata confirmation as outstanding; it is not independently verified here.
 
-Weather-event keys are `[event_type, year, event_id]`; rainfall uses `mm_per_hr`, stage uses `waterlevel_m`, and rainfall windows span 5 to 2880 minutes. The configured bootstrap has 500 samples, base seed 42, and quantiles `[0.05, 0.50, 0.95]`. Observed exposure is 18 years under `ppcct`, not at the analysis root. See [event return periods](../workflows/event-return-periods.md) and [bootstrap uncertainty](../workflows/bootstrap-uncertainty.md).
+The primary YAML declares weather-event keys `[event_type, year, event_id]` and retains paths to the simulated and observed event summaries, time series, and index mappings. The flood-hazard runner reads the TRITON store and uses the system watershed and CRS; it does not open those weather-event files. Bootstrap sampling does read the simulated event iloc mapping alongside the flood-probability store.
+
+The configured bootstrap has 500 samples, base seed 42, and quantiles `[0.05, 0.50, 0.95]`. Observed exposure is 18 years under `ppcct`, not at the analysis root. See [bootstrap uncertainty](../workflows/bootstrap-uncertainty.md).
 
 ## Runner selector trap
 
@@ -99,6 +103,6 @@ The registry identifies `norfolk_ssfha_comparison`, but its HydroShare resource 
 
 ## Do not treat planning prose as execution support
 
-The case README still describes an unimplemented schema and recommends `ssfha.run()` with a stale filename. Current models exist, but the top-level package has no `run` API. Enabled PPCCT, risk, MCDS, and comparison toggles do not provide implemented orchestration. In particular, these YAMLs enable flood risk without a `flood_risk` section, which the separate workflow preflight flags; the configured FEMA `.tif` also conflicts with preflight's vector-extension check. Parsing and running a selected implemented workflow are distinct from passing all preflight checks.
+The case README still describes an unimplemented schema and recommends `ssfha.run()` with a stale filename. Current models exist, but the top-level package has no `run` API. Enabled PPCCT, risk, MCDS, and comparison toggles do not provide implemented orchestration. In particular, the primary YAML enables flood risk without a `flood_risk` section, which the separate workflow preflight flags; the configured FEMA `.tif` also conflicts with preflight's vector-extension check. Parsing and running a selected implemented workflow are distinct from passing all preflight checks.
 
 Use [configuration and validation](../concepts/configuration-and-validation.md) for these boundaries and [quickstart](../quickstart.md) for task routing. No end-to-end Norfolk run or regression coverage is asserted here.
